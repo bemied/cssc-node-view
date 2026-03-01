@@ -1,0 +1,12 @@
+{#
+Timestamp Domain -> Raw 转换微模板
+Timestamp 本质是无符号整数 + 单位元数据
+#}
+{% set cppType = field.byteLength | byteLengthToCppType %}
+{
+    // 转换字段: {{ field.fieldName }} (Timestamp, {{ field.unit }})
+    // validWhen 不影响数据，始终写入当前值（Domain 统一纳秒 -> 协议单位）
+    {% set fromNanosApi = field.unit | timestampNanosToUnitApi %}
+    const uint64_t {{ field.fieldName }}_raw64 = {{ fromNanosApi }}({{ domainPrefix }}{{ field.fieldName }});
+    {{ rawPrefix }}{{ field.fieldName }} = static_cast<{{ cppType }}>({{ field.fieldName }}_raw64);
+}

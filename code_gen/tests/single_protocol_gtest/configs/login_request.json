@@ -1,0 +1,44 @@
+{
+    "name": "LoginRequest",
+    "version": "1.0",
+    "description": "登录请求协议",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "UnsignedInt",
+            "fieldName": "messageId",
+            "byteLength": 2,
+            "description": "消息ID",
+            "defaultValue": 1
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "userId",
+            "byteLength": 4,
+            "description": "用户ID"
+        },
+        {
+            "type": "String",
+            "fieldName": "username",
+            "length": 32,
+            "encoding": "UTF-8",
+            "description": "用户名"
+        },
+        {
+            "type": "String",
+            "fieldName": "password",
+            "length": 32,
+            "encoding": "UTF-8",
+            "description": "密码（已加密）"
+        },
+        {
+            "type": "Timestamp",
+            "fieldName": "loginTime",
+            "byteLength": 8,
+            "unit": "milliseconds",
+            "description": "登录时间戳"
+        }
+    ]
+}
+

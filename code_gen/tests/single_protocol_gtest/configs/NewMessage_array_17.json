@@ -1,0 +1,132 @@
+{
+  "name": "NewMessage_array_17",
+  "description": "大端序下，对数组字段进行测试。此次测试的数据类型：时间戳、结构体、位域、编码。数组属性为动态关联长度，借用无符号整数作为关联长度。结构体中包含无符号整数、位域、编码字段。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "Array",
+      "fieldName": "array_timestamp",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "countFromField": "unsignedInt_1byte",
+      "element": {
+        "type": "Timestamp",
+        "fieldName": "timestamp8byte",
+        "description": "",
+        "byteLength": 8,
+        "unit": "day-milliseconds"
+      }
+    },
+    {
+      "type": "Array",
+      "fieldName": "array_struct",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "countFromField": "unsignedInt_1byte",
+      "element": {
+        "type": "Struct",
+        "fieldName": "struct_1",
+        "description": "",
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "fields": [
+          {
+            "type": "UnsignedInt",
+            "fieldName": "unsignedInt_1byte",
+            "description": "",
+            "byteLength": 1,
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "defaultValue": 0,
+            "valueRange": [],
+            "unit": ""
+          },
+          {
+            "type": "Bitfield",
+            "fieldName": "bitfield1",
+            "description": "",
+            "byteLength": 1,
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "subFields": [
+              {
+                "name": "process",
+                "startBit": 0,
+                "endBit": 1,
+                "maps": [
+                  {
+                    "value": 0,
+                    "meaning": "start"
+                  },
+                  {
+                    "value": 1,
+                    "meaning": "pause"
+                  },
+                  {
+                    "value": 2,
+                    "meaning": "end"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Encode",
+            "fieldName": "encode1",
+            "description": "",
+            "baseType": "UnsignedInt",
+            "byteLength": 1,
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "maps": [
+              {
+                "value": 0,
+                "meaning": "create"
+              },
+              {
+                "value": 1,
+                "meaning": "destroy"
+              },
+              {
+                "value": 2,
+                "meaning": "use"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{#
+Domain 内部转换函数头文件模板
+
+职责：生成 Domain 层内部转换函数声明（全局函数）
+
+输出文件: {Protocol}_domain.h
+
+模板变量:
+  protocolName - 协议名称
+  description - 协议描述
+  canSerialize - 是否可序列化
+  canDeserialize - 是否可反序列化
+#}
+/**
+ * {{ protocolName }}_domain.h
+ *
+ * {{ description }}
+ *
+ * Domain 层内部转换函数声明（Raw <-> Domain）
+ * - 全局函数，供 Facade 层内部调用
+ * - 终端用户不应直接使用本头文件
+ *
+ * 警告：本文件由代码生成器自动生成，请勿手动修改。
+ */
+
+#ifndef {{ protocolName | upper }}_DOMAIN_H
+#define {{ protocolName | upper }}_DOMAIN_H
+
+#include "{{ protocolName | toFunctionPrefix }}_struct.h"
+#include "{{ protocolName | toFunctionPrefix }}_raw.h"
+#include "protocol_types.h"
+{% if hasTimestampFields %}
+#include "protocol_timestamp.h"
+{% endif %}
+
+namespace protocol_parser {
+
+{% if canDeserialize %}
+/**
+ * Raw -> Domain 转换（内部使用）
+ *
+ * @param raw Raw 结构体（已由 Raw 层解析完成）
+ * @param result 输出的 Domain 结构体
+ * @return 转换结果（仅包含成功/失败状态，不含字节计数）
+ */
+DomainConvertResult convert_{{ protocolName }}_from_raw(
+    const {{ protocolName | toRawStructName }}& raw,
+    {{ protocolName | toDomainStructName }}& result
+);
+{% endif %}
+
+{% if canSerialize %}
+/**
+ * Domain -> Raw 转换（内部使用）
+ *
+ * @param result Domain 结构体
+ * @param out_raw 输出的 Raw 结构体
+ * @return 转换结果（仅包含成功/失败状态，不含字节计数）
+ */
+DomainConvertResult convert_{{ protocolName }}_to_raw(
+    const {{ protocolName | toDomainStructName }}& result,
+    {{ protocolName | toRawStructName }}& out_raw
+);
+{% endif %}
+
+} // namespace protocol_parser
+
+#endif // {{ protocolName | upper }}_DOMAIN_H

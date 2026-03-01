@@ -1,0 +1,7 @@
+{#
+Timestamp 字段定义微模板 (Domain Layer)
+#}
+    uint64_t {{ field.fieldName }} = 0;  // {{ field.description }} (Timestamp, {{ field.unit }}) - domain 统一为纳秒
+{% if field.hasValidWhen %}
+    bool {{ field.fieldName | toValidFlagName }} = false;  // {{ field.fieldName }} 有效性标志
+{% endif %}

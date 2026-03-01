@@ -1,0 +1,63 @@
+{#
+Checksum 序列化微模板
+
+职责：计算校验并写入校验值
+
+约束（来自 AGENTS.md）：
+- Raw 层始终计算 checksum，不受 validWhen 影响
+- 禁止在模板中实现通用算法，仅装配运行时框架调用
+
+模板变量:
+  field - 字段 ViewModel
+  fieldAccessPrefix - 字段访问前缀
+#}
+{% set returnType = field.algorithm | checksumReturnType %}
+{% set cppClass = field.algorithm | checksumCppClass %}
+{% set ctorArgs = field.algorithm | checksumConstructorArgs(field.parameters) %}
+{% set setterCalls = field.algorithm | checksumSetterCalls(field.parameters) %}
+    // 序列化 Checksum 字段: {{ field.fieldName }}
+    {
+        // 0. 记录当前校验字段起始位置（校验范围默认截止到此位置，不包含校验字段本身）
+        const size_t checksum_field_offset = ctx.written_bytes();
+
+        // 1. 实例化校验对象
+        {% if ctorArgs %}
+        protocol_parser::{{ cppClass }} checker({{ ctorArgs }});
+        {% else %}
+        protocol_parser::{{ cppClass }} checker;
+        {% endif %}
+
+        // 2. 配置参数
+        {% if setterCalls %}
+        {{ setterCalls | indent(8) }}
+        {% endif %}
+
+        // 3. 计算校验范围
+        {% if field.rangeStartRef %}
+        size_t checksum_start = offset_of_{{ field.rangeStartRef }}_start;
+        {% else %}
+        size_t checksum_start = 0;
+        {% endif %}
+        {% if field.rangeEndRef %}
+        size_t checksum_end = offset_of_{{ field.rangeEndRef }}_end;
+        {% else %}
+        size_t checksum_end = checksum_field_offset;
+        {% endif %}
+
+        if (checksum_start > checksum_end) {
+            return make_serialize_error(ctx, ErrorCode::InvalidValue, "Invalid checksum range");
+        }
+
+        const size_t data_len = checksum_end - checksum_start;
+
+        // 4. 执行计算
+        {{ returnType }} checksum_val = checker.calculate(ctx.start_ptr + checksum_start, data_len);
+
+        // 5. 写入结果（使用通用序列化函数以统一对齐/容量检查策略）
+        {
+            RawSerializeResult r = serialize_unsigned_int_generic<{{ returnType }}>(ctx, checksum_val);
+            if (!r.is_success()) {
+                return r;
+            }
+        }
+    }

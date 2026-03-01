@@ -1,0 +1,59 @@
+{
+    "name": "SensorData",
+    "version": "1.0",
+    "description": "Sensor data upload protocol",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "UnsignedInt",
+            "fieldName": "syncWord",
+            "byteLength": 4,
+            "description": "Sync word (0x55AA55AA)",
+            "defaultValue": 1437226410
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "packetLength",
+            "byteLength": 2,
+            "description": "Total packet length"
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "messageId",
+            "byteLength": 2,
+            "description": "Message ID",
+            "defaultValue": 256
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "sensorId",
+            "byteLength": 4,
+            "description": "Sensor device ID"
+        },
+        {
+            "type": "Float",
+            "fieldName": "temperature",
+            "byteLength": 4,
+            "precision": "float",
+            "description": "Temperature value",
+            "unit": "°C"
+        },
+        {
+            "type": "Float",
+            "fieldName": "pressure",
+            "byteLength": 4,
+            "precision": "float",
+            "description": "Pressure value",
+            "unit": "kPa"
+        },
+        {
+            "type": "Timestamp",
+            "fieldName": "timestamp",
+            "byteLength": 8,
+            "unit": "milliseconds",
+            "description": "Data collection timestamp"
+        }
+    ]
+}
+

@@ -1,0 +1,27 @@
+{#
+Reserved Domain → Raw 转换微模板
+
+职责：填充 Reserved 字段（byteLength/bitLength）
+#}
+{% if field.hasFillValue %}
+{% set fillValueLiteral = "0x" + field.fillValue %}
+{% else %}
+{% set fillValueLiteral = "0x00" %}
+{% endif %}
+{% if field.isScalar %}
+{% set targetPtr = "&" + rawPrefix + field.fieldName %}
+{% else %}
+{% set targetPtr = rawPrefix + field.fieldName %}
+{% endif %}
+{
+    // Reserved 字段填充: {{ field.fieldName }}
+    {% if field.hasBitLength %}
+    {{ field.hasBitLength | paddingBitFillApi }}({{ targetPtr }}, {{ field.bitLength }}, {{ fillValueLiteral }});
+    {% else %}
+    {% if field.storageByteLength == 1 %}
+    {{ rawPrefix }}{{ field.fieldName }} = {{ fillValueLiteral }};
+    {% else %}
+    std::memset({{ rawPrefix }}{{ field.fieldName }}, {{ fillValueLiteral }}, {{ field.storageByteLength }});
+    {% endif %}
+    {% endif %}
+}

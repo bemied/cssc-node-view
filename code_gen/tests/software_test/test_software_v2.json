@@ -1,0 +1,248 @@
+{
+  "softwareName": "VehicleCommSystem",
+  "description": "车载通信系统测试配置",
+  "version": "1.0",
+  "connections": [
+    {
+      "id": "tcp-device-conn",
+      "name": "设备TCP连接",
+      "type": "TCP",
+      "description": "与车载设备的TCP通信连接，支持登录和心跳协议",
+      "protocolName": "DeviceProtocol",
+      "dispatch": {
+        "mode": "multiprotocal",
+        "field": "messageId",
+        "type": "UnsignedInt",
+        "byteOrder": "big",
+        "offset": 0,
+        "size": 4
+      },
+      "messages": {
+        "1": {
+          "name": "LoginRequest",
+          "version": "1.0",
+          "description": "登录请求协议",
+          "defaultByteOrder": "big",
+          "structAlignment": 1,
+          "fields": [
+            {
+              "type": "UnsignedInt",
+              "fieldName": "messageId",
+              "byteLength": 4,
+              "description": "消息ID",
+              "defaultValue": 1
+            },
+            {
+              "type": "UnsignedInt",
+              "fieldName": "userId",
+              "byteLength": 4,
+              "description": "用户ID"
+            },
+            {
+              "type": "String",
+              "fieldName": "username",
+              "length": 32,
+              "encoding": "UTF-8",
+              "description": "用户名"
+            }
+          ]
+        },
+        "2": {
+          "name": "Heartbeat",
+          "version": "1.0",
+          "description": "心跳协议",
+          "defaultByteOrder": "big",
+          "structAlignment": 1,
+          "fields": [
+            {
+              "type": "UnsignedInt",
+              "fieldName": "messageId",
+              "byteLength": 4,
+              "description": "消息ID",
+              "defaultValue": 2
+            },
+            {
+              "type": "UnsignedInt",
+              "fieldName": "sequence",
+              "byteLength": 4,
+              "description": "序列号"
+            },
+            {
+              "type": "Timestamp",
+              "fieldName": "timestamp",
+              "byteLength": 8,
+              "unit": "milliseconds",
+              "description": "时间戳"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "udp-sensor-conn",
+      "name": "传感器UDP连接",
+      "type": "UDP",
+      "description": "传感器数据UDP连接，单协议模式",
+      "protocolName": "SensorData",
+      "dispatch": {
+        "mode": "multiprotocal",
+        "field": "messageId",
+        "type": "UnsignedInt",
+        "byteOrder": "big",
+        "offset": 0,
+        "size": 4
+      },
+      "messages": {
+        "3": {
+          "name": "SensorReading",
+          "version": "1.0",
+          "description": "传感器读数",
+          "defaultByteOrder": "little",
+          "structAlignment": 1,
+          "fields": [
+            {
+              "type": "UnsignedInt",
+              "fieldName": "messageId",
+              "byteLength": 4,
+              "description": "消息ID",
+              "defaultValue": 3
+            },
+            {
+              "type": "UnsignedInt",
+              "fieldName": "sensorId",
+              "byteLength": 2,
+              "description": "传感器ID"
+            },
+            {
+              "type": "Float",
+              "fieldName": "temperature",
+              "precision": "float",
+              "description": "温度",
+              "unit": "°C",
+              "valueRange": [
+                { "min": -40.0, "max": 125.0 }
+              ]
+            },
+            {
+              "type": "Float",
+              "fieldName": "humidity",
+              "precision": "float",
+              "description": "湿度",
+              "unit": "%",
+              "valueRange": [
+                { "min": 0.0, "max": 100.0 }
+              ]
+            },
+            {
+              "type": "Timestamp",
+              "fieldName": "timestamp",
+              "byteLength": 4,
+              "unit": "seconds",
+              "description": "采样时间戳"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "can-chassis-conn",
+      "name": "底盘CAN连接",
+      "type": "CAN",
+      "description": "底盘CAN总线连接，多协议模式",
+      "protocolName": "ChassisProtocol",
+      "dispatch": {
+        "mode": "multiprotocal",
+        "field": "messageId",
+        "type": "UnsignedInt",
+        "byteOrder": "big",
+        "offset": 0,
+        "size": 4
+      },
+      "messages": {
+        "0x100": {
+          "name": "VehicleSpeed",
+          "version": "1.0",
+          "description": "车速信息",
+          "defaultByteOrder": "big",
+          "structAlignment": 1,
+          "fields": [
+            {
+              "type": "UnsignedInt",
+              "fieldName": "messageId",
+              "byteLength": 4,
+              "description": "CAN ID",
+              "defaultValue": 256
+            },
+            {
+              "type": "UnsignedInt",
+              "fieldName": "speed",
+              "byteLength": 2,
+              "description": "车速（原始值）",
+              "lsb": 0.01,
+              "unit": "km/h"
+            },
+            {
+              "type": "Bitfield",
+              "fieldName": "status",
+              "byteLength": 1,
+              "description": "状态标志",
+              "subFields": [
+                {
+                  "name": "valid",
+                  "startBit": 0,
+                  "endBit": 0,
+                  "maps": [
+                    { "value": 0, "meaning": "无效" },
+                    { "value": 1, "meaning": "有效" }
+                  ]
+                },
+                {
+                  "name": "direction",
+                  "startBit": 1,
+                  "endBit": 1,
+                  "maps": [
+                    { "value": 0, "meaning": "前进" },
+                    { "value": 1, "meaning": "倒车" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "0x200": {
+          "name": "EngineStatus",
+          "version": "1.0",
+          "description": "发动机状态",
+          "defaultByteOrder": "big",
+          "structAlignment": 1,
+          "fields": [
+            {
+              "type": "UnsignedInt",
+              "fieldName": "messageId",
+              "byteLength": 4,
+              "description": "CAN ID",
+              "defaultValue": 512
+            },
+            {
+              "type": "UnsignedInt",
+              "fieldName": "rpm",
+              "byteLength": 2,
+              "description": "发动机转速",
+              "unit": "rpm"
+            },
+            {
+              "type": "SignedInt",
+              "fieldName": "coolantTemp",
+              "byteLength": 1,
+              "description": "冷却液温度",
+              "unit": "°C",
+              "valueRange": [
+                { "min": -40, "max": 150 }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{#
+Domain 转换实现文件模板
+
+职责：生成 Raw ↔ Domain 全局转换函数实现代码
+
+输出文件: {Protocol}_domain.cpp
+
+模板变量:
+  protocolName - 协议名称
+  fields - 字段 ViewModel 列表
+  canSerialize - 是否可序列化
+  canDeserialize - 是否可反序列化
+#}
+/**
+ * {{ protocolName }}_domain.cpp
+ *
+ * 业务层（Domain Layer）转换实现
+ * - Raw <-> Domain 全局转换函数
+ *
+ * 警告：本文件由代码生成器自动生成，请勿手动修改。
+ */
+
+#include "{{ protocolName | toFunctionPrefix }}_domain.h"
+
+namespace protocol_parser {
+
+{% if canDeserialize %}
+/**
+ * Raw -> Domain 转换
+ */
+DomainConvertResult convert_{{ protocolName }}_from_raw(
+    const {{ protocolName | toRawStructName }}& raw,
+    {{ protocolName | toDomainStructName }}& result
+) {
+{% set rawPrefix = "raw." %}
+{% set resultPrefix = "result." %}
+
+{% for field in fields %}
+{% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+{% endfor %}
+
+    // Domain 转换成功
+    return DomainConvertResult::success();
+}
+{% endif %}
+
+{% if canSerialize %}
+/**
+ * Domain -> Raw 转换
+ */
+DomainConvertResult convert_{{ protocolName }}_to_raw(
+    const {{ protocolName | toDomainStructName }}& result,
+    {{ protocolName | toRawStructName }}& out_raw
+) {
+
+{% set domainPrefix = "result." %}
+{% set rawPrefix = "out_raw." %}
+
+{% for field in fields %}
+{% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_to_raw.cpp.njk" %}
+{% endfor %}
+
+    return DomainConvertResult::success();
+}
+{% endif %}
+
+} // namespace protocol_parser

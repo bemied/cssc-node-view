@@ -1,0 +1,4 @@
+{#
+Bitfield 字段定义微模板 (Raw Layer)
+#}
+    {{ field.byteLength | byteLengthToCppType }} {{ field.fieldName }} = 0;  // {{ field.description }}

@@ -1,0 +1,8 @@
+{#
+Array 字段定义微模板 (Domain Layer)
+#}
+{% set elementType = field.element | domainFieldToCppType(protocolName) %}
+    std::vector<{{ elementType }}> {{ field.fieldName }}{};  // {{ field.description }}
+{% if field.hasValidWhen %}
+    bool {{ field.fieldName | toValidFlagName }} = false;  // {{ field.fieldName }} 有效性标记
+{% endif %}

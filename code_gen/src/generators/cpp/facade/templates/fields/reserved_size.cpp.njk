@@ -1,0 +1,5 @@
+{#
+Reserved 大小计算微模板
+#}
+    // Reserved 字段: {{ field.fieldName }}{% if field.hasBitLength %} ({{ field.bitLength }} bits){% else %} ({{ field.byteLength }} 字节){% endif %}{{ "" }}
+    size += {{ field.storageByteLength }};

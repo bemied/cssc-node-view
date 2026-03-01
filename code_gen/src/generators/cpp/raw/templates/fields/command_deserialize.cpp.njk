@@ -1,0 +1,38 @@
+{#
+Command 反序列化微模板 (Raw Layer)
+
+职责：读取命令字并解析对应分支
+#}
+{% set cmdType = field.byteLength | byteLengthToCppType(field.isSigned) %}
+    // 反序列化 Command 字段: {{ field.fieldName }}
+    {
+        // 解析命令字
+        {
+            RawDeserializeResult r = {{ field.baseType | encodeDeserializeApi }}<{{ cmdType }}>(ctx, {{ fieldAccessPrefix }}{{ field.commandFieldName }});
+            if (!r.is_success()) {
+                return r;
+            }
+        }
+
+        // 根据命令字解析分支
+        bool command_handled = false;
+        {% for caseValue, caseField in field.cases %}
+        if ({{ fieldAccessPrefix }}{{ field.commandFieldName }} == {{ caseValue }}) {
+            // 命令分支: {{ caseValue }} - {{ caseField.fieldName }}
+{%- set parentField = field -%}
+{%- set field = caseField -%}
+            {% if field.isRangeStartRef %}
+            size_t offset_of_{{ field.fieldName }}_start = ctx.consumed_bytes();
+            {% endif %}
+            {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_deserialize.cpp.njk" %}
+            {% if field.isRangeEndRef %}
+            size_t offset_of_{{ field.fieldName }}_end = ctx.consumed_bytes();
+            {% endif %}
+{%- set field = parentField %}
+            command_handled = true;
+        }
+        {% endfor %}
+        if (!command_handled) {
+            return make_deserialize_error(ctx, ErrorCode::InvalidValue, "Unsupported command");
+        }
+    }

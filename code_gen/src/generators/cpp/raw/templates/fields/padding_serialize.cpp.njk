@@ -1,0 +1,22 @@
+{#
+Padding 序列化微模板 (Raw Layer)
+
+职责：将 Padding 字段原样写回二进制流
+#}
+{% if field.isScalar %}
+{% set sourcePtr = "&" + fieldAccessPrefix + field.fieldName %}
+{% else %}
+{% set sourcePtr = fieldAccessPrefix + field.fieldName %}
+{% endif %}
+{% if field.hasBitLength %}
+{% set lengthValue = field.bitLength %}
+{% else %}
+{% set lengthValue = field.storageByteLength %}
+{% endif %}
+    // Padding 字段序列化: {{ field.fieldName }}
+    {
+        RawSerializeResult r = {{ field.hasBitLength | paddingSerializeApi }}(ctx, {{ sourcePtr }}, {{ lengthValue }});
+        if (!r.is_success()) {
+            return r;
+        }
+    }

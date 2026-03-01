@@ -1,0 +1,5 @@
+{#
+Encode 字段定义微模板 (Raw Layer)
+#}
+{% set cppType = field.byteLength | byteLengthToCppType(field.isSigned) %}
+    {{ cppType }} {{ field.fieldName }} = 0;  // {{ field.description }}

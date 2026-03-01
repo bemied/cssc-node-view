@@ -1,0 +1,6 @@
+[DND_DEBUG][PacketFieldList] start {"item_field_id":"field_1765042491145_l79y4wr13","old_index":4,"from_class":"field-list-draggable","to_class":"field-list-draggable","list_len":7,"list_real_len":6}
+[DND_DEBUG][PacketFieldList] update:model-value {"list_len":7,"list_real_len":6}
+[DND_DEBUG][IcdFieldOps] reorder(input) {"new_list_len":7,"new_real_len":6,"current_real_len":6}
+[DND_DEBUG][IcdFieldOps] reorder(order) field_1765042484799_pdwnbxosm > field_1768468430363_x3cnkxce3 > field_1768468344223_r5u5lwud1 > field_1765042489267_nzi5x0yhw > P:field_1765042489267_nzi5x0yhw > field_1768452306125_g1dsdb93g > field_1765042491145_l79y4wr13
+[DND_DEBUG][IcdFieldOps] reorder(result-root) field_1765042484799_pdwnbxosm > field_1768468430363_x3cnkxce3 > field_1768468344223_r5u5lwud1 > field_1765042489267_nzi5x0yhw > field_1768452306125_g1dsdb93g > field_1765042491145_l79y4wr13
+[DND_DEBUG][PacketFieldList] end {"item_field_id":"field_1765042491145_l79y4wr13","old_index":4,"new_index":6,"from_class":"field-list-draggable","to_class":"field-list-draggable","list_len":7,"list_real_len":6}

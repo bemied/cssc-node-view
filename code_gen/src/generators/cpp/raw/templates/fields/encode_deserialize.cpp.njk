@@ -1,0 +1,21 @@
+{#
+Encode 反序列化微模板
+
+职责：根据 baseType 调用运行时框架 API 读取整数值
+
+约束（来自 AGENTS.md）：
+- 禁止在模板中实现通用算法
+- 只负责装配对运行时框架的调用
+- 禁止执行 validWhen、maps、valueRange 逻辑
+
+模板变量:
+  field - 字段 ViewModel
+#}
+{% set cppType = field.byteLength | byteLengthToCppType(field.isSigned) %}
+    // 反序列化字段: {{ field.fieldName }}
+    {
+        RawDeserializeResult r = {{ field.baseType | encodeDeserializeApi }}<{{ cppType }}>(ctx, {{ fieldAccessPrefix }}{{ field.fieldName }});
+        if (!r.is_success()) {
+            return r;
+        }
+    }

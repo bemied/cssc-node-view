@@ -1,0 +1,40 @@
+{#
+Array 大小计算微模板
+职责编排数组字段的序列化大小计算（支持嵌套）
+#}
+{% macro render_array_size(arrayField, arrayExpr) %}
+    {% if arrayField.elementIsFixed %}
+    size += {{ arrayField.elementFixedSize }} * {{ arrayExpr }}.size();
+    {% else %}
+    for (const auto& elem : {{ arrayExpr }}) {
+        {% if arrayField.element.fieldType == 'String' %}
+            {% if arrayField.element.isVariableLength %}
+        size += elem.length() + 1;
+            {% else %}
+        size += {{ arrayField.element.length }};
+            {% endif %}
+        {% elif arrayField.element.fieldType == 'Struct' %}
+        {
+{% set parentField = field -%}
+{%- set parentBaseExpr = baseExpr | default('result') -%}
+{%- set parentStructOnSelf = structOnSelf | default(false) -%}
+{%- set baseExpr = 'elem' -%}
+{%- set structOnSelf = true -%}
+{%- set field = arrayField.element %}
+            {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_size.cpp.njk" %}
+{%- set field = parentField -%}
+{%- set baseExpr = parentBaseExpr -%}
+{%- set structOnSelf = parentStructOnSelf %}
+        }
+        {% elif arrayField.element.fieldType == 'Array' %}
+        {{ render_array_size(arrayField.element, 'elem') }}
+        {% else %}
+        size += {{ arrayField.element.byteLength }};
+        {% endif %}
+    }
+    {% endif %}
+{% endmacro %}
+
+    // Array: {{ field.fieldName }}
+    {{ render_array_size(field, (baseExpr | default('result')) ~ '.' ~ field.fieldName) }}
+

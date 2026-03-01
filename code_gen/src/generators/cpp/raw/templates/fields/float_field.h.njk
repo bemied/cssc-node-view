@@ -1,0 +1,4 @@
+{#
+Float 字段定义微模板 (Raw Layer)
+#}
+    {{ field.precision | precisionToCppType }} {{ field.fieldName }} = {{ field.defaultValue | formatFloatLiteral(field.precision) }};  // {{ field.description }}

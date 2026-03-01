@@ -1,0 +1,192 @@
+{
+  "softwareName": "Unknown",
+  "description": "",
+  "commNodeList": [
+    {
+      "id": "comm_1765421911400_95lq6xnk0",
+      "name": "testCN",
+      "type": "active",
+      "nodeList": [
+        {
+          "id": "_4a7664b7_525e_4d39_b7a0_5003f4c6f99a",
+          "protocolName": "object_Object",
+          "description": "",
+          "dispatch": {
+            "mode": "single",
+            "field": "messageId",
+            "type": "UnsignedInt",
+            "byteOrder": "big",
+            "offset": 0,
+            "size": 2
+          },
+          "messages": {
+            "0x01": {
+              "name": "NewMessage1",
+              "defaultByteOrder": "big",
+              "structAlignment": 1,
+              "fields": [
+                {
+                  "type": "SignedInt",
+                  "id": "field_1765508809262_xp5m5a5yz",
+                  "expanded": false,
+                  "fieldName": "signedInt1",
+                  "description": "",
+                  "byteLength": 1,
+                  "validWhen": {
+                    "field": "",
+                    "value": null
+                  },
+                  "defaultValue": 0,
+                  "valueRange": [
+                    {
+                      "min": 0,
+                      "max": 10
+                    },
+                    {
+                      "min": 20,
+                      "max": 100
+                    }
+                  ],
+                  "unit": ""
+                },
+                {
+                  "type": "UnsignedInt",
+                  "id": "field_1765508809815_zxek1bwb8",
+                  "expanded": false,
+                  "fieldName": "unsignedInt1",
+                  "description": "",
+                  "byteLength": 2,
+                  "validWhen": {
+                    "field": "",
+                    "value": null
+                  },
+                  "defaultValue": 0,
+                  "valueRange": [],
+                  "unit": ""
+                },
+                {
+                  "type": "MessageId",
+                  "id": "field_1765508810399_l7z8muagg",
+                  "expanded": false,
+                  "fieldName": "messageId1",
+                  "description": "",
+                  "byteLength": 1,
+                  "baseType": "UnsignedInt",
+                  "messageIdValue": 0,
+                  "valueRange": []
+                },
+                {
+                  "type": "Float",
+                  "id": "field_1765508810998_98zbrclcy",
+                  "expanded": false,
+                  "fieldName": "float1",
+                  "description": "",
+                  "validWhen": {
+                    "field": "",
+                    "value": null
+                  },
+                  "precision": "float",
+                  "defaultValue": 0,
+                  "valueRange": [],
+                  "unit": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ff56f5e2_1070_42b3_b7bf_207ff447a78e",
+          "protocolName": "object_Object",
+          "description": "",
+          "dispatch": {
+            "mode": "single",
+            "field": "messageId",
+            "type": "UnsignedInt",
+            "byteOrder": "big",
+            "offset": 0,
+            "size": 2
+          },
+          "messages": {
+            "0x01": {
+              "name": "NewMessage2",
+              "defaultByteOrder": "big",
+              "fields": [
+                {
+                  "type": "Bcd",
+                  "id": "field_1765425159996_n8igalfmg",
+                  "expanded": false,
+                  "fieldName": "bcd",
+                  "description": "",
+                  "byteLength": 1,
+                  "validWhen": {
+                    "field": "",
+                    "value": null
+                  },
+                  "defaultValue": "0",
+                  "valueRange": []
+                },
+                {
+                  "type": "Timestamp",
+                  "id": "field_1765425160756_ap2urxbkn",
+                  "expanded": false,
+                  "fieldName": "timestamp",
+                  "description": "",
+                  "byteLength": 1,
+                  "unit": "day-milliseconds"
+                },
+                {
+                  "type": "String",
+                  "id": "field_1765425161487_hn53biyw1",
+                  "expanded": false,
+                  "fieldName": "string",
+                  "description": "",
+                  "length": "10",
+                  "encoding": "utf8",
+                  "validWhen": {
+                    "field": "",
+                    "value": null
+                  },
+                  "defaultValue": "0"
+                },
+                {
+                  "type": "Bitfield",
+                  "id": "field_1765425162195_l76owg9xd",
+                  "expanded": false,
+                  "fieldName": "bitfield",
+                  "description": "",
+                  "byteLength": 1,
+                  "validWhen": {
+                    "field": "",
+                    "value": null
+                  },
+                  "subFields": [
+                    {
+                      "name": "开关",
+                      "startBit": 0,
+                      "endBit": "1",
+                      "maps": [
+                        {
+                          "value": "0",
+                          "meaning": "On"
+                        },
+                        {
+                          "value": "1",
+                          "meaning": "Off"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "错误码",
+                      "startBit": "2",
+                      "endBit": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

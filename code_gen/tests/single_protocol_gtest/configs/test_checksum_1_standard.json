@@ -1,0 +1,20 @@
+{
+  "name": "ChecksumStandardProtocol",
+  "version": "1.0",
+  "description": "Test Case 1: Standard CRC16-Modbus covering multiple fields",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "fields": [
+    { "type": "UnsignedInt", "byteLength": 1, "fieldName": "start_marker" },
+    { "type": "UnsignedInt", "byteLength": 4, "fieldName": "payload" },
+    { "type": "UnsignedInt", "byteLength": 1, "fieldName": "end_marker" },
+    {
+      "type": "Checksum",
+      "fieldName": "crc",
+      "algorithm": "crc16-modbus",
+      "rangeStartRef": "start_marker",
+      "rangeEndRef": "end_marker",
+      "parameters": {}
+    }
+  ]
+}

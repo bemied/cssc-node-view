@@ -1,0 +1,78 @@
+{
+    "name": "TestDirectionReceiveProtocol",
+    "description": "direction=receive 测试协议 - 仅生成反序列化方向代码（parse_from / from_raw / deserialize_*）",
+    "version": "1.0",
+    "defaultByteOrder": "little",
+    "structAlignment": 1,
+    "direction": "receive",
+    "fields": [
+        {
+            "type": "UnsignedInt",
+            "fieldName": "frame_header",
+            "description": "帧头标识",
+            "byteLength": 2,
+            "defaultValue": 43981
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "payload_length",
+            "description": "载荷长度",
+            "byteLength": 2
+        },
+        {
+            "type": "Encode",
+            "fieldName": "device_type",
+            "description": "设备类型编码",
+            "baseType": "UnsignedInt",
+            "byteLength": 1,
+            "maps": [
+                { "value": 0, "meaning": "未知设备" },
+                { "value": 1, "meaning": "传感器" },
+                { "value": 2, "meaning": "执行器" },
+                { "value": 3, "meaning": "网关" }
+            ]
+        },
+        {
+            "type": "SignedInt",
+            "fieldName": "signal_strength",
+            "description": "信号强度",
+            "byteLength": 2,
+            "unit": "dBm",
+            "valueRange": [
+                { "min": -120, "max": 0 }
+            ]
+        },
+        {
+            "type": "Timestamp",
+            "fieldName": "receive_time",
+            "description": "接收时间戳",
+            "byteLength": 4,
+            "unit": "milliseconds"
+        },
+        {
+            "type": "Array",
+            "fieldName": "sensor_data",
+            "description": "传感器数据数组（固定3个元素）",
+            "count": 3,
+            "element": {
+                "type": "Float",
+                "fieldName": "value",
+                "description": "采样值",
+                "precision": "float"
+            }
+        },
+        {
+            "type": "Bcd",
+            "fieldName": "firmware_version",
+            "description": "固件版本号（BCD编码）",
+            "byteLength": 2
+        },
+        {
+            "type": "Reserved",
+            "fieldName": "reserved_1",
+            "description": "保留字段",
+            "byteLength": 2,
+            "fillValue": "FF"
+        }
+    ]
+}

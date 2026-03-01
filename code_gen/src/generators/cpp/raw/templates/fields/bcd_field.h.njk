@@ -1,0 +1,6 @@
+{#
+Bcd 字段定义微模板 (Raw Layer)
+
+BCD 存储为字符串（解码后的十进制）
+#}
+    std::string {{ field.fieldName }}{% if field.hasDefaultValue %} = {{ field.defaultValue }}{% else %} = ""{% endif %};  // {{ field.description }} (BCD, {{ field.byteLength }} 字节)

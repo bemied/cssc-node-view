@@ -1,0 +1,7 @@
+{#
+Float 字段定义微模板 (Domain Layer)
+#}
+    {{ field.precision | precisionToCppType }} {{ field.fieldName }} = {{ field.defaultValue | formatFloatLiteral(field.precision) }};  // {{ field.description }}
+{% if field.hasValidWhen %}
+    bool {{ field.fieldName | toValidFlagName }} = false;  // {{ field.fieldName }} 有效性标志
+{% endif %}

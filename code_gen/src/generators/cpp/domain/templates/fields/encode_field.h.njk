@@ -1,0 +1,9 @@
+{#
+Encode 字段定义微模板 (Domain Layer)
+#}
+{% set cppType = field.byteLength | encodeValueType(field.baseType) %}
+    {{ cppType }} {{ field.valueFieldName }} = 0;  // {{ field.description }} 值
+    std::string {{ field.meaningFieldName }} = "Unknown";  // {{ field.description }} 含义
+{% if field.hasValidWhen %}
+    bool {{ field.fieldName | toValidFlagName }} = false;  // {{ field.fieldName }} 有效性标志
+{% endif %}

@@ -1,0 +1,30 @@
+{
+    "name": "Heartbeat",
+    "version": "1.0",
+    "description": "心跳协议",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "UnsignedInt",
+            "fieldName": "messageId",
+            "byteLength": 2,
+            "description": "消息ID",
+            "defaultValue": 2
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "sequence",
+            "byteLength": 4,
+            "description": "序列号"
+        },
+        {
+            "type": "Timestamp",
+            "fieldName": "timestamp",
+            "byteLength": 8,
+            "unit": "milliseconds",
+            "description": "时间戳"
+        }
+    ]
+}
+

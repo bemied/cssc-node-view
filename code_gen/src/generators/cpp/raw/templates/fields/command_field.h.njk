@@ -1,0 +1,14 @@
+{#
+Command 字段定义微模板 (Raw Layer)
+#}
+{% set cmdType = field.byteLength | byteLengthToCppType(field.isSigned) %}
+    // Command 字段: {{ field.fieldName }}
+    {{ cmdType }} {{ field.commandFieldName }} = 0;  // {{ field.description }} (命令字)
+{% for caseValue, caseField in field.cases %}
+
+    // 命令分支: {{ caseValue }} - {{ caseField.fieldName }}
+{%- set parentField = field -%}
+{%- set field = caseField %}
+    {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_field.h.njk" %}
+{%- set field = parentField -%}
+{% endfor %}

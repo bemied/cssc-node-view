@@ -1,0 +1,83 @@
+{#
+Array Raw -> Domain 转换微模板
+
+职责：将 Raw 数组转换为 Domain 数组，遵循 validWhen 语义：
+- 数组元素总是被转换
+- 当 validWhen 不满足时，跳过范围校验/映射等业务逻辑
+#}
+{% set arrayField = field %}
+{
+    // 转换数组字段: {{ arrayField.fieldName }}
+{% set parentRawPrefix = rawPrefix -%}
+{%- set parentResultPrefix = resultPrefix %}
+    const auto& raw_array = {{ parentRawPrefix }}{{ arrayField.fieldName }};
+    {{ parentResultPrefix }}{{ arrayField.fieldName }}.clear();
+    {{ parentResultPrefix }}{{ arrayField.fieldName }}.reserve(raw_array.size());
+
+    {% if arrayField.hasValidWhen %}
+    bool apply_logic = false;
+    if ({{ buildValidWhenAccessPath(arrayField.validWhen, parentRawPrefix, parentResultPrefix) }} == {{ arrayField.validWhen.expectedValue }}) {
+        {{ parentResultPrefix }}{{ arrayField.fieldName | toValidFlagName }} = true;
+        apply_logic = true;
+    } else {
+        {{ parentResultPrefix }}{{ arrayField.fieldName | toValidFlagName }} = false;
+        apply_logic = false;
+    }
+    {% endif %}
+
+    for (size_t i = 0; i < raw_array.size(); ++i) {
+        const auto& raw_elem = raw_array[i];
+
+        struct RawElemWrapper {
+            {{ arrayField.element | domainFieldToRawCppType(protocolName) }} {{ arrayField.element.fieldName }};
+        };
+        RawElemWrapper raw_elem_wrapper{ raw_elem };
+
+        {% if arrayField.elementUsesWrapper %}
+        {{ arrayField.element | domainFieldToCppType(protocolName) }} elem{};
+{%- set parentField = field -%}
+{%- set rawPrefix = "raw_elem_wrapper." -%}
+{%- set resultPrefix = "elem." -%}
+{%- if arrayField.hasValidWhen %}
+        if (apply_logic) {
+{%- set field = arrayField.element %}
+            {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+        } else {
+{%- set field = arrayField.elementNoLogic %}
+            {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+        }
+{%- else -%}
+{%- set field = arrayField.element %}
+        {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+{%- endif -%}
+{%- set field = parentField %}
+        {{ parentResultPrefix }}{{ arrayField.fieldName }}.push_back(elem);
+        {% else %}
+        struct ElemWrapper {
+            {{ arrayField.element | domainFieldToCppType(protocolName) }} {{ arrayField.element.fieldName }};
+        };
+        ElemWrapper elem_wrapper{};
+{%- set parentField = field -%}
+{%- set rawPrefix = "raw_elem_wrapper." -%}
+{%- set resultPrefix = "elem_wrapper." -%}
+{%- if arrayField.hasValidWhen %}
+        if (apply_logic) {
+{%- set field = arrayField.element %}
+            {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+        } else {
+{%- set field = arrayField.elementNoLogic %}
+            {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+        }
+{%- else -%}
+{%- set field = arrayField.element %}
+        {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+{%- endif -%}
+{%- set field = parentField %}
+        {{ parentResultPrefix }}{{ arrayField.fieldName }}.push_back(elem_wrapper.{{ arrayField.element.fieldName }});
+        {% endif %}
+    }
+
+    {% set rawPrefix = parentRawPrefix %}
+    {% set resultPrefix = parentResultPrefix %}
+}
+

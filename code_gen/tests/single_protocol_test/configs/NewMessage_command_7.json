@@ -1,0 +1,117 @@
+{
+  "name": "NewMessage_command_7",
+  "description": "大端序下，对4字节、8字节命令字字段进行有效性条件设置测试。这里使用非命令字字段（例如：无符号整数）作为有效性条件。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "Command",
+      "fieldName": "command_4byte",
+      "description": "",
+      "baseType": "UnsignedInt",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "unsignedInt_1byte",
+        "value": 1
+      },
+      "cases": {
+        "1000": {
+          "type": "UnsignedInt",
+          "id": "field_1767935295630_qruxwfnov",
+          "level": 1,
+          "parentId": "field_1767935293376_x9ux98bdf",
+          "expanded": false,
+          "fieldName": "unsignedInt_4_2byte",
+          "description": "",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        "2000": {
+          "type": "String",
+          "id": "field_1767935299015_camj7bf77",
+          "level": 1,
+          "parentId": "field_1767935293376_x9ux98bdf",
+          "expanded": false,
+          "fieldName": "string_4_4byte",
+          "description": "",
+          "length": 4,
+          "encoding": "utf8",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": ""
+        }
+      }
+    },
+    {
+      "type": "Command",
+      "fieldName": "command_8byte",
+      "description": "",
+      "baseType": "UnsignedInt",
+      "byteLength": 8,
+      "validWhen": {
+        "field": "unsignedInt_1byte",
+        "value": 2
+      },
+      "cases": {
+        "10000": {
+          "type": "UnsignedInt",
+          "id": "field_1767935308632_11mb1asow",
+          "level": 1,
+          "parentId": "field_1767935304304_f3v5a9fqi",
+          "expanded": false,
+          "fieldName": "unsignedInt_8_2byte",
+          "description": "",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        "20000": {
+          "type": "String",
+          "id": "field_1767935316358_bk32ga0pq",
+          "level": 1,
+          "parentId": "field_1767935304304_f3v5a9fqi",
+          "expanded": false,
+          "fieldName": "string_8_4byte",
+          "description": "",
+          "length": 4,
+          "encoding": "utf8",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": ""
+        }
+      }
+    }
+  ]
+}

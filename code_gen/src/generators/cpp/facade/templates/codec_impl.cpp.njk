@@ -1,0 +1,113 @@
+{#
+Facade 实现文件模板（Codec）
+
+职责：生成门面接口实现
+
+输出文件: {Protocol}_codec.cpp
+
+模板变量:
+  protocolName - 协议名称
+  byteOrder - 字节序
+  canSerialize - 是否可序列化
+  canDeserialize - 是否可反序列化
+  fields - 字段 ViewModel 列表
+#}
+/**
+ * {{ protocolName }}_codec.cpp
+ *
+ * 协议编解码接口实现
+ *
+ * 警告：本文件由代码生成器自动生成，请勿手动修改。
+ */
+
+#include "{{ protocolName | toFunctionPrefix }}_codec.h"
+#include "{{ protocolName | toFunctionPrefix }}_domain.h"
+
+namespace protocol_parser {
+
+{% if canDeserialize %}
+/**
+ * 一键反序列化 {{ protocolName }}
+ */
+ParseResult deserialize_{{ protocolName }}(
+    const uint8_t* buffer,
+    size_t length,
+    {{ protocolName | toDomainStructName }}& result,
+    ByteOrder byte_order
+) {
+    if (!buffer) {
+        return ParseResult(ErrorCode::InvalidFormat, 0, "Null buffer");
+    }
+
+    // 阶段 1: Raw 层 - 二进制 → Raw 结构体
+    {{ protocolName | toRawStructName }} raw;
+    RawDeserializeResult raw_result = raw.parse_from(buffer, length, byte_order);
+    if (!raw_result.is_success()) {
+        // Raw 层失败：转换为 Facade 层类型
+        return ParseResult(raw_result.code, raw_result.bytes_consumed, raw_result.message);
+    }
+
+    // 阶段 2: Domain 层 - Raw 结构体 → Domain 结构体
+    DomainConvertResult domain_result = convert_{{ protocolName }}_from_raw(raw, result);
+    if (!domain_result.is_success()) {
+        // Domain 层失败：bytes_consumed 仍使用 Raw 层的值（表示解析到哪里）
+        return ParseResult(domain_result.code, raw_result.bytes_consumed, domain_result.message);
+    }
+
+    // 成功
+    return ParseResult::success(raw_result.bytes_consumed);
+}
+{% endif %}
+
+{% if canSerialize %}
+/**
+ * 一键序列化 {{ protocolName }}
+ */
+WriteResult serialize_{{ protocolName }}(
+    const {{ protocolName | toDomainStructName }}& result,
+    uint8_t* buffer,
+    size_t buffer_size,
+    ByteOrder byte_order
+) {
+    if (!buffer) {
+        return WriteResult(ErrorCode::InvalidFormat, 0, "Null buffer");
+    }
+
+    // 阶段 1: Domain 层 - Domain 结构体 → Raw 结构体
+    {{ protocolName | toRawStructName }} raw{};
+    DomainConvertResult domain_result = convert_{{ protocolName }}_to_raw(result, raw);
+    if (!domain_result.is_success()) {
+        // Domain 层失败：尚未写入任何字节
+        return WriteResult(domain_result.code, 0, domain_result.message);
+    }
+
+    // 阶段 2: Raw 层 - Raw 结构体 → 二进制
+    RawSerializeResult raw_result = raw.serialize_to(buffer, buffer_size, byte_order);
+    if (!raw_result.is_success()) {
+        // Raw 层失败：返回失败前已写入的字节数
+        return WriteResult(raw_result.code, raw_result.bytes_written, raw_result.message);
+    }
+
+    // 成功
+    return WriteResult::success(raw_result.bytes_written);
+}
+{% endif %}
+
+/**
+ * 获取 {{ protocolName }} 序列化后的实际大小
+ *
+ * 根据字段内容动态计算，正确处理变长字段
+ */
+size_t get_{{ protocolName }}_serialized_size(
+    const {{ protocolName | toDomainStructName }}& result
+) {
+    size_t size = 0;
+
+{% for field in fields %}
+{% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_size.cpp.njk" %}
+{% endfor %}
+
+    return size;
+}
+
+} // namespace protocol_parser

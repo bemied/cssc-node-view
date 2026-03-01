@@ -1,0 +1,80 @@
+{
+  "name": "NewMessage_bcd_4",
+  "description": "小端序下，对BCD码1、2、4、8字节进行取值范围测试。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Bcd",
+      "fieldName": "bcd_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": "",
+      "valueRange": [
+        {
+          "min": "00",
+          "max": "10"
+        }
+      ]
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "bcd_2byte",
+      "description": "",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": "",
+      "valueRange": [
+        {
+          "min": "0000",
+          "max": "0124"
+        }
+      ]
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "bcd_4byte",
+      "description": "",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": "",
+      "valueRange": [
+        {
+          "min": "00000000",
+          "max": "00000100"
+        }
+      ]
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "bcd_8byte",
+      "description": "",
+      "byteLength": 8,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": "",
+      "valueRange": [
+        {
+          "min": "0000000000000000",
+          "max": "0000000100000000"
+        }
+      ]
+    }
+  ]
+}

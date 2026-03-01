@@ -1,0 +1,474 @@
+{
+  "name": "NewMessage_comprehensive_1",
+  "description": "大端序下，针对综合测试，设计了一个简易版设备状态监控协议，包括状态数据结构体（运行模式、报警状态、设备状态、温度等数据）、控制命令结构体（启动设备、停止设备、运行模式切换等命令）、命令应答结构体（设备启动成功、模式切换成功、超时等应答）。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "MessageId",
+      "fieldName": "messageId",
+      "description": "报文标识：0x0001",
+      "byteLength": 2,
+      "baseType": "UnsignedInt",
+      "messageIdValue": 1,
+      "valueRange": []
+    },
+    {
+      "type": "String",
+      "fieldName": "version",
+      "description": "版本号",
+      "length": 4,
+      "encoding": "utf8",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": ""
+    },
+    {
+      "type": "Timestamp",
+      "fieldName": "send_time",
+      "description": "发送时间",
+      "byteLength": 8,
+      "unit": "milliseconds"
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "deceive_id",
+      "description": "设备ID",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "Bitfield",
+      "fieldName": "deceive_type",
+      "description": "设备类型：0-机器人、1-传感器",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "subFields": [
+        {
+          "name": "deceive_type",
+          "startBit": 0,
+          "endBit": 1,
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "机器人"
+            },
+            {
+              "value": 1,
+              "meaning": "传感器"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Command",
+      "fieldName": "command1",
+      "description": "",
+      "baseType": "UnsignedInt",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "cases": {
+        "1": {
+          "type": "Struct",
+          "id": "field_1768897368438_xfna5m20m",
+          "level": 1,
+          "parentId": "field_1768897344598_smjvd4rli",
+          "expanded": true,
+          "fieldName": "struct1",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "Encode",
+              "id": "field_1768897390754_84ouhdlsg",
+              "level": 2,
+              "parentId": "field_1768897368438_xfna5m20m",
+              "expanded": false,
+              "fieldName": "run_mode",
+              "description": "运行模式：1=自动模式，2=手动模式，3=校准模式，4=休眠模式。",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 1,
+                  "meaning": "自动模式"
+                },
+                {
+                  "value": 2,
+                  "meaning": "手动模式"
+                },
+                {
+                  "value": 3,
+                  "meaning": "校准模式"
+                },
+                {
+                  "value": 4,
+                  "meaning": "休眠模式"
+                }
+              ]
+            },
+            {
+              "type": "Bitfield",
+              "id": "field_1768897566889_baernp8jf",
+              "level": 2,
+              "parentId": "field_1768897368438_xfna5m20m",
+              "expanded": false,
+              "fieldName": "alarm",
+              "description": "报警状态：0-正常、1-超温报警、2-低温报警、3-过压报警、4-欠压报警、5-过流报警、6-断流报警",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "subFields": [
+                {
+                  "name": "alarm_status",
+                  "startBit": 0,
+                  "endBit": 3,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "正常"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "超温报警"
+                    },
+                    {
+                      "value": 2,
+                      "meaning": "低温报警"
+                    },
+                    {
+                      "value": 3,
+                      "meaning": "过压报警"
+                    },
+                    {
+                      "value": 4,
+                      "meaning": "欠压报警"
+                    },
+                    {
+                      "value": 5,
+                      "meaning": "过流报警"
+                    },
+                    {
+                      "value": 6,
+                      "meaning": "断流报警"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Encode",
+              "id": "field_1768897728038_vkkhx80g3",
+              "level": 2,
+              "parentId": "field_1768897368438_xfna5m20m",
+              "expanded": false,
+              "fieldName": "deceive_status",
+              "description": "设备状态：0-在线、1-离线、2-异常",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "在线"
+                },
+                {
+                  "value": 1,
+                  "meaning": "离线"
+                },
+                {
+                  "value": 2,
+                  "meaning": "异常"
+                }
+              ]
+            },
+            {
+              "type": "SignedInt",
+              "id": "field_1768898151942_6bszbfarr",
+              "level": 2,
+              "parentId": "field_1768897368438_xfna5m20m",
+              "expanded": false,
+              "fieldName": "temperature",
+              "description": "温度值",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": "℃"
+            },
+            {
+              "type": "Float",
+              "id": "field_1768898153529_7m0j0bblm",
+              "level": 2,
+              "parentId": "field_1768897368438_xfna5m20m",
+              "expanded": false,
+              "fieldName": "voltage",
+              "description": "电压值",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "precision": "float",
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": "V"
+            },
+            {
+              "type": "Float",
+              "id": "field_1768898155588_5dfts7fab",
+              "level": 2,
+              "parentId": "field_1768897368438_xfna5m20m",
+              "expanded": false,
+              "fieldName": "current",
+              "description": "电流值",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "precision": "float",
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": "A"
+            }
+          ]
+        },
+        "2": {
+          "type": "Struct",
+          "id": "field_1768898324932_i81kee2qb",
+          "level": 1,
+          "parentId": "field_1768897344598_smjvd4rli",
+          "expanded": true,
+          "fieldName": "struct2",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "Encode",
+              "id": "field_1768898348671_elm0a5402",
+              "level": 2,
+              "parentId": "field_1768898324932_i81kee2qb",
+              "expanded": false,
+              "fieldName": "control_command",
+              "description": "控制命令：0-启动设备、1-停止设备、2-暂停运行、3-复位设备、4-清除报警",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "启动设备"
+                },
+                {
+                  "value": 1,
+                  "meaning": "停止设备"
+                },
+                {
+                  "value": 2,
+                  "meaning": "暂停运行"
+                },
+                {
+                  "value": 3,
+                  "meaning": "复位设备"
+                },
+                {
+                  "value": 4,
+                  "meaning": "清除报警"
+                }
+              ]
+            },
+            {
+              "type": "Encode",
+              "id": "field_1768898457008_b2kmabmi0",
+              "level": 2,
+              "parentId": "field_1768898324932_i81kee2qb",
+              "expanded": false,
+              "fieldName": "mode_change",
+              "description": "切换运行模式：0-切换自动模式、1-切换手动模式、2-切换校准模式、3-切换休眠模式",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "切换自动模式"
+                },
+                {
+                  "value": 1,
+                  "meaning": "切换手动模式"
+                },
+                {
+                  "value": 2,
+                  "meaning": "切换校准模式"
+                },
+                {
+                  "value": 3,
+                  "meaning": "切换休眠模式"
+                }
+              ]
+            }
+          ]
+        },
+        "3": {
+          "type": "Struct",
+          "id": "field_1768898583392_6x2wr3iga",
+          "level": 1,
+          "parentId": "field_1768897344598_smjvd4rli",
+          "expanded": true,
+          "fieldName": "struct3",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "Encode",
+              "id": "field_1768898596820_gt5naxwkd",
+              "level": 2,
+              "parentId": "field_1768898583392_6x2wr3iga",
+              "expanded": false,
+              "fieldName": "control_response",
+              "description": "控制反馈：0-启动成功、1-启动失败、2-不支持的命令、3-命令超时",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "启动成功"
+                },
+                {
+                  "value": 1,
+                  "meaning": "启动失败"
+                },
+                {
+                  "value": 2,
+                  "meaning": "不支持的命令"
+                },
+                {
+                  "value": 3,
+                  "meaning": "命令超时"
+                }
+              ]
+            },
+            {
+              "type": "Encode",
+              "id": "field_1768898728620_4jxvvo5vu",
+              "level": 2,
+              "parentId": "field_1768898583392_6x2wr3iga",
+              "expanded": false,
+              "fieldName": "change_response",
+              "description": "模式切换反馈：0-切换成功、1-切换失败、2-找不到对应模式、3-切换超时",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "切换成功"
+                },
+                {
+                  "value": 1,
+                  "meaning": "切换失败"
+                },
+                {
+                  "value": 2,
+                  "meaning": "找不到对应模式"
+                },
+                {
+                  "value": 3,
+                  "meaning": "切换超时"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "flag",
+      "description": "动态关联数组大小",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "Array",
+      "fieldName": "array1",
+      "description": "需补充的数据",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "count": null,
+      "countFromField": "flag",
+      "element": {
+        "type": "String",
+        "fieldName": "data",
+        "description": "",
+        "length": 0,
+        "encoding": "utf8",
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "defaultValue": ""
+      }
+    }
+  ]
+}

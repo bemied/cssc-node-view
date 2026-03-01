@@ -1,0 +1,46 @@
+# 体系级全流程设计系统全局配置文件
+#
+# 此文件集中管理应用的配置信息，包括软件名称、版本信息等
+# 前端和后端都可以读取此配置文件
+
+# 应用基本信息
+app:
+  # 软件名称（用于界面显示）
+  name: 体系级全流程设计系统
+  # 软件英文名称（用于技术标识）
+  name_en: System-Level Full-Process Design System
+  # 软件简称
+  short_name: 体系级设计系统
+  # 版本号
+  version: 1.0.0
+  # 描述信息
+  description: 体系级全流程设计系统是一个综合性的设计工具平台
+
+# 前端配置
+frontend:
+  # 页面标题模板（{title} 会被替换为具体页面标题）
+  title_template: "{title} - 体系级全流程设计系统"
+  # 默认页面标题
+  default_title: 体系级全流程设计系统
+  # Logo 配置
+  logo:
+    # Logo 图片路径（相对于 public 目录）
+    path: /images/lingshu-logo.png
+    # Logo 替代文本
+    alt_text: 体系级全流程设计系统 Logo
+
+# 后端配置
+backend:
+  # 服务描述
+  description: 体系级全流程设计系统-服务端
+  # API 文档标题
+  api_title: 体系级全流程设计系统 API
+  # API 文档描述
+  api_description: 体系级全流程设计系统的后端服务接口文档
+
+# 构建配置
+build:
+  # 打包文件名前缀
+  filename_prefix: system-level-design-system
+  # 安装包显示名称
+  installer_name: 体系级全流程设计系统

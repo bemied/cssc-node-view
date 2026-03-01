@@ -1,0 +1,75 @@
+{
+    "name": "CommandTestProtocol",
+    "description": "Command类型全场景覆盖测试协议",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "UnsignedInt",
+            "fieldName": "magic",
+            "description": "协议魔数",
+            "byteLength": 2,
+            "defaultValue": 43981
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "version",
+            "description": "协议版本",
+            "byteLength": 1
+        },
+        {
+            "type": "Command",
+            "fieldName": "cmd_id",
+            "description": "命令字分发器",
+            "baseType": "UnsignedInt",
+            "byteLength": 1,
+            "validWhen": {
+                "field": "version",
+                "value": 1
+            },
+            "cases": {
+                "0x01": {
+                    "type": "Struct",
+                    "fieldName": "login_req",
+                    "description": "场景A: 标准结构体分支",
+                    "fields": [
+                        { "type": "UnsignedInt", "fieldName": "user_id", "byteLength": 4 },
+                        { "type": "String", "fieldName": "password", "length": 16 }
+                    ]
+                },
+                "0x02": {
+                    "type": "UnsignedInt",
+                    "fieldName": "simple_val",
+                    "description": "场景B: 基础类型分支 (测试非Struct支持)",
+                    "byteLength": 4
+                },
+                "0x03": {
+                    "type": "Array",
+                    "fieldName": "data_points",
+                    "description": "场景C: 数组类型分支 (测试复杂嵌套)",
+                    "count": 3,
+                    "element": {
+                        "type": "Float",
+                        "fieldName": "val",
+                        "precision": "float"
+                    }
+                },
+                "0xFF": {
+                    "type": "Struct",
+                    "fieldName": "error_info",
+                    "description": "场景D: 错误处理分支",
+                    "fields": [
+                        { "type": "UnsignedInt", "fieldName": "code", "byteLength": 2 },
+                        { "type": "String", "fieldName": "msg", "length": 0, "description": "变长字符串结尾" }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "Padding",
+            "description": "对齐填充，测试Command解析后的位置是否正确",
+            "byteLength": 1
+        }
+    ]
+}

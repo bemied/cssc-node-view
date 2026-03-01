@@ -1,0 +1,196 @@
+{
+  "name": "NewMessage_command_15",
+  "description": "大端序下，对命令字进行测试。主要测试数组字段作为分支，数组字段嵌套其它字段。数组属性为动态关联长度，这里使用无符号整数作为关联长度。数组中的字段：无符号整数、有符号整数、浮点数、字符串、时间戳。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "Command",
+      "fieldName": "command_1",
+      "description": "",
+      "baseType": "UnsignedInt",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "cases": {
+        "1": {
+          "type": "Array",
+          "id": "field_1768190443757_9q3gm4r94",
+          "level": 1,
+          "parentId": "field_1768190441734_ws5zoyd00",
+          "expanded": true,
+          "fieldName": "array_uint",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "count": null,
+          "countFromField": "unsignedInt_1byte",
+          "element": {
+            "type": "UnsignedInt",
+            "id": "field_1768190446382_8ujaq7d1i",
+            "level": 2,
+            "parentId": "field_1768190443757_9q3gm4r94",
+            "expanded": false,
+            "fieldName": "unsignedInt_2byte",
+            "description": "",
+            "byteLength": 2,
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "defaultValue": 0,
+            "valueRange": [],
+            "unit": ""
+          }
+        },
+        "2": {
+          "type": "Array",
+          "id": "field_1768190472575_06nf0m06y",
+          "level": 1,
+          "parentId": "field_1768190441734_ws5zoyd00",
+          "expanded": true,
+          "fieldName": "array_int",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "count": null,
+          "countFromField": "unsignedInt_1byte",
+          "element": {
+            "type": "SignedInt",
+            "id": "field_1768190475784_twh2anyxi",
+            "level": 2,
+            "parentId": "field_1768190472575_06nf0m06y",
+            "expanded": false,
+            "fieldName": "signedInt_2byte",
+            "description": "",
+            "byteLength": 2,
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "defaultValue": 0,
+            "valueRange": [],
+            "unit": ""
+          }
+        },
+        "3": {
+          "type": "Array",
+          "id": "field_1768190481583_03tkr3fu4",
+          "level": 1,
+          "parentId": "field_1768190441734_ws5zoyd00",
+          "expanded": true,
+          "fieldName": "array_float",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "count": null,
+          "countFromField": "unsignedInt_1byte",
+          "element": {
+            "type": "Float",
+            "id": "field_1768190485301_fk1bd85z9",
+            "level": 2,
+            "parentId": "field_1768190481583_03tkr3fu4",
+            "expanded": false,
+            "fieldName": "float_4byte",
+            "description": "",
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "precision": "float",
+            "defaultValue": 0,
+            "valueRange": [],
+            "unit": ""
+          }
+        },
+        "4": {
+          "type": "Array",
+          "id": "field_1768190489792_pxz06iuxp",
+          "level": 1,
+          "parentId": "field_1768190441734_ws5zoyd00",
+          "expanded": true,
+          "fieldName": "array_string",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "count": null,
+          "countFromField": "unsignedInt_1byte",
+          "element": {
+            "type": "String",
+            "id": "field_1768190493212_6qms9adb3",
+            "level": 2,
+            "parentId": "field_1768190489792_pxz06iuxp",
+            "expanded": false,
+            "fieldName": "string_4byte",
+            "description": "",
+            "length": 4,
+            "encoding": "utf8",
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "defaultValue": ""
+          }
+        },
+        "5": {
+          "type": "Array",
+          "id": "field_1768190501904_1e0w8vk5f",
+          "level": 1,
+          "parentId": "field_1768190441734_ws5zoyd00",
+          "expanded": true,
+          "fieldName": "array_bcd",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "count": null,
+          "countFromField": "unsignedInt_1byte",
+          "element": {
+            "type": "Bcd",
+            "id": "field_1768190505221_j0xowzg4g",
+            "level": 2,
+            "parentId": "field_1768190501904_1e0w8vk5f",
+            "expanded": false,
+            "fieldName": "bcd_2byte",
+            "description": "",
+            "byteLength": 2,
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "defaultValue": "",
+            "valueRange": []
+          }
+        }
+      }
+    }
+  ]
+}

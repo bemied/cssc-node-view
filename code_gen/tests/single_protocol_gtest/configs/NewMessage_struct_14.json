@@ -1,0 +1,82 @@
+{
+  "name": "NewMessage_struct_14",
+  "description": "小端序下，对结构体进行多层嵌套测试。这里测试结构体嵌套一个数组，数组嵌套一个结构体。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Struct",
+      "fieldName": "struct_1",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "fields": [
+        {
+          "type": "UnsignedInt",
+          "fieldName": "unsignedInt_1_2byte",
+          "description": "",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        {
+          "type": "Array",
+          "fieldName": "array_1_struct",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "count": 3,
+          "element": {
+            "type": "Struct",
+            "fieldName": "struct_1_struct",
+            "description": "",
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "fields": [
+              {
+                "type": "UnsignedInt",
+                "fieldName": "unsignedInt_1_struct_2bbyte",
+                "description": "",
+                "byteLength": 2,
+                "validWhen": {
+                  "field": "",
+                  "value": null
+                },
+                "defaultValue": 0,
+                "valueRange": [],
+                "unit": ""
+              },
+              {
+                "type": "String",
+                "fieldName": "string_1_struct_4byte",
+                "description": "",
+                "length": 4,
+                "encoding": "utf8",
+                "validWhen": {
+                  "field": "",
+                  "value": null
+                },
+                "defaultValue": ""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

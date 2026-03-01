@@ -1,0 +1,11 @@
+{#
+UnsignedInt 字段定义微模板 (Domain Layer)
+#}
+{% if field.hasLsb %}
+    double {{ field.fieldName }}{% if field.hasDefaultValue %} = {{ field.defaultValue }} * {{ field.lsb }}{% else %} = 0.0{% endif %};  // {{ field.description }}
+{% else %}
+    {{ field.byteLength | byteLengthToCppType }} {{ field.fieldName }}{% if field.hasDefaultValue %} = {{ field.defaultValue }}{% else %} = 0{% endif %};  // {{ field.description }}
+{% endif %}
+{% if field.hasValidWhen %}
+    bool {{ field.fieldName | toValidFlagName }} = false;  // {{ field.fieldName }} 有效性标志
+{% endif %}

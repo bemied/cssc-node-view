@@ -1,0 +1,58 @@
+{
+    "name": "DataUpload",
+    "version": "1.0",
+    "description": "数据上传协议",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "UnsignedInt",
+            "fieldName": "messageId",
+            "byteLength": 2,
+            "description": "消息ID",
+            "defaultValue": 3
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "deviceId",
+            "byteLength": 4,
+            "description": "设备ID"
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "dataType",
+            "byteLength": 1,
+            "description": "数据类型"
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "dataLength",
+            "byteLength": 2,
+            "description": "数据长度"
+        },
+        {
+            "type": "Float",
+            "fieldName": "temperature",
+            "byteLength": 4,
+            "precision": "float",
+            "description": "温度值",
+            "unit": "°C"
+        },
+        {
+            "type": "Float",
+            "fieldName": "humidity",
+            "byteLength": 4,
+            "precision": "float",
+            "description": "湿度值",
+            "unit": "%"
+        },
+        {
+            "type": "Timestamp",
+            "fieldName": "collectTime",
+            "byteLength": 8,
+            "unit": "milliseconds",
+            "description": "采集时间戳"
+        }
+    ]
+}
+

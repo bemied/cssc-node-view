@@ -1,0 +1,6 @@
+{#
+Timestamp 字段定义微模板 (Raw Layer)
+
+Timestamp 本质是无符号整数 + 单位元数据
+#}
+    {{ field.byteLength | byteLengthToCppType }} {{ field.fieldName }} = 0;  // {{ field.description }} (Timestamp, {{ field.unit }})

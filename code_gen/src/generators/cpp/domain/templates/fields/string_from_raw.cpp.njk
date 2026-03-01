@@ -1,0 +1,19 @@
+{#
+String Raw → Domain 转换微模板
+
+String 字段存储为字符串，直接复制
+#}
+{
+    // 转换字段: {{ field.fieldName }} (String)
+    {% if field.hasValidWhen %}
+    if ({{ buildValidWhenAccessPath(field.validWhen, rawPrefix, resultPrefix) }} == {{ field.validWhen.expectedValue }}) {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = true;
+        {{ resultPrefix }}{{ field.fieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+    } else {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = false;
+        {{ resultPrefix }}{{ field.fieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+    }
+    {% else %}
+    {{ resultPrefix }}{{ field.fieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+    {% endif %}
+}

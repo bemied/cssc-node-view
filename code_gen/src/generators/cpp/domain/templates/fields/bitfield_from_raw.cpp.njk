@@ -1,0 +1,64 @@
+{#
+Bitfield Raw → Domain conversion micro-template
+#}
+{
+    // Convert field: {{ field.fieldName }}
+    {% if field.hasValidWhen %}
+    bool apply_logic = false;
+    if ({{ buildValidWhenAccessPath(field.validWhen, rawPrefix, resultPrefix) }} == {{ field.validWhen.expectedValue }}) {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = true;
+        apply_logic = true;
+    } else {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = false;
+        apply_logic = false;
+    }
+
+    uint64_t {{ field.fieldName }}_raw = static_cast<uint64_t>({{ rawPrefix }}{{ field.fieldName }});
+{% for subField in field.subFields %}
+    {
+{% if subField.bitLength == 64 %}
+        uint64_t mask = ~0ULL;
+{% else %}
+        uint64_t mask = (1ULL << {{ subField.bitLength }}) - 1;
+{% endif %}
+        uint64_t {{ subField.name }}_value = ({{ field.fieldName }}_raw >> {{ subField.startBit }}) & mask;
+        {{ resultPrefix }}{{ field.fieldName }}.{{ subField.name }} = {{ subField.name }}_value;
+{% if subField.hasMaps %}
+        if (apply_logic) {
+            std::string {{ subField.name }}_meaning = "";
+{% for map in subField.maps %}
+            if ({{ subField.name }}_value == {{ map.value }}) {
+                {{ subField.name }}_meaning = "{{ map.meaning }}";
+            }
+{% endfor %}
+            {{ resultPrefix }}{{ field.fieldName }}.{{ subField.meaningFieldName }} = {{ subField.name }}_meaning;
+        } else {
+            {{ resultPrefix }}{{ field.fieldName }}.{{ subField.meaningFieldName }} = "";
+        }
+{% endif %}
+    }
+{% endfor %}
+    {% else %}
+    uint64_t {{ field.fieldName }}_raw = static_cast<uint64_t>({{ rawPrefix }}{{ field.fieldName }});
+{% for subField in field.subFields %}
+    {
+{% if subField.bitLength == 64 %}
+        uint64_t mask = ~0ULL;
+{% else %}
+        uint64_t mask = (1ULL << {{ subField.bitLength }}) - 1;
+{% endif %}
+        uint64_t {{ subField.name }}_value = ({{ field.fieldName }}_raw >> {{ subField.startBit }}) & mask;
+        {{ resultPrefix }}{{ field.fieldName }}.{{ subField.name }} = {{ subField.name }}_value;
+{% if subField.hasMaps %}
+        std::string {{ subField.name }}_meaning = "";
+{% for map in subField.maps %}
+        if ({{ subField.name }}_value == {{ map.value }}) {
+            {{ subField.name }}_meaning = "{{ map.meaning }}";
+        }
+{% endfor %}
+        {{ resultPrefix }}{{ field.fieldName }}.{{ subField.meaningFieldName }} = {{ subField.name }}_meaning;
+{% endif %}
+    }
+{% endfor %}
+    {% endif %}
+}

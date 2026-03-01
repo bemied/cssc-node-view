@@ -1,0 +1,32 @@
+{#
+MessageId 序列化微模板
+
+MessageId 根据 baseType 使用 unsigned 或 signed integer API
+#}
+{% if field.baseType == 'SignedInt' %}
+{% set cppType = field.byteLength | byteLengthToCppType(true) %}
+    // 序列化字段: {{ field.fieldName }} (MessageId, signed)
+    // MessageId 固定值校验
+    if ({{ fieldAccessPrefix }}{{ field.fieldName }} != static_cast<{{ cppType }}>({{ field._meta.messageIdValue | default(0) }})) {
+        return make_serialize_error(ctx, ErrorCode::InvalidValue, "Invalid messageId");
+    }
+    {
+        RawSerializeResult r = serialize_signed_int_generic<{{ cppType }}>(ctx, {{ fieldAccessPrefix }}{{ field.fieldName }});
+        if (!r.is_success()) {
+            return r;
+        }
+    }
+{% else %}
+{% set cppType = field.byteLength | byteLengthToCppType %}
+    // 序列化字段: {{ field.fieldName }} (MessageId, unsigned)
+    // MessageId 固定值校验
+    if ({{ fieldAccessPrefix }}{{ field.fieldName }} != static_cast<{{ cppType }}>({{ field._meta.messageIdValue | default(0) }})) {
+        return make_serialize_error(ctx, ErrorCode::InvalidValue, "Invalid messageId");
+    }
+    {
+        RawSerializeResult r = serialize_unsigned_int_generic<{{ cppType }}>(ctx, {{ fieldAccessPrefix }}{{ field.fieldName }});
+        if (!r.is_success()) {
+            return r;
+        }
+    }
+{% endif %}

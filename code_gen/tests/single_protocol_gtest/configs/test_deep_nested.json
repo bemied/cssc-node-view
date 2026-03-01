@@ -1,0 +1,75 @@
+{
+    "name": "TestDeepNestedProtocol",
+    "description": "极限嵌套测试 - 验证 5 层以上深度的结构体解析能力",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "Struct",
+            "fieldName": "root_container",
+            "description": "Level 0: 根容器",
+            "fields": [
+                {
+                    "type": "Struct",
+                    "fieldName": "level_1",
+                    "description": "Level 1",
+                    "fields": [
+                        {
+                            "type": "Struct",
+                            "fieldName": "level_2",
+                            "description": "Level 2",
+                            "fields": [
+                                {
+                                    "type": "Struct",
+                                    "fieldName": "level_3",
+                                    "description": "Level 3",
+                                    "fields": [
+                                        {
+                                            "type": "Struct",
+                                            "fieldName": "level_4",
+                                            "description": "Level 4",
+                                            "fields": [
+                                                {
+                                                    "type": "Struct",
+                                                    "fieldName": "level_5",
+                                                    "description": "Level 5: 极限深度入口",
+                                                    "fields": [
+                                                        {
+                                                            "type": "UnsignedInt",
+                                                            "fieldName": "deep_magic_u32",
+                                                            "byteLength": 4,
+                                                            "defaultValue": 3735928559,
+                                                            "description": "Level 6: 实际数据 (0xDEADBEEF)"
+                                                        },
+                                                        {
+                                                            "type": "String",
+                                                            "fieldName": "deep_message",
+                                                            "length": 10,
+                                                            "description": "Level 6: 深层字符串"
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "UnsignedInt",
+                                                    "fieldName": "level_4_checksum",
+                                                    "byteLength": 2
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "footer_marker",
+            "byteLength": 1
+        }
+    ]
+}
+

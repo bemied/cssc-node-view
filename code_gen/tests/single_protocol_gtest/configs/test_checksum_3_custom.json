@@ -1,0 +1,27 @@
+{
+  "name": "ChecksumCustomProtocol",
+  "version": "1.0",
+  "description": "Test Case 3: Custom algorithm parameters with Little Endian byte order",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "fields": [
+    { "type": "UnsignedInt", "byteLength": 4, "fieldName": "magic_word" },
+    { "type": "UnsignedInt", "byteLength": 2, "fieldName": "version" },
+    {
+      "type": "Checksum",
+      "fieldName": "custom_fcs",
+      "algorithm": "custom",
+      "byteLength": 2,
+      "rangeStartRef": "magic_word",
+      "rangeEndRef": "version",
+      "parameters": {
+        "poly": 4129,
+        "init": 0,
+        "xorOut": 0,
+        "refIn": true,
+        "refOut": true,
+        "byteOrder": "little"
+      }
+    }
+  ]
+}

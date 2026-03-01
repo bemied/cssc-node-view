@@ -1,0 +1,28 @@
+{#
+String 反序列化微模板
+
+职责：生成调用运行时框架 deserialize_string_generic 的代码
+
+约束（来自 AGENTS.md）：
+- 禁止在模板中实现通用算法
+- 只负责装配对运行时框架的调用
+
+String 字段支持两种模式：
+- 变长（length = 0）：读到 \0 结束
+- 定长（length > 0）：读取指定字节数
+
+模板变量:
+  field - 字段 ViewModel，包含以下属性:
+    - fieldName: 字段名称
+    - fieldType: 字段类型 ('String')
+    - length: 字符串长度 (0 = 变长)
+    - isVariableLength: 是否为变长字符串
+    - encoding: 字符编码 (默认 "ASCII")
+#}
+    // 反序列化字段: {{ field.fieldName }} (String, {% if field.isVariableLength %}变长{% else %}{{ field.length }} 字节{% endif %})
+    {
+        RawDeserializeResult r = {{ field.fieldType | deserializeApi }}(ctx, {{ fieldAccessPrefix }}{{ field.fieldName }}, {{ field.length }}, "{{ field.encoding | default('ASCII') }}");
+        if (!r.is_success()) {
+            return r;
+        }
+    }

@@ -1,0 +1,82 @@
+{
+    "name": "TestBcdProtocol",
+    "description": "BCD 类型测试协议 - 覆盖 json spec.md 中定义的所有标准属性",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "Bcd",
+            "fieldName": "bcd_1byte_basic",
+            "description": "场景1: 1字节基础BCD码，最小配置（仅必填字段，表示00-99）",
+            "byteLength": 1
+        },
+        {
+            "type": "Bcd",
+            "fieldName": "bcd_2byte_with_single_range",
+            "description": "场景2: 2字节，单个范围验证（0000-9999）",
+            "byteLength": 2,
+            "valueRange": [
+                { "min": "0000", "max": "9999" }
+            ]
+        },
+        {
+            "type": "Bcd",
+            "fieldName": "bcd_4byte_with_multi_range",
+            "description": "场景3: 4字节，多范围验证（用于不连续的有效值区间）",
+            "byteLength": 4,
+            "valueRange": [
+                { "min": "00000000", "max": "19999999" },
+                { "min": "50000000", "max": "59999999" },
+                { "min": "90000000", "max": "99999999" }
+            ]
+        },
+        {
+            "type": "Bcd",
+            "fieldName": "bcd_8byte_large",
+            "description": "场景4: 8字节，大长度BCD码（16位十进制数）",
+            "byteLength": 8
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "bcd_1byte_validity_indicator",
+            "description": "场景5: 1字节无符号整数，作为有效性指示字段",
+            "byteLength": 1,
+            "valueRange": [
+                { "min": 0, "max": 1 }
+            ]
+        },
+        {
+            "type": "Bcd",
+            "fieldName": "bcd_4byte_with_default",
+            "description": "场景6: 4字节，带默认值（用于序列化）",
+            "byteLength": 4,
+            "validWhen": {
+                "field": "bcd_1byte_validity_indicator",
+                "value": 1
+            },
+            "defaultValue": "12345678"
+        },
+        {
+            "type": "Bcd",
+            "fieldName": "bcd_2byte_comprehensive",
+            "description": "场景7: 2字节综合测试 - isValidityIndicator + 默认值 + 范围验证",
+            "byteLength": 2,
+            "defaultValue": "1234",
+            "valueRange": [
+                { "min": "0000", "max": "9999" }
+            ]
+        },
+        {
+            "type": "Bcd",
+            "fieldName": "bcd_8byte_comprehensive",
+            "description": "场景8: 8字节综合测试 - 范围验证 + 默认值",
+            "byteLength": 8,
+            "defaultValue": "1234567890123456",
+            "valueRange": [
+                { "min": "0000000000000000", "max": "9999999999999999" }
+            ]
+        }
+    ]
+}
+

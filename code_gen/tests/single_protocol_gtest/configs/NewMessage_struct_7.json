@@ -1,0 +1,162 @@
+{
+  "name": "NewMessage_struct_7",
+  "description": "大端序下，对结构体字段进行有效性条件设置测试。结构体内部字段：数组、结构体、报文标识、填充、保留字。将结构体struct_condition中的无符号整数作为有效性条件。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Struct",
+      "fieldName": "struct_condition",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "fields": [
+        {
+          "type": "UnsignedInt",
+          "fieldName": "unsignedInt_1byte",
+          "description": "",
+          "byteLength": 1,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "type": "Struct",
+      "fieldName": "struct_1",
+      "description": "",
+      "validWhen": {
+        "field": "struct_condition.unsignedInt_1byte",
+        "value": 1
+      },
+      "fields": [
+        {
+          "type": "Array",
+          "fieldName": "array_uint",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "count": 5,
+          "element": {
+            "type": "UnsignedInt",
+            "fieldName": "unsignedInt_1",
+            "description": "",
+            "byteLength": 1,
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "defaultValue": 0,
+            "valueRange": [],
+            "unit": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "Struct",
+      "fieldName": "struct_2",
+      "description": "",
+      "validWhen": {
+        "field": "struct_condition.unsignedInt_1byte",
+        "value": 2
+      },
+      "fields": [
+        {
+          "type": "Struct",
+          "fieldName": "struct_2_1",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "UnsignedInt",
+              "fieldName": "unsignedInt_1byte",
+              "description": "",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "SignedInt",
+              "fieldName": "signedInt_1byte",
+              "description": "",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "String",
+              "fieldName": "string_3byte",
+              "description": "",
+              "length": 3,
+              "encoding": "utf8",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Struct",
+      "fieldName": "struct_3",
+      "description": "",
+      "validWhen": {
+        "field": "struct_condition.unsignedInt_1byte",
+        "value": 3
+      },
+      "fields": [
+        {
+          "type": "MessageId",
+          "fieldName": "messageId_1byte",
+          "description": "",
+          "byteLength": 1,
+          "baseType": "UnsignedInt",
+          "messageIdValue": 4,
+          "valueRange": []
+        },
+        {
+          "type": "Padding",
+          "fieldName": "padding_1byte",
+          "description": "",
+          "byteLength": 1
+        },
+        {
+          "type": "Reserved",
+          "fieldName": "reserved_1byte",
+          "description": "",
+          "byteLength": 1
+        }
+      ]
+    }
+  ]
+}

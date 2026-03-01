@@ -1,0 +1,26 @@
+{#
+Bitfield 反序列化微模板
+
+职责：生成调用运行时框架 deserialize_unsigned_int_generic<T> 的代码
+
+约束（来自 AGENTS.md）：
+- 禁止在模板中实现通用算法
+- 只负责装配对运行时框架的调用
+- 禁止执行范围校验（Raw 层不处理）
+- 禁止执行 validWhen 条件判断（Raw 层不处理）
+
+模板变量:
+  field - 字段 ViewModel，包含以下属性:
+    - fieldName: 字段名称
+    - fieldType: 字段类型 ('Bitfield')
+    - byteLength: 字节长度 (1, 2, 4, 8)
+#}
+{# 使用 Filter 获取 C++ 类型 #}
+{% set cppType = field.byteLength | byteLengthToCppType %}
+    // 反序列化字段: {{ field.fieldName }}
+    {
+        RawDeserializeResult r = {{ field.fieldType | deserializeApi }}<{{ cppType }}>(ctx, {{ fieldAccessPrefix }}{{ field.fieldName }});
+        if (!r.is_success()) {
+            return r;
+        }
+    }

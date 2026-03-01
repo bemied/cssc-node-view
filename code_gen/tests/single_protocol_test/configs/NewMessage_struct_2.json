@@ -1,0 +1,149 @@
+{
+  "name": "NewMessage_struct_2",
+  "description": "小端序下，对结构体字段进行测试。结构体内部字段：无符号整数、有符号整数、浮点数、字符串、BCD码、时间戳、位域、编码。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Struct",
+      "fieldName": "struct_1",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "fields": [
+        {
+          "type": "UnsignedInt",
+          "fieldName": "unsignedInt_1byte",
+          "description": "",
+          "byteLength": 1,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        {
+          "type": "SignedInt",
+          "fieldName": "signedInt_1byte",
+          "description": "",
+          "byteLength": 1,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        {
+          "type": "Float",
+          "fieldName": "float_4byte",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "precision": "float",
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        {
+          "type": "String",
+          "fieldName": "string_3byte",
+          "description": "",
+          "length": 3,
+          "encoding": "utf8",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": ""
+        },
+        {
+          "type": "Bcd",
+          "fieldName": "bcd_1byte",
+          "description": "",
+          "byteLength": 1,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": "",
+          "valueRange": []
+        },
+        {
+          "type": "Timestamp",
+          "fieldName": "timestamp_8byte",
+          "description": "",
+          "byteLength": 8,
+          "unit": "day-milliseconds"
+        },
+        {
+          "type": "Bitfield",
+          "fieldName": "bitfield_1byte",
+          "description": "",
+          "byteLength": 1,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "subFields": [
+            {
+              "name": "process",
+              "startBit": 0,
+              "endBit": 1,
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "start"
+                },
+                {
+                  "value": 1,
+                  "meaning": "pause"
+                },
+                {
+                  "value": 2,
+                  "meaning": "end"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Encode",
+          "fieldName": "encode_1byte",
+          "description": "",
+          "baseType": "UnsignedInt",
+          "byteLength": 1,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "create"
+            },
+            {
+              "value": 1,
+              "meaning": "use"
+            },
+            {
+              "value": 2,
+              "meaning": "destroy"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

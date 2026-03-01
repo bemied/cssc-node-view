@@ -1,0 +1,423 @@
+// test_newmessage_float_7_codec.cpp
+// 大端序下，对浮点数4字节和8字节进行有效条件设置和取值范围测试。
+#include <iostream>
+#include <vector>
+#include <cstdint>
+#include <cstring>
+#include <cmath>
+#include "newmessage_float_7_codec.h"
+#include "gtest_helpers.h"
+
+using namespace protocol_parser;
+
+// 添加浮点数比较宏，因为test_framework.h中没有定义ASSERT_FLOAT_EQ
+#define ASSERT_FLOAT_EQ(a, b) do { \
+    float _a_val = (a); \
+    float _b_val = (b); \
+    if (fabs(_a_val - _b_val) > 1e-6f) { \
+        std::cerr << "[FAIL] " << __FILE__ << ":" << __LINE__ \
+                  << " - Expected " << _a_val \
+                  << " == " << _b_val << std::endl; \
+        FAIL(); \
+    } \
+} while(0)
+
+#define ASSERT_DOUBLE_EQ(a, b) do { \
+    double _a_val = (a); \
+    double _b_val = (b); \
+    if (fabs(_a_val - _b_val) > 1e-9) { \
+        std::cerr << "[FAIL] " << __FILE__ << ":" << __LINE__ \
+                  << " - Expected " << _a_val \
+                  << " == " << _b_val << std::endl; \
+        FAIL(); \
+    } \
+} while(0)
+
+/**
+ * 测试用例：float_4byte = 8.0 (在范围内且等于8，应该解析float_4byte和float_8byte)
+ */
+TEST(NewmessageFloat7Codec, Float4byteEquals8InRange) {
+    
+    // float_4byte范围：[0,100] 和 [200,300]
+    // 我们使用8.0（在第一个范围且等于8，会解析float_8byte）
+    // float 8.0 的大端序表示：0x41000000
+    // double 16.0 的大端序表示：0x4030000000000000
+    
+    std::vector<uint8_t> test_data = {
+        0x41, 0x00, 0x00, 0x00,  // float_4byte = 8.0
+        0x40, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00  // float_8byte = 16.0
+    };
+    
+    NewMessage_float_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_float_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果
+    ASSERT_TRUE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.bytes_consumed, 12);
+    
+    // 验证字段值
+    ASSERT_FLOAT_EQ(result.float_4byte, 8.0f);
+    ASSERT_DOUBLE_EQ(result.float_8byte, 16.0);
+    
+    // 验证序列化
+    uint8_t buffer[20] = {0};
+    WriteResult serialize_result = serialize_NewMessage_float_7(
+        result, buffer, sizeof(buffer), ByteOrder::Big);
+    
+    ASSERT_TRUE(serialize_result.is_success());
+    ASSERT_EQ(serialize_result.bytes_written, 12);
+    
+    // 验证序列化后的数据
+    // float_4byte 应该为 8.0
+    ASSERT_EQ(buffer[0], 0x41);
+    ASSERT_EQ(buffer[1], 0x00);
+    ASSERT_EQ(buffer[2], 0x00);
+    ASSERT_EQ(buffer[3], 0x00);
+    
+    // float_8byte 应该为 16.0
+    ASSERT_EQ(buffer[4], 0x40);
+    ASSERT_EQ(buffer[5], 0x30);
+    
+}
+
+/**
+ * 测试用例：float_4byte = 50.0 (在第一个范围内但不等于8，只解析float_4byte)
+ */
+TEST(NewmessageFloat7Codec, Float4byteInRangeNot8) {
+    
+    // float_4byte范围：[0,100] 和 [200,300]
+    // 我们使用50.0（在第一个范围内，但不等于8，不会解析float_8byte）
+    // float 50.0 的大端序表示：0x42480000
+    
+    std::vector<uint8_t> test_data = {
+        0x42, 0x48, 0x00, 0x00,  // float_4byte = 50.0
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00  // float_8byte = 0.0
+    };
+    
+    NewMessage_float_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_float_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果
+    ASSERT_TRUE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.bytes_consumed, get_NewMessage_float_7_serialized_size(result));
+    
+    // 验证字段值
+    ASSERT_FLOAT_EQ(result.float_4byte, 50.0f);
+    ASSERT_DOUBLE_EQ(result.float_8byte, 0.0);  // 不应该解析，应该为0
+    
+    // 验证序列化
+    uint8_t buffer[20] = {0};
+    WriteResult serialize_result = serialize_NewMessage_float_7(
+        result, buffer, sizeof(buffer), ByteOrder::Big);
+    
+    ASSERT_TRUE(serialize_result.is_success());
+    ASSERT_EQ(serialize_result.bytes_written, 12);
+    
+    // 验证序列化后的数据
+    ASSERT_EQ(buffer[0], 0x42);
+    ASSERT_EQ(buffer[1], 0x48);
+    ASSERT_EQ(buffer[2], 0x00);
+    ASSERT_EQ(buffer[3], 0x00);
+    
+}
+
+/**
+ * 测试用例：float_4byte = 250.0 (在第二个范围内，只解析float_4byte)
+ */
+TEST(NewmessageFloat7Codec, Float4byteInSecondRange) {
+    
+    // float_4byte范围：[0,100] 和 [200,300]
+    // 我们使用250.0（在第二个范围内）
+    // float 250.0 的大端序表示：0x437A0000
+    
+    std::vector<uint8_t> test_data = {
+        0x43, 0x7A, 0x00, 0x00,  // float_4byte = 250.0
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00  // float_8byte = 0.0
+    };
+    
+    NewMessage_float_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_float_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果
+    ASSERT_TRUE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.bytes_consumed, get_NewMessage_float_7_serialized_size(result));
+    
+    // 验证字段值
+    ASSERT_FLOAT_EQ(result.float_4byte, 250.0f);
+    ASSERT_DOUBLE_EQ(result.float_8byte, 0.0);  // 不应该解析，应该为0
+    
+    // 验证序列化
+    uint8_t buffer[20] = {0};
+    WriteResult serialize_result = serialize_NewMessage_float_7(
+        result, buffer, sizeof(buffer), ByteOrder::Big);
+    
+    ASSERT_TRUE(serialize_result.is_success());
+    ASSERT_EQ(serialize_result.bytes_written, 12);
+    
+    // 验证序列化后的数据
+    ASSERT_EQ(buffer[0], 0x43);
+    ASSERT_EQ(buffer[1], 0x7A);
+    ASSERT_EQ(buffer[2], 0x00);
+    ASSERT_EQ(buffer[3], 0x00);
+    
+}
+
+/**
+ * 测试用例：float_4byte = 0.0 (在第一个范围边界值)
+ */
+TEST(NewmessageFloat7Codec, Float4byteLowerBoundary) {
+    
+    // float_4byte范围：[0,100] 和 [200,300]
+    // 我们使用0.0（第一个范围的下边界）
+    // float 0.0 的大端序表示：0x00000000
+    
+    std::vector<uint8_t> test_data = {
+        0x00, 0x00, 0x00, 0x00,  // float_4byte = 0.0
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00  // float_8byte = 0.0
+    };
+    
+    NewMessage_float_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_float_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果
+    ASSERT_TRUE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.bytes_consumed, get_NewMessage_float_7_serialized_size(result));
+    
+    // 验证字段值
+    ASSERT_FLOAT_EQ(result.float_4byte, 0.0f);
+    ASSERT_DOUBLE_EQ(result.float_8byte, 0.0);
+    
+}
+
+/**
+ * 测试用例：float_4byte = 100.0 (在第一个范围边界值)
+ */
+TEST(NewmessageFloat7Codec, Float4byteUpperBoundaryFirstRange) {
+    
+    // float_4byte范围：[0,100] 和 [200,300]
+    // 我们使用100.0（第一个范围的上边界）
+    // float 100.0 的大端序表示：0x42C80000
+    
+    std::vector<uint8_t> test_data = {
+        0x42, 0xC8, 0x00, 0x00,  // float_4byte = 100.0
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00  // float_8byte = 0.0
+    };
+    
+    NewMessage_float_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_float_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果
+    ASSERT_TRUE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.bytes_consumed, get_NewMessage_float_7_serialized_size(result));
+    
+    // 验证字段值
+    ASSERT_FLOAT_EQ(result.float_4byte, 100.0f);
+    ASSERT_DOUBLE_EQ(result.float_8byte, 0.0);
+    
+}
+
+/**
+ * 测试用例：float_4byte = 200.0 (在第二个范围边界值)
+ */
+TEST(NewmessageFloat7Codec, Float4byteLowerBoundarySecondRange) {
+    
+    // float_4byte范围：[0,100] 和 [200,300]
+    // 我们使用200.0（第二个范围的下边界）
+    // float 200.0 的大端序表示：0x43480000
+    
+    std::vector<uint8_t> test_data = {
+        0x43, 0x48, 0x00, 0x00,  // float_4byte = 200.0
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00  // float_8byte = 0.0
+    };
+    
+    NewMessage_float_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_float_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果
+    ASSERT_TRUE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.bytes_consumed, get_NewMessage_float_7_serialized_size(result));
+    
+    // 验证字段值
+    ASSERT_FLOAT_EQ(result.float_4byte, 200.0f);
+    ASSERT_DOUBLE_EQ(result.float_8byte, 0.0);
+    
+}
+
+/**
+ * 测试用例：float_4byte = 300.0 (在第二个范围边界值)
+ */
+TEST(NewmessageFloat7Codec, Float4byteUpperBoundarySecondRange) {
+    
+    // float_4byte范围：[0,100] 和 [200,300]
+    // 我们使用300.0（第二个范围的上边界）
+    // float 300.0 的大端序表示：0x43960000
+    
+    std::vector<uint8_t> test_data = {
+        0x43, 0x96, 0x00, 0x00,  // float_4byte = 300.0
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00  // float_8byte = 0.0
+    };
+    
+    NewMessage_float_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_float_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果
+    ASSERT_TRUE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.bytes_consumed, get_NewMessage_float_7_serialized_size(result));
+    
+    // 验证字段值
+    ASSERT_FLOAT_EQ(result.float_4byte, 300.0f);
+    ASSERT_DOUBLE_EQ(result.float_8byte, 0.0);
+    
+}
+
+/**
+ * 测试用例：测试超出范围的值
+ */
+TEST(NewmessageFloat7Codec, OutOfRangeValues) {
+    
+    // 1. float_4byte 超出范围
+    // float_4byte范围：[0,100] 和 [200,300]
+    
+    // 测试 150.0 (在两个范围之间)
+    // float 150.0 的大端序表示：0x43160000
+    std::vector<uint8_t> test_data1 = {
+        0x43, 0x16, 0x00, 0x00,  // float_4byte = 150.0
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00  // float_8byte = 0.0
+    };
+    
+    NewMessage_float_7_Result result1;
+    ParseResult deserialize_result1 = deserialize_NewMessage_float_7(
+        test_data1.data(), test_data1.size(), result1, ByteOrder::Big);
+    
+    ASSERT_FALSE(deserialize_result1.is_success());
+    ASSERT_EQ(deserialize_result1.code, ErrorCode::RangeViolation);
+    
+    // 测试 -10.0 (低于第一个范围)
+    // float -10.0 的大端序表示：0xC1200000
+    std::vector<uint8_t> test_data2 = {
+        0xC1, 0x20, 0x00, 0x00,  // float_4byte = -10.0
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00  // float_8byte = 0.0
+    };
+    
+    NewMessage_float_7_Result result2;
+    ParseResult deserialize_result2 = deserialize_NewMessage_float_7(
+        test_data2.data(), test_data2.size(), result2, ByteOrder::Big);
+    
+    ASSERT_FALSE(deserialize_result2.is_success());
+    ASSERT_EQ(deserialize_result2.code, ErrorCode::RangeViolation);
+    
+    // 测试 350.0 (高于第二个范围)
+    // float 350.0 的大端序表示：0x43AF0000
+    std::vector<uint8_t> test_data3 = {
+        0x43, 0xAF, 0x00, 0x00,  // float_4byte = 350.0
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00  // float_8byte = 0.0
+    };
+    
+    NewMessage_float_7_Result result3;
+    ParseResult deserialize_result3 = deserialize_NewMessage_float_7(
+        test_data3.data(), test_data3.size(), result3, ByteOrder::Big);
+    
+    ASSERT_FALSE(deserialize_result3.is_success());
+    ASSERT_EQ(deserialize_result3.code, ErrorCode::RangeViolation);
+    
+    // 2. float_4byte = 8 且在范围内，但float_8byte数据不足
+    std::vector<uint8_t> test_data4 = {
+        0x41, 0x00, 0x00, 0x00,  // float_4byte = 8.0
+        0x40, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00  // 只有7字节，需要8字节
+    };
+    
+    NewMessage_float_7_Result result4;
+    ParseResult deserialize_result4 = deserialize_NewMessage_float_7(
+        test_data4.data(), test_data4.size(), result4, ByteOrder::Big);
+    
+    ASSERT_FALSE(deserialize_result4.is_success());
+    // 注意：这里应该是ErrorCode::InsufficientData，不是ErrorCode::RangeViolation
+    ASSERT_EQ(deserialize_result4.code, ErrorCode::InsufficientData);
+    
+}
+
+/**
+ * @brief 测试 NewMessage_float_7 的错误处理
+ * 
+ * 验证在无效输入数据或缓冲区不足的情况下，函数能够正确返回错误
+ */
+TEST(NewmessageFloat7Codec, ErrorHandling) {
+
+    // 测试反序列化时长度为0的情况
+    uint8_t short_buffer[2];
+    NewMessage_float_7_Result result_data;
+    ParseResult zero_length_result = deserialize_NewMessage_float_7(
+        short_buffer,
+        0,
+        result_data,
+        ByteOrder::Big
+    );
+    ASSERT_FALSE(zero_length_result.is_success());
+    ASSERT_EQ(zero_length_result.code, ErrorCode::InsufficientData);
+
+    // 测试反序列化时数据为空的情况
+    ParseResult null_data_result = deserialize_NewMessage_float_7(
+        nullptr,
+        sizeof(short_buffer),
+        result_data,
+        ByteOrder::Big
+    );
+    ASSERT_FALSE(null_data_result.is_success());
+    ASSERT_EQ(null_data_result.code, ErrorCode::InvalidFormat);
+
+    // 测试数据不足的情况
+    // float_4byte需要4字节，但只有3字节
+    std::vector<uint8_t> test_data = {0x41, 0x00, 0x00};  // 需要4字节，但只有3字节
+    
+    ParseResult insufficient_result = deserialize_NewMessage_float_7(
+        test_data.data(), test_data.size(), result_data, ByteOrder::Big);
+    
+    ASSERT_FALSE(insufficient_result.is_success());
+    ASSERT_EQ(insufficient_result.code, ErrorCode::InsufficientData);
+    
+    // 测试 float_4byte = 8 且数据不足的情况（已经在out_of_range_values中测试过，这里不再重复）
+
+    // 测试序列化时缓冲区大小为0的情况
+    NewMessage_float_7_Result original_data;
+    original_data.float_4byte = 8.0f;
+    original_data.float_8byte = 16.0;
+    
+    uint8_t small_buffer[12];
+    WriteResult small_buffer_result = serialize_NewMessage_float_7(
+        original_data,
+        small_buffer,
+        0,
+        ByteOrder::Big
+    );
+    ASSERT_FALSE(small_buffer_result.is_success());
+    ASSERT_EQ(small_buffer_result.code, ErrorCode::BufferOverflow);
+
+    // 测试序列化时缓冲区为空的情况
+    WriteResult null_buffer_result = serialize_NewMessage_float_7(
+        original_data,
+        nullptr,
+        sizeof(small_buffer),
+        ByteOrder::Big
+    );
+    ASSERT_FALSE(null_buffer_result.is_success());
+    ASSERT_EQ(null_buffer_result.code, ErrorCode::InvalidFormat);
+
+    // 测试序列化时缓冲区不足的情况
+    uint8_t too_small_buffer[10] = {0};  // 需要12字节，但只有10字节
+    WriteResult result = serialize_NewMessage_float_7(
+        original_data,
+        too_small_buffer,
+        sizeof(too_small_buffer),
+        ByteOrder::Big
+    );
+    ASSERT_FALSE(result.is_success());
+    ASSERT_EQ(result.code, ErrorCode::BufferOverflow);
+
+}

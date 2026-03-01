@@ -1,0 +1,24 @@
+{
+  "name": "ChecksumArrayProtocol",
+  "version": "1.0",
+  "description": "Test Case 2: CRC32 covering dynamic array",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "fields": [
+    { "type": "UnsignedInt", "byteLength": 1, "fieldName": "count" },
+    { 
+      "type": "Array", 
+      "fieldName": "items", 
+      "count": 3,
+      "element": { "type": "UnsignedInt", "byteLength": 1, "fieldName": "value" }
+    },
+    {
+      "type": "Checksum",
+      "fieldName": "crc",
+      "algorithm": "crc32",
+      "rangeStartRef": "count",
+      "rangeEndRef": "items",
+      "parameters": {}
+    }
+  ]
+}

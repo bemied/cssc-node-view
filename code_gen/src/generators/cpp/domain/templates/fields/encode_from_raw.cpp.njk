@@ -1,0 +1,93 @@
+{#
+Encode Raw → Domain 转换微模板
+
+职责：生成从 Raw 结构体到 Domain 结构体的转换代码，并完成值映射
+
+约束（来自 AGENTS.md）：
+- 必须应用 validWhen 条件
+- 必须在 validWhen 满足时执行范围校验
+- 不命中映射时含义为 Unknown
+
+模板变量:
+  field - 字段 ViewModel
+  rawPrefix - Raw 结构体访问前缀 (如 "raw.")
+  resultPrefix - Domain 结构体访问前缀 (如 "result.")
+#}
+{% set cppType = field.byteLength | encodeValueType(field.baseType) %}
+{
+    // 转换字段: {{ field.fieldName }}
+    {% if field.hasValidWhen %}
+    // 应用 validWhen 条件：当 {{ field.validWhen.refFieldName }} == {{ field.validWhen.expectedValue }} 时有效
+    if ({{ buildValidWhenAccessPath(field.validWhen, rawPrefix, resultPrefix) }} == {{ field.validWhen.expectedValue }}) {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = true;
+
+        {% if field.hasValueRange %}
+        // 范围校验
+        {% if field.isSingleRange %}
+        if (!validate_range_single<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.ranges[0].min }}, {{ field.ranges[0].max }})) {
+            return DomainConvertResult(ErrorCode::RangeViolation, "Value out of range");
+        }
+        {% else %}
+        // 多范围校验
+        static const std::vector<std::pair<{{ cppType }}, {{ cppType }}>> {{ field.fieldName }}_ranges = {
+            {% for range in field.ranges %}
+            { {{ range.min }}, {{ range.max }} }{% if not loop.last %},{% endif %}
+
+            {% endfor %}
+        };
+        if (!validate_multi_range<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.fieldName }}_ranges)) {
+            return DomainConvertResult(ErrorCode::RangeViolation, "Value out of allowed ranges");
+        }
+        {% endif %}
+        {% endif %}
+
+        {{ resultPrefix }}{{ field.valueFieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+        // 值映射
+        std::string meaning = "Unknown";
+        {% if field.hasMaps %}
+        {% for map in field.maps %}
+        if ({{ rawPrefix }}{{ field.fieldName }} == {{ map.value }}) {
+            meaning = "{{ map.meaning }}";
+        }
+        {% endfor %}
+        {% endif %}
+        {{ resultPrefix }}{{ field.meaningFieldName }} = meaning;
+    } else {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = false;
+        {{ resultPrefix }}{{ field.valueFieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+        {{ resultPrefix }}{{ field.meaningFieldName }} = "Unknown";
+    }
+    {% else %}
+    // 无 validWhen 条件，直接转换
+    {% if field.hasValueRange %}
+    // 范围校验
+    {% if field.isSingleRange %}
+    if (!validate_range_single<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.ranges[0].min }}, {{ field.ranges[0].max }})) {
+        return DomainConvertResult(ErrorCode::RangeViolation, "Value out of range");
+    }
+    {% else %}
+    // 多范围校验
+    static const std::vector<std::pair<{{ cppType }}, {{ cppType }}>> {{ field.fieldName }}_ranges = {
+        {% for range in field.ranges %}
+        { {{ range.min }}, {{ range.max }} }{% if not loop.last %},{% endif %}
+
+        {% endfor %}
+    };
+    if (!validate_multi_range<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.fieldName }}_ranges)) {
+        return DomainConvertResult(ErrorCode::RangeViolation, "Value out of allowed ranges");
+    }
+    {% endif %}
+    {% endif %}
+    {{ resultPrefix }}{{ field.valueFieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+    // 值映射
+    std::string meaning = "Unknown";
+    {% if field.hasMaps %}
+    {% for map in field.maps %}
+    if ({{ rawPrefix }}{{ field.fieldName }} == {{ map.value }}) {
+        meaning = "{{ map.meaning }}";
+    }
+    {% endfor %}
+    {% endif %}
+    {{ resultPrefix }}{{ field.meaningFieldName }} = meaning;
+    {% endif %}
+}

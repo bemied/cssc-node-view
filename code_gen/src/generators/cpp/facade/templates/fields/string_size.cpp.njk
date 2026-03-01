@@ -1,0 +1,16 @@
+{#
+String 大小计算微模板
+
+职责：生成 String 字段的序列化大小计算代码
+
+String 字段支持两种模式：
+- 变长（length = 0）：大小 = 字符串长度 + 1（null terminator）
+- 定长（length > 0）：大小 = 固定长度
+#}
+{% if field.isVariableLength %}
+    // 变长字符串: {{ field.fieldName }}
+    size += {{ baseExpr | default('result') }}.{{ field.fieldName }}.length() + 1;  // +1 for null terminator
+{% else %}
+    // 定长字符串: {{ field.fieldName }} ({{ field.length }} 字节)
+    size += {{ field.length }};
+{% endif %}

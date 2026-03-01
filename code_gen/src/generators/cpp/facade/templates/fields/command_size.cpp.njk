@@ -1,0 +1,24 @@
+{#
+Command 大小计算微模板
+
+职责：根据命令字选择分支并累加序列化大小
+#}
+    // Command: {{ field.fieldName }} (命令字 {{ field.byteLength }} 字节)
+    size += {{ field.byteLength }};
+
+    {% if field.cases and field.cases.length > 0 %}
+    switch ({{ baseExpr | default('result') }}.{{ field.commandFieldName }}) {
+        {% for caseItem in field.cases %}
+        case {{ caseItem.value }}: {
+            // 命令分支: {{ caseItem.value }} - {{ caseItem.field.fieldName }}
+{%- set parentField = field -%}
+{%- set field = caseItem.field %}
+            {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_size.cpp.njk" %}
+{%- set field = parentField %}
+            break;
+        }
+        {% endfor %}
+        default:
+            break;
+    }
+    {% endif %}

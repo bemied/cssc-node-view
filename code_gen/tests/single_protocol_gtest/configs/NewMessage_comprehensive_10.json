@@ -1,0 +1,458 @@
+{
+  "name": "NewMessage_comprehensive_10",
+  "description": "小端序下，针对综合测试，设计了一个简易版新能源充电桩协议报文，包括实时状态上报、充电过程数据上报、充电启停控制指令、执行结果应答。这里介绍实时状态上报和充电过程数据上报，通过命令字执行不同的操作，实时状态上报：命令字为1；充电过程数据上报：命令字为2。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "MessageId",
+      "fieldName": "messageId",
+      "description": "实时状态上报和充电过程数据报文标识：1",
+      "byteLength": 2,
+      "baseType": "UnsignedInt",
+      "messageIdValue": 1,
+      "valueRange": []
+    },
+    {
+      "type": "Command",
+      "fieldName": "command1",
+      "description": "实时状态上报：命令字为1；充电过程数据上报：命令字为2",
+      "baseType": "UnsignedInt",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "cases": {
+        "1": {
+          "type": "Struct",
+          "id": "field_1769393737780_1pwa02tkm",
+          "level": 1,
+          "parentId": "field_1769393731249_ohnicsdi5",
+          "expanded": true,
+          "fieldName": "struct1",
+          "description": "实时状态上报：命令字为1",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "Timestamp",
+              "id": "field_1769393848237_33axco1jp",
+              "level": 2,
+              "parentId": "field_1769393737780_1pwa02tkm",
+              "expanded": false,
+              "fieldName": "upload_timestamp",
+              "description": "上报时间戳",
+              "byteLength": 8,
+              "unit": "seconds"
+            },
+            {
+              "type": "Bcd",
+              "id": "field_1769393879874_7k7smegnz",
+              "level": 2,
+              "parentId": "field_1769393737780_1pwa02tkm",
+              "expanded": false,
+              "fieldName": "charger_id",
+              "description": "充电桩编号",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": "",
+              "valueRange": []
+            },
+            {
+              "type": "String",
+              "id": "field_1769393913827_rq0gh8ygj",
+              "level": 2,
+              "parentId": "field_1769393737780_1pwa02tkm",
+              "expanded": false,
+              "fieldName": "charger_name",
+              "description": "桩端设备名称：如 “小区交流桩 - 01”，不足补 0x00",
+              "length": 10,
+              "encoding": "utf8",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": ""
+            },
+            {
+              "type": "Bitfield",
+              "id": "field_1769393978679_s2zyukvgh",
+              "level": 2,
+              "parentId": "field_1769393737780_1pwa02tkm",
+              "expanded": false,
+              "fieldName": "piple_status",
+              "description": "bit0插枪状态：1 = 插紧 0 = 未插、bit1闭锁成功状态\t1 = 锁死 0 = 未锁、bit2\t充电中状态\t1 = 充电中 0 = 非充电",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "subFields": [
+                {
+                  "name": "inserted_status",
+                  "startBit": 0,
+                  "endBit": 0,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "未插"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "插紧"
+                    }
+                  ]
+                },
+                {
+                  "name": "locked_state",
+                  "startBit": 1,
+                  "endBit": 1,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "未锁"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "锁死"
+                    }
+                  ]
+                },
+                {
+                  "name": "charging_status",
+                  "startBit": 2,
+                  "endBit": 2,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "非充电"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "充电中"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Float",
+              "id": "field_1769394450378_q4kxtg9rs",
+              "level": 2,
+              "parentId": "field_1769393737780_1pwa02tkm",
+              "expanded": false,
+              "fieldName": "input_voltage",
+              "description": "输入电压",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "precision": "float",
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": "V"
+            },
+            {
+              "type": "UnsignedInt",
+              "id": "field_1769394474749_dflvpq1f1",
+              "level": 2,
+              "parentId": "field_1769393737780_1pwa02tkm",
+              "expanded": false,
+              "fieldName": "available_spaces",
+              "description": "桩端剩余车位计数",
+              "byteLength": 4,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "SignedInt",
+              "id": "field_1769394492156_sxztqdmty",
+              "level": 2,
+              "parentId": "field_1769393737780_1pwa02tkm",
+              "expanded": false,
+              "fieldName": "voltage_offset",
+              "description": "电压检测偏移量",
+              "byteLength": 4,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "UnsignedInt",
+              "id": "field_1769394519181_n5puaym6n",
+              "level": 2,
+              "parentId": "field_1769393737780_1pwa02tkm",
+              "expanded": false,
+              "fieldName": "ip_address",
+              "description": "桩端通信地址",
+              "byteLength": 4,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            }
+          ]
+        },
+        "2": {
+          "type": "Struct",
+          "id": "field_1769394729643_etgguhmfz",
+          "level": 1,
+          "parentId": "field_1769393731249_ohnicsdi5",
+          "expanded": true,
+          "fieldName": "struct2",
+          "description": "充电过程数据上报：命令字为2",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "Encode",
+              "id": "field_1769394794564_21sgl6cru",
+              "level": 2,
+              "parentId": "field_1769394729643_etgguhmfz",
+              "expanded": false,
+              "fieldName": "encoding_type",
+              "description": "编码类型：0-UTF8、1-BCD、2-ASCLL",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "UTF8"
+                },
+                {
+                  "value": 1,
+                  "meaning": "BCD"
+                },
+                {
+                  "value": 2,
+                  "meaning": "ASCII"
+                }
+              ]
+            },
+            {
+              "type": "Timestamp",
+              "id": "field_1769394808190_pkp1dc8qa",
+              "level": 2,
+              "parentId": "field_1769394729643_etgguhmfz",
+              "expanded": false,
+              "fieldName": "charger_timestamp",
+              "description": "充电时间戳",
+              "byteLength": 8,
+              "unit": "seconds"
+            },
+            {
+              "type": "Bcd",
+              "id": "field_1769394862643_ho6vvt8f6",
+              "level": 2,
+              "parentId": "field_1769394729643_etgguhmfz",
+              "expanded": false,
+              "fieldName": "pile_id",
+              "description": "充电桩编号",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": "",
+              "valueRange": []
+            },
+            {
+              "type": "Bcd",
+              "id": "field_1769394872721_ypn5logch",
+              "level": 2,
+              "parentId": "field_1769394729643_etgguhmfz",
+              "expanded": false,
+              "fieldName": "transaction_id",
+              "description": "支付流水号",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": "",
+              "valueRange": []
+            },
+            {
+              "type": "Bitfield",
+              "id": "field_1769394916089_qw44z90hu",
+              "level": 2,
+              "parentId": "field_1769394729643_etgguhmfz",
+              "expanded": false,
+              "fieldName": "charger_type",
+              "description": "桩型标识\t1 = 直流桩 0 = 交流桩",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "subFields": [
+                {
+                  "name": "pile_type",
+                  "startBit": 0,
+                  "endBit": 0,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "交流桩"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "直流桩"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Float",
+              "id": "field_1769395240464_v10x67omx",
+              "level": 2,
+              "parentId": "field_1769394729643_etgguhmfz",
+              "expanded": false,
+              "fieldName": "session_energy",
+              "description": "本次充电量",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "precision": "float",
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": "kWh"
+            },
+            {
+              "type": "UnsignedInt",
+              "id": "field_1769395259687_3eza5sf17",
+              "level": 2,
+              "parentId": "field_1769394729643_etgguhmfz",
+              "expanded": false,
+              "fieldName": "session_duration",
+              "description": "本次充电时长",
+              "byteLength": 4,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": "s"
+            },
+            {
+              "type": "Float",
+              "id": "field_1769395321523_l6ozbft70",
+              "level": 2,
+              "parentId": "field_1769394729643_etgguhmfz",
+              "expanded": false,
+              "fieldName": "battery_soc",
+              "description": "电池剩余电量",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "precision": "float",
+              "defaultValue": 0,
+              "valueRange": [
+                {
+                  "min": 0,
+                  "max": 100
+                }
+              ],
+              "unit": "%"
+            },
+            {
+              "type": "Float",
+              "id": "field_1769395362065_qukg5cwiu",
+              "level": 2,
+              "parentId": "field_1769394729643_etgguhmfz",
+              "expanded": false,
+              "fieldName": "output_power",
+              "description": "实时输出功率",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "precision": "float",
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": "kW"
+            },
+            {
+              "type": "UnsignedInt",
+              "id": "field_1769395390168_skp5r2162",
+              "level": 2,
+              "parentId": "field_1769394729643_etgguhmfz",
+              "expanded": false,
+              "fieldName": "remaining_time",
+              "description": "剩余充电时间",
+              "byteLength": 4,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": "s"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Array",
+      "fieldName": "historical_ac_power",
+      "description": "3 个历史交流功率值",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "count": 3,
+      "element": {
+        "type": "Float",
+        "fieldName": "float1",
+        "description": "交流功率值",
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "precision": "float",
+        "defaultValue": 0,
+        "valueRange": [],
+        "unit": "kW"
+      }
+    },
+    {
+      "type": "Reserved",
+      "fieldName": "reserved",
+      "description": "预留字节",
+      "byteLength": 3
+    }
+  ]
+}

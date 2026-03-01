@@ -1,0 +1,109 @@
+.connection-config-form {
+  padding: 0 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-gray-600);
+}
+
+.form-required {
+  color: var(--color-error);
+  margin-right: 2px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--color-gray-800);
+  background-color: var(--color-bg-container);
+  transition: all 0.15s;
+  box-sizing: border-box;
+}
+
+.form-control:hover {
+  border-color: var(--color-primary-400);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: var(--color-primary-500-alpha-10);
+}
+
+.form-control-select {
+  width: 100%;
+}
+
+.el-input-number {
+  width: 100%;
+}
+
+.form-section-title {
+  font-weight: 600;
+  margin: 20px 0 16px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  border-left: 3px solid var(--color-primary-500);
+  padding-left: 10px;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+// DDS 高级配置区域
+.form-advanced-section {
+  margin-top: 16px;
+  border: 1px solid var(--color-border-secondary);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.form-advanced-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background-color: var(--color-bg-secondary);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: all 0.15s;
+}
+
+.form-advanced-header:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.form-advanced-header i {
+  font-size: 16px;
+  color: var(--color-text-tertiary);
+}
+
+.form-advanced-body {
+  padding: 16px 12px 4px;
+  background-color: var(--color-bg-container);
+  border-top: 1px solid var(--color-border-secondary);
+}

@@ -1,0 +1,99 @@
+{
+  "name": "TestPaddingReservedProtocol",
+  "description": "测试填充和保留字段的所有配置情况",
+  "version": "1.0.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "fields": [
+    {
+      "type": "Padding",
+      "fieldName": "padding_with_all_fields",
+      "description": "包含所有可选字段的Padding",
+      "byteLength": 4,
+      "fillValue": "00"
+    },
+    {
+      "type": "Padding",
+      "fieldName": "padding_byte_no_fill",
+      "description": "没有fillValue的Padding",
+      "byteLength": 2
+    },
+    {
+      "type": "Padding",
+      "byteLength": 1,
+      "fillValue": "FF"
+    },
+    {
+      "type": "Padding",
+      "fieldName": "padding_bits_with_fill",
+      "description": "使用位长度的Padding",
+      "bitLength": 12,
+      "fillValue": "A5"
+    },
+    {
+      "type": "Padding",
+      "fieldName": "padding_bits_no_fill",
+      "description": "位长度无fillValue",
+      "bitLength": 4
+    },
+    {
+      "type": "Padding",
+      "bitLength": 8
+    },
+    {
+      "type": "Reserved",
+      "fieldName": "reserved_with_all_fields",
+      "description": "包含所有可选字段的Reserved",
+      "byteLength": 3,
+      "fillValue": "5A"
+    },
+    {
+      "type": "Reserved",
+      "fieldName": "reserved_byte_no_fill",
+      "description": "没有fillValue的Reserved",
+      "byteLength": 2
+    },
+    {
+      "type": "Reserved",
+      "byteLength": 1,
+      "fillValue": "AA"
+    },
+    {
+      "type": "Reserved",
+      "fieldName": "reserved_bits_with_fill",
+      "description": "使用位长度的Reserved",
+      "bitLength": 6,
+      "fillValue": "3F"
+    },
+    {
+      "type": "Reserved",
+      "fieldName": "reserved_bits_no_fill",
+      "description": "位长度无fillValue",
+      "bitLength": 10
+    },
+    {
+      "type": "Reserved",
+      "bitLength": 2
+    },
+    {
+      "type": "Padding",
+      "fieldName": "padding_large",
+      "description": "较大长度的Padding",
+      "byteLength": 16,
+      "fillValue": "CC"
+    },
+    {
+      "type": "Reserved",
+      "fieldName": "reserved_large_bits",
+      "description": "较大位长度的Reserved",
+      "bitLength": 128
+    },
+    {
+      "type": "Padding",
+      "fieldName": "padding_single_bit",
+      "description": "单个位的Padding",
+      "bitLength": 1,
+      "fillValue": "01"
+    }
+  ]
+}

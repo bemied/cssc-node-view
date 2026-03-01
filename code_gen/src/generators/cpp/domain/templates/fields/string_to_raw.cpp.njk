@@ -1,0 +1,11 @@
+{#
+String Domain -> Raw 转换微模板
+String 字段存储为字符串，直接拷贝
+#}
+{
+    // 转换字段: {{ field.fieldName }} (String)
+    // validWhen 不影响数据，始终写入当前值
+    {{ rawPrefix }}{{ field.fieldName }} = {{ domainPrefix }}{{ field.fieldName }};
+}
+
+

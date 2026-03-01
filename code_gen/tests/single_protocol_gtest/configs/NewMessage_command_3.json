@@ -1,0 +1,184 @@
+{
+  "name": "NewMessage_command_3",
+  "description": "大端序下，对4字节、8字节命令字字段进行测试。命令分支：无符号整数、有符号整数、浮点数、字符串、BCD码和报文标识。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Command",
+      "fieldName": "command_4byte",
+      "description": "",
+      "baseType": "UnsignedInt",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "cases": {
+        "6000": {
+          "type": "UnsignedInt",
+          "id": "field_1767925565588_91pf2gmo4",
+          "level": 1,
+          "parentId": "field_1767925489777_qw32hrb4h",
+          "expanded": false,
+          "fieldName": "unsignedInt_4_2byte",
+          "description": "",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        "7000": {
+          "type": "SignedInt",
+          "id": "field_1767925579768_9nhk2uvx6",
+          "level": 1,
+          "parentId": "field_1767925489777_qw32hrb4h",
+          "expanded": false,
+          "fieldName": "signedInt_4_2byte",
+          "description": "",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        "8000": {
+          "type": "Float",
+          "id": "field_1767925585843_lzzqlia3f",
+          "level": 1,
+          "parentId": "field_1767925489777_qw32hrb4h",
+          "expanded": false,
+          "fieldName": "float_4_4byte",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "precision": "float",
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        "9000": {
+          "type": "String",
+          "id": "field_1767925590751_7za0hxdtn",
+          "level": 1,
+          "parentId": "field_1767925489777_qw32hrb4h",
+          "expanded": false,
+          "fieldName": "string_4_3byte",
+          "description": "",
+          "length": 3,
+          "encoding": "utf8",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": ""
+        },
+        "10000": {
+          "type": "Bcd",
+          "id": "field_1767925596187_0t0mcaj7x",
+          "level": 1,
+          "parentId": "field_1767925489777_qw32hrb4h",
+          "expanded": false,
+          "fieldName": "bcd_4_2byte",
+          "description": "",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": "",
+          "valueRange": []
+        },
+        "11000": {
+          "type": "MessageId",
+          "id": "field_1767925604053_fn43s83fc",
+          "level": 1,
+          "parentId": "field_1767925489777_qw32hrb4h",
+          "expanded": false,
+          "fieldName": "messageId_4_1byte",
+          "description": "",
+          "byteLength": 1,
+          "baseType": "UnsignedInt",
+          "messageIdValue": 3,
+          "valueRange": []
+        }
+      }
+    },
+    {
+      "type": "Command",
+      "fieldName": "command_8byte",
+      "description": "",
+      "baseType": "UnsignedInt",
+      "byteLength": 8,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "cases": {
+        "10000": {
+          "type": "UnsignedInt",
+          "id": "field_1770169993654_e7racadd9",
+          "level": 1,
+          "parentId": "field_1770169985594_18bbxi2c7",
+          "expanded": false,
+          "fieldName": "unsignedInt_8_2byte",
+          "description": "",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        "20000": {
+          "type": "SignedInt",
+          "id": "field_1770170008508_w98gik7wv",
+          "level": 1,
+          "parentId": "field_1770169985594_18bbxi2c7",
+          "expanded": false,
+          "fieldName": "signedInt_8_2byte",
+          "description": "",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        "30000": {
+          "type": "String",
+          "id": "field_1770170021015_fhxgyah7q",
+          "level": 1,
+          "parentId": "field_1770169985594_18bbxi2c7",
+          "expanded": false,
+          "fieldName": "string_8_3byte",
+          "description": "",
+          "length": 3,
+          "encoding": "utf8",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": ""
+        }
+      }
+    }
+  ]
+}

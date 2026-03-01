@@ -1,0 +1,134 @@
+{#
+SignedInt Raw → Domain 转换微模板
+
+职责：生成从 Raw 结构体到 Domain 结构体的转换代码
+
+约束（来自 AGENTS.md）：
+- 必须应用 validWhen 条件
+- 必须在 validWhen 满足时执行范围校验
+- 调用运行时框架进行校验
+
+模板变量:
+  field - 字段 ViewModel，包含以下属性:
+    - fieldName: 字段名称
+    - fieldType: 字段类型
+    - byteLength: 字节长度
+    - hasValidWhen: 是否有 validWhen 条件
+    - validWhen: validWhen 配置
+    - hasValueRange: 是否有范围校验
+    - isSingleRange: 是否为单范围
+    - ranges: 范围数组
+  rawPrefix - Raw 结构体访问前缀 (如 "raw.")
+  resultPrefix - Domain 结构体访问前缀 (如 "result.")
+#}
+{# 使用 Filter 获取 C++ 类型 (有符号) #}
+{% set cppType = field.byteLength | byteLengthToCppType(true) %}
+{
+    // 转换字段: {{ field.fieldName }}
+    {% if field.hasLsb %}
+    // lsb 缩放：Raw 整数 -> Domain double
+    {% endif %}
+    {% if field.hasValidWhen %}
+    // 应用 validWhen 条件：当 {{ field.validWhen.refFieldName }} == {{ field.validWhen.expectedValue }} 时有效
+    if ({{ buildValidWhenAccessPath(field.validWhen, rawPrefix, resultPrefix) }} == {{ field.validWhen.expectedValue }}) {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = true;
+
+        {% if field.hasLsb %}
+        double {{ field.fieldName }}_actual = 0.0;
+        if (!lsb_to_actual<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.lsb }}, {{ field.fieldName }}_actual)) {
+            return DomainConvertResult(ErrorCode::InvalidValue, "LSB conversion failed");
+        }
+        {% endif %}
+
+        {% if field.hasValueRange %}
+        // 范围校验
+        {% if field.isSingleRange %}
+        {% if field.hasLsb %}
+        if (!validate_range_single<double>({{ field.fieldName }}_actual, {{ field.ranges[0].min }}, {{ field.ranges[0].max }})) {
+        {% else %}
+        if (!validate_range_single<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.ranges[0].min }}, {{ field.ranges[0].max }})) {
+        {% endif %}
+            return DomainConvertResult(ErrorCode::RangeViolation, "Value out of range");
+        }
+        {% else %}
+        // 多范围校验
+        {% if field.hasLsb %}
+        static const std::vector<std::pair<double, double>> {{ field.fieldName }}_ranges = {
+        {% else %}
+        static const std::vector<std::pair<{{ cppType }}, {{ cppType }}>> {{ field.fieldName }}_ranges = {
+        {% endif %}
+            {% for range in field.ranges %}
+            { {{ range.min }}, {{ range.max }} }{% if not loop.last %},{% endif %}
+
+            {% endfor %}
+        };
+        {% if field.hasLsb %}
+        if (!validate_multi_range<double>({{ field.fieldName }}_actual, {{ field.fieldName }}_ranges)) {
+        {% else %}
+        if (!validate_multi_range<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.fieldName }}_ranges)) {
+        {% endif %}
+            return DomainConvertResult(ErrorCode::RangeViolation, "Value out of allowed ranges");
+        }
+        {% endif %}
+        {% endif %}
+
+        {% if field.hasLsb %}
+        {{ resultPrefix }}{{ field.fieldName }} = {{ field.fieldName }}_actual;
+        {% else %}
+        {{ resultPrefix }}{{ field.fieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+        {% endif %}
+    } else {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = false;
+        {% if field.hasLsb %}
+        // validWhen 不满足：跳过范围校验与 lsb 缩放，直接透传原始整数值（以 double 表示）
+        {{ resultPrefix }}{{ field.fieldName }} = static_cast<double>({{ rawPrefix }}{{ field.fieldName }});
+        {% else %}
+        {{ resultPrefix }}{{ field.fieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+        {% endif %}
+    }
+    {% else %}
+    // 无 validWhen 条件，直接转换
+    {% if field.hasLsb %}
+    double {{ field.fieldName }}_actual = 0.0;
+    if (!lsb_to_actual<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.lsb }}, {{ field.fieldName }}_actual)) {
+        return DomainConvertResult(ErrorCode::InvalidValue, "LSB conversion failed");
+    }
+    {% endif %}
+    {% if field.hasValueRange %}
+    // 范围校验
+    {% if field.isSingleRange %}
+    {% if field.hasLsb %}
+    if (!validate_range_single<double>({{ field.fieldName }}_actual, {{ field.ranges[0].min }}, {{ field.ranges[0].max }})) {
+    {% else %}
+    if (!validate_range_single<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.ranges[0].min }}, {{ field.ranges[0].max }})) {
+    {% endif %}
+        return DomainConvertResult(ErrorCode::RangeViolation, "Value out of range");
+    }
+    {% else %}
+    // 多范围校验
+    {% if field.hasLsb %}
+    static const std::vector<std::pair<double, double>> {{ field.fieldName }}_ranges = {
+    {% else %}
+    static const std::vector<std::pair<{{ cppType }}, {{ cppType }}>> {{ field.fieldName }}_ranges = {
+    {% endif %}
+        {% for range in field.ranges %}
+        { {{ range.min }}, {{ range.max }} }{% if not loop.last %},{% endif %}
+
+        {% endfor %}
+    };
+    {% if field.hasLsb %}
+    if (!validate_multi_range<double>({{ field.fieldName }}_actual, {{ field.fieldName }}_ranges)) {
+    {% else %}
+    if (!validate_multi_range<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.fieldName }}_ranges)) {
+    {% endif %}
+        return DomainConvertResult(ErrorCode::RangeViolation, "Value out of allowed ranges");
+    }
+    {% endif %}
+    {% endif %}
+    {% if field.hasLsb %}
+    {{ resultPrefix }}{{ field.fieldName }} = {{ field.fieldName }}_actual;
+    {% else %}
+    {{ resultPrefix }}{{ field.fieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+    {% endif %}
+    {% endif %}
+}

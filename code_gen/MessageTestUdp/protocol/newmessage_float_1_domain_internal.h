@@ -1,0 +1,47 @@
+
+/**
+ * NewMessage_float_1_domain_internal.h
+ *
+ * 大端序下，对浮点数4、8字节进行测试。
+ *
+ * Domain 层内部转换函数声明（Raw <-> Domain）
+ * - 全局函数，供 Facade 层内部调用
+ * - 终端用户不应直接使用本头文件
+ *
+ * 警告：本文件由代码生成器自动生成，请勿手动修改。
+ */
+
+#ifndef NEWMESSAGE_FLOAT_1_DOMAIN_INTERNAL_H
+#define NEWMESSAGE_FLOAT_1_DOMAIN_INTERNAL_H
+
+#include "newmessage_float_1_raw.h"
+#include "newmessage_float_1_struct.h"
+#include "protocol_types.h"
+
+namespace protocol_parser {
+
+/**
+ * Raw -> Domain 转换（内部使用）
+ *
+ * @param raw Raw 结构体（已由 Raw 层解析完成）
+ * @param result 输出的 Domain 结构体
+ * @return 转换结果（仅包含成功/失败状态，不含字节计数）
+ */
+DomainConvertResult
+convert_NewMessage_float_1_from_raw(const NewMessage_float_1_Raw &raw,
+                                    NewMessage_float_1_Result &result);
+
+/**
+ * Domain -> Raw 转换（内部使用）
+ *
+ * @param result Domain 结构体
+ * @param out_raw 输出的 Raw 结构体
+ * @return 转换结果（仅包含成功/失败状态，不含字节计数）
+ */
+DomainConvertResult
+convert_NewMessage_float_1_to_raw(const NewMessage_float_1_Result &result,
+                                  NewMessage_float_1_Raw &out_raw);
+
+} // namespace protocol_parser
+
+#endif // NEWMESSAGE_FLOAT_1_DOMAIN_INTERNAL_H

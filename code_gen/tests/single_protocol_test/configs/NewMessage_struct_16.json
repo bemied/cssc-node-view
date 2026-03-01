@@ -1,0 +1,123 @@
+{
+  "name": "NewMessage_struct_16",
+  "description": "小端序下，对结构体进行有效性条件设置测试。结构体外部字段（例如：无符号整数）、结构体内部字段作为有效性条件。测试：外部字段限制整个结构体字段、外部字段限制结构体内部某个字段、结构体内部字段限制另一个结构体字段、结构体内部字段限制另一个结构体内部某个字段。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_2byte",
+      "description": "",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "Struct",
+      "fieldName": "struct_1",
+      "description": "",
+      "validWhen": {
+        "field": "unsignedInt_1byte",
+        "value": 1
+      },
+      "fields": [
+        {
+          "type": "UnsignedInt",
+          "fieldName": "unsignedInt_1_1byte",
+          "description": "",
+          "byteLength": 1,
+          "validWhen": {
+            "field": "unsignedInt_2byte",
+            "value": 2
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        {
+          "type": "String",
+          "fieldName": "string_1_4byte",
+          "description": "",
+          "length": 4,
+          "encoding": "utf8",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": ""
+        },
+        {
+          "type": "UnsignedInt",
+          "fieldName": "unsignedInt_1_2byte",
+          "description": "",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "type": "Struct",
+      "fieldName": "struct_2",
+      "description": "",
+      "validWhen": {
+        "field": "struct_1.unsignedInt_1_1byte",
+        "value": 3
+      },
+      "fields": [
+        {
+          "type": "UnsignedInt",
+          "fieldName": "unsignedInt_2_2byte",
+          "description": "",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "struct_1.unsignedInt_1_2byte",
+            "value": 4
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        {
+          "type": "String",
+          "fieldName": "string_2_4byte",
+          "description": "",
+          "length": 4,
+          "encoding": "utf8",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": ""
+        }
+      ]
+    }
+  ]
+}

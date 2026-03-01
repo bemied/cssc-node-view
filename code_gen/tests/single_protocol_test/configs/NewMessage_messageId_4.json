@@ -1,0 +1,34 @@
+{
+  "name": "NewMessage_messageId_4",
+  "description": "小端序下，对2字节的报文标识进行测试，数据类型有符号整数。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "MessageId",
+      "fieldName": "messageId_1byte",
+      "description": "",
+      "byteLength": 2,
+      "baseType": "SignedInt",
+      "messageIdValue": -3,
+      "valueRange": []
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_2byte",
+      "description": "",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    }
+  ]
+}

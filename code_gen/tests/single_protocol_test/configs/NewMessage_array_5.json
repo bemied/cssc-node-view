@@ -1,0 +1,35 @@
+{
+  "name": "NewMessage_array_5",
+  "description": "大端序下，对数组字段进行测试。此次测试的数据类型：无符号整数。数组属性为贪婪读取模式，这里设置为3。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Array",
+      "fieldName": "array_uint",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "bytesInTrailer": 3,
+      "element": {
+        "type": "UnsignedInt",
+        "fieldName": "unsignedInt_1byte",
+        "description": "",
+        "byteLength": 1,
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "defaultValue": 0,
+        "valueRange": [],
+        "unit": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{#
+Array 字段定义微模板 (Raw Layer)
+#}
+{% set elementType = field.element | rawFieldToCppType(protocolName) %}
+    std::vector<{{ elementType }}> {{ field.fieldName }}{};  // {{ field.description }}

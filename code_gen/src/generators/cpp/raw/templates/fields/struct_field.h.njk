@@ -1,0 +1,4 @@
+{#
+Struct 字段定义微模板（Raw Layer）
+#}
+    {{ protocolName | toStructRawTypeName(field.fieldName) }} {{ field.fieldName }}{};  // {{ field.description }}

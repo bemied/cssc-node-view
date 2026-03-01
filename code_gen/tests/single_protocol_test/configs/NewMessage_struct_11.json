@@ -1,0 +1,95 @@
+{
+  "name": "NewMessage_struct_11",
+  "description": "大端序下，对结构体进行多层嵌套测试。这里测试结构体1嵌套结构体2，结构体2嵌套一个数组。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Struct",
+      "fieldName": "struct_1",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "fields": [
+        {
+          "type": "UnsignedInt",
+          "fieldName": "unsignedInt_1_2byte",
+          "description": "",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        {
+          "type": "Struct",
+          "fieldName": "struct_1_1",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "Array",
+              "fieldName": "array_1_1_uint",
+              "description": "",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "count": 3,
+              "element": {
+                "type": "UnsignedInt",
+                "fieldName": "unsignedInt_1_1_uint_2byte",
+                "description": "",
+                "byteLength": 2,
+                "validWhen": {
+                  "field": "",
+                  "value": null
+                },
+                "defaultValue": 0,
+                "valueRange": [],
+                "unit": ""
+              }
+            },
+            {
+              "type": "UnsignedInt",
+              "fieldName": "unsignedInt_1_1_2byte",
+              "description": "",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            }
+          ]
+        },
+        {
+          "type": "String",
+          "fieldName": "string_1_4byte",
+          "description": "",
+          "length": 4,
+          "encoding": "utf8",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": ""
+        }
+      ]
+    }
+  ]
+}

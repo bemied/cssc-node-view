@@ -1,0 +1,54 @@
+{
+    "name": "ConfigUpdate",
+    "version": "1.0",
+    "description": "Configuration update protocol",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "UnsignedInt",
+            "fieldName": "syncWord",
+            "byteLength": 4,
+            "description": "Sync word (0x55AA55AA)",
+            "defaultValue": 1437226410
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "packetLength",
+            "byteLength": 2,
+            "description": "Total packet length"
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "messageId",
+            "byteLength": 2,
+            "description": "Message ID",
+            "defaultValue": 258
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "configVersion",
+            "byteLength": 4,
+            "description": "Configuration version number"
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "samplingInterval",
+            "byteLength": 4,
+            "description": "Sampling interval in milliseconds"
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "reportInterval",
+            "byteLength": 4,
+            "description": "Report interval in seconds"
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "flags",
+            "byteLength": 2,
+            "description": "Configuration flags bitmask"
+        }
+    ]
+}
+

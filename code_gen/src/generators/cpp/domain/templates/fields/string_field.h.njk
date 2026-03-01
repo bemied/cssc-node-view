@@ -1,0 +1,7 @@
+{#
+String 字段定义微模板 (Domain Layer)
+#}
+    std::string {{ field.fieldName }}{% if field.hasDefaultValue %} = {{ field.defaultValue }}{% else %} = ""{% endif %};  // {{ field.description }} (String, {% if field.isVariableLength %}变长{% else %}{{ field.length }} 字节{% endif %})
+{% if field.hasValidWhen %}
+    bool {{ field.fieldName | toValidFlagName }} = false;  // {{ field.fieldName }} 有效性标志
+{% endif %}

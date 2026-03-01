@@ -1,0 +1,100 @@
+{
+  "name": "NewMessage_unsignedInt_4",
+  "description": "小端序下，对无符号整数1、2、4、8字节进行取值范围测试。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": 50,
+          "max": 100
+        },
+        {
+          "min": 150,
+          "max": 200
+        }
+      ],
+      "unit": ""
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_2byte",
+      "description": "",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": 100,
+          "max": 200
+        },
+        {
+          "min": 500,
+          "max": 600
+        }
+      ],
+      "unit": ""
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_4byte",
+      "description": "",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": 300,
+          "max": 400
+        },
+        {
+          "min": 800,
+          "max": 1000
+        }
+      ],
+      "unit": ""
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_8byte",
+      "description": "",
+      "byteLength": 8,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": 1000,
+          "max": 1200
+        },
+        {
+          "min": 2000,
+          "max": 3000
+        }
+      ],
+      "unit": ""
+    }
+  ]
+}

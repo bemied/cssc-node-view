@@ -1,0 +1,5 @@
+# 此文件用于保持目录结构被 Git 追踪
+# Facade 阶段的 Nunjucks 模板文件将放置在此目录
+#
+# 预期文件：
+# - parser_header.h.njk - 门面接口头文件模板

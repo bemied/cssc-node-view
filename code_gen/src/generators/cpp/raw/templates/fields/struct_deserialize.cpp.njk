@@ -1,0 +1,21 @@
+{#
+Struct 反序列化微模板（Raw Layer）
+
+职责：递归调用子字段的反序列化模板
+#}
+{% set structField = field %}
+    // 反序列化结构体字段: {{ structField.fieldName }}
+    {
+{% set parentFieldAccessPrefix = fieldAccessPrefix | default('') -%}
+{%- set fieldAccessPrefix = parentFieldAccessPrefix + structField.fieldName + '.' -%}
+        {% for field in structField.fields %}
+        {% if field.isRangeStartRef %}
+        size_t offset_of_{{ field.fieldName }}_start = ctx.consumed_bytes();
+        {% endif %}
+        {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_deserialize.cpp.njk" %}
+        {% if field.isRangeEndRef %}
+        size_t offset_of_{{ field.fieldName }}_end = ctx.consumed_bytes();
+        {% endif %}
+        {% endfor %}
+{%- set fieldAccessPrefix = parentFieldAccessPrefix %}
+    }

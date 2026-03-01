@@ -1,0 +1,56 @@
+{
+  "name": "NewMessage_float_4",
+  "description": "小端序下，对浮点数4、8字节进行取值范围测试。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Float",
+      "fieldName": "float_4byte",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "precision": "float",
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": -10,
+          "max": 50
+        },
+        {
+          "min": 60,
+          "max": 100
+        }
+      ],
+      "unit": ""
+    },
+    {
+      "type": "Float",
+      "fieldName": "float_8byte",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "precision": "double",
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": -100,
+          "max": 200
+        },
+        {
+          "min": 400,
+          "max": 500
+        }
+      ],
+      "unit": ""
+    }
+  ]
+}

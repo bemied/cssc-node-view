@@ -1,0 +1,425 @@
+{
+  "name": "NewMessage_comprehensive_8",
+  "description": "小端序下，针对综合测试，设计了一个车辆状态监控协议报文，包括实时状态报文和故障上报报文，这里主要介绍故障上报报文结构体。故障上报报文包括位置、故障等级、系统状态等数据。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "MessageId",
+      "fieldName": "messageId",
+      "description": "故障上报报文标识：2",
+      "byteLength": 2,
+      "baseType": "UnsignedInt",
+      "messageIdValue": 2,
+      "valueRange": []
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "date",
+      "description": "日期：YYYYMMDD",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": "",
+      "valueRange": []
+    },
+    {
+      "type": "String",
+      "fieldName": "vehicle_vin",
+      "description": "17字节车架号",
+      "length": 17,
+      "encoding": "utf8",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": ""
+    },
+    {
+      "type": "Struct",
+      "fieldName": "location_data",
+      "description": "GPS信息结构体",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "fields": [
+        {
+          "type": "Float",
+          "fieldName": "longitude",
+          "description": "经度：取值范围 - 180~180",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "precision": "float",
+          "defaultValue": 0,
+          "valueRange": [
+            {
+              "min": -180,
+              "max": 180
+            }
+          ],
+          "unit": "°"
+        },
+        {
+          "type": "Float",
+          "fieldName": "latitude",
+          "description": "纬度：取值范围 - 90~90",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "precision": "float",
+          "defaultValue": 0,
+          "valueRange": [
+            {
+              "min": -90,
+              "max": 90
+            }
+          ],
+          "unit": "°"
+        }
+      ]
+    },
+    {
+      "type": "Timestamp",
+      "fieldName": "fault_time",
+      "description": "故障发生时间",
+      "byteLength": 8,
+      "unit": "seconds"
+    },
+    {
+      "type": "Encode",
+      "fieldName": "fault_level",
+      "description": "故障级别：1=警告、2=一般故障、3=严重故障、4=紧急故障",
+      "baseType": "UnsignedInt",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "maps": [
+        {
+          "value": 1,
+          "meaning": "警告"
+        },
+        {
+          "value": 2,
+          "meaning": "一般故障"
+        },
+        {
+          "value": 3,
+          "meaning": "严重故障"
+        },
+        {
+          "value": 4,
+          "meaning": "紧急故障"
+        }
+      ]
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "dtc_code",
+      "description": "故障码",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": "",
+      "valueRange": []
+    },
+    {
+      "type": "String",
+      "fieldName": "fault_desc",
+      "description": "故障描述",
+      "length": 0,
+      "encoding": "utf8",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": ""
+    },
+    {
+      "type": "Struct",
+      "fieldName": "fault_occur_status",
+      "description": "故障发生时状态",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "fields": [
+        {
+          "type": "UnsignedInt",
+          "fieldName": "vehicle_speed",
+          "description": "车速",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [
+            {
+              "min": 0,
+              "max": 255
+            }
+          ],
+          "unit": "km/h"
+        },
+        {
+          "type": "UnsignedInt",
+          "fieldName": "engine_speed",
+          "description": "转速",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [
+            {
+              "min": 0,
+              "max": 8000
+            }
+          ],
+          "unit": "rpm"
+        },
+        {
+          "type": "SignedInt",
+          "fieldName": "coolant_temp",
+          "description": "水温",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [
+            {
+              "min": -40,
+              "max": 150
+            }
+          ],
+          "unit": "℃"
+        },
+        {
+          "type": "Float",
+          "fieldName": "oil_pressure",
+          "description": "油压",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "precision": "float",
+          "defaultValue": 0,
+          "valueRange": [
+            {
+              "min": 0,
+              "max": 500
+            }
+          ],
+          "unit": "bar"
+        },
+        {
+          "type": "SignedInt",
+          "fieldName": "voltage_offset",
+          "description": "电压偏移",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [
+            {
+              "min": -500,
+              "max": 500
+            }
+          ],
+          "unit": "mV"
+        }
+      ]
+    },
+    {
+      "type": "Bitfield",
+      "fieldName": "sys_status",
+      "description": "系统状态：ECU通信是否正常、CAN总线是否正常、电源电压是否正常",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "subFields": [
+        {
+          "name": "ecu_comm_status",
+          "startBit": 0,
+          "endBit": 0,
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "正常"
+            },
+            {
+              "value": 1,
+              "meaning": "异常"
+            }
+          ]
+        },
+        {
+          "name": "can_bus_status",
+          "startBit": 1,
+          "endBit": 1,
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "正常"
+            },
+            {
+              "value": 1,
+              "meaning": "异常"
+            }
+          ]
+        },
+        {
+          "name": "supply_voltagesupply_voltage",
+          "startBit": 2,
+          "endBit": 2,
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "正常"
+            },
+            {
+              "value": 1,
+              "meaning": "异常"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "fault_counter",
+      "description": "故障计数器",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "Encode",
+      "fieldName": "maint_suggest",
+      "description": "维修建议：0=继续监控、1=尽快检查、2=立即维修、3=拖车救援",
+      "baseType": "UnsignedInt",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "maps": [
+        {
+          "value": 0,
+          "meaning": "继续监控"
+        },
+        {
+          "value": 1,
+          "meaning": "尽快检查"
+        },
+        {
+          "value": 2,
+          "meaning": "立即维修"
+        },
+        {
+          "value": 3,
+          "meaning": "拖车救援"
+        }
+      ]
+    },
+    {
+      "type": "String",
+      "fieldName": "svc_prov_code",
+      "description": "服务商代码",
+      "length": 10,
+      "encoding": "utf8",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": ""
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "flag",
+      "description": "是否进行历史记录：0-不需要、1-需要",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "unit": ""
+    },
+    {
+      "type": "Struct",
+      "fieldName": "fault_history_records",
+      "description": "故障历史记录：当flag字段=1时，记录历史数据",
+      "validWhen": {
+        "field": "flag",
+        "value": 1
+      },
+      "fields": [
+        {
+          "type": "UnsignedInt",
+          "fieldName": "fault_last_occurrence_ts",
+          "description": "上次发生时间",
+          "byteLength": 4,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        },
+        {
+          "type": "UnsignedInt",
+          "fieldName": "fault_frequency",
+          "description": "故障频率",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": 0,
+          "valueRange": [],
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "type": "Reserved",
+      "fieldName": "reserved",
+      "description": "预留字节",
+      "byteLength": 2
+    }
+  ]
+}

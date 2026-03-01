@@ -1,0 +1,6 @@
+{#
+String 字段定义微模板 (Raw Layer)
+
+String 存储为 std::string，支持变长和定长
+#}
+    std::string {{ field.fieldName }}{% if field.hasDefaultValue %} = {{ field.defaultValue }}{% else %} = ""{% endif %};  // {{ field.description }} (String, {% if field.isVariableLength %}变长{% else %}{{ field.length }} 字节{% endif %})

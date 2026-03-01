@@ -1,0 +1,493 @@
+{
+  "name": "NewMessage_comprehensive_3",
+  "description": "大端序下，针对综合测试，设计了一个简易版环境监测协议，包括数据上报报文（命令字为1）和设备控制报文（命令字为2）。数据上报报文包括：温度、湿度、气压、传感器状态等数据。设备控制报文包括：控制命令、控制参数、控制模式等。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "MessageId",
+      "fieldName": "messageId",
+      "description": "报文标识：0x0001",
+      "byteLength": 2,
+      "baseType": "UnsignedInt",
+      "messageIdValue": 1,
+      "valueRange": []
+    },
+    {
+      "type": "Timestamp",
+      "fieldName": "send_time",
+      "description": "发送时间",
+      "byteLength": 8,
+      "unit": "seconds"
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "date",
+      "description": "日期：YYYYMMDD",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": "",
+      "valueRange": []
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "deceive_id",
+      "description": "设备ID：设备唯一标识",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "unit": ""
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "flag",
+      "description": "设置配置信息：0-不设置、1-设置",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "unit": ""
+    },
+    {
+      "type": "Array",
+      "fieldName": "array1",
+      "description": "",
+      "validWhen": {
+        "field": "flag",
+        "value": 1
+      },
+      "count": 3,
+      "element": {
+        "type": "Struct",
+        "fieldName": "struct3",
+        "description": "",
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "fields": [
+          {
+            "type": "SignedInt",
+            "fieldName": "upper_temperature",
+            "description": "温度上限",
+            "byteLength": 2,
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "defaultValue": 0,
+            "valueRange": [],
+            "unit": ""
+          },
+          {
+            "type": "SignedInt",
+            "fieldName": "lower_temperature",
+            "description": "温度下限 ",
+            "byteLength": 2,
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "defaultValue": 0,
+            "valueRange": [],
+            "unit": ""
+          },
+          {
+            "type": "Float",
+            "fieldName": "upper_humidity",
+            "description": "湿度上限",
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "precision": "float",
+            "defaultValue": 0,
+            "valueRange": [],
+            "unit": ""
+          },
+          {
+            "type": "Float",
+            "fieldName": "lower_humidity",
+            "description": "湿度下限",
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "precision": "float",
+            "defaultValue": 0,
+            "valueRange": [],
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Command",
+      "fieldName": "command1",
+      "description": "数据上报报文（命令字：0x01）、设备控制报文（命令字：0x02）",
+      "baseType": "UnsignedInt",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "cases": {
+        "1": {
+          "type": "Struct",
+          "id": "field_1769051697768_ucgg8pge0",
+          "level": 1,
+          "parentId": "field_1769051668890_g6xr17fxm",
+          "expanded": true,
+          "fieldName": "struct1",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "Bitfield",
+              "id": "field_1769051724640_5ewiy0kgf",
+              "level": 2,
+              "parentId": "field_1769051697768_ucgg8pge0",
+              "expanded": false,
+              "fieldName": "sensor_status",
+              "description": "传感器状态位域",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "subFields": [
+                {
+                  "name": "status",
+                  "startBit": 0,
+                  "endBit": 1,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "温度传感器正常"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "湿度传感器正常"
+                    },
+                    {
+                      "value": 2,
+                      "meaning": "气压传感器正常"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SignedInt",
+              "id": "field_1769051726031_qxav61lnp",
+              "level": 2,
+              "parentId": "field_1769051697768_ucgg8pge0",
+              "expanded": false,
+              "fieldName": "temperature",
+              "description": "温度",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": "℃"
+            },
+            {
+              "type": "Float",
+              "id": "field_1769051729056_mwvr54vv4",
+              "level": 2,
+              "parentId": "field_1769051697768_ucgg8pge0",
+              "expanded": false,
+              "fieldName": "humidity",
+              "description": "湿度",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "precision": "float",
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "Float",
+              "id": "field_1769051730552_7a6yzrahy",
+              "level": 2,
+              "parentId": "field_1769051697768_ucgg8pge0",
+              "expanded": false,
+              "fieldName": "air_pressure",
+              "description": "气压",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "precision": "float",
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": "Kpa"
+            },
+            {
+              "type": "String",
+              "id": "field_1769051737509_t0lovtvrm",
+              "level": 2,
+              "parentId": "field_1769051697768_ucgg8pge0",
+              "expanded": false,
+              "fieldName": "device_model",
+              "description": "设备型号",
+              "length": 6,
+              "encoding": "utf8",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": ""
+            },
+            {
+              "type": "Encode",
+              "id": "field_1769051739833_qdv4f1zux",
+              "level": 2,
+              "parentId": "field_1769051697768_ucgg8pge0",
+              "expanded": false,
+              "fieldName": "data_encode",
+              "description": "数据编码类型",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "浮点数原始值"
+                },
+                {
+                  "value": 1,
+                  "meaning": "已校准值"
+                },
+                {
+                  "value": 2,
+                  "meaning": "百分比格式"
+                }
+              ]
+            },
+            {
+              "type": "Bcd",
+              "id": "field_1769051742389_rmwhzu29n",
+              "level": 2,
+              "parentId": "field_1769051697768_ucgg8pge0",
+              "expanded": false,
+              "fieldName": "collection_batch",
+              "description": "",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": "",
+              "valueRange": []
+            }
+          ]
+        },
+        "2": {
+          "type": "Struct",
+          "id": "field_1769051915061_phvjtjrc3",
+          "level": 1,
+          "parentId": "field_1769051668890_g6xr17fxm",
+          "expanded": true,
+          "fieldName": "struct2",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "Encode",
+              "id": "field_1769051926365_f7f59zb0p",
+              "level": 2,
+              "parentId": "field_1769051915061_phvjtjrc3",
+              "expanded": false,
+              "fieldName": "control_command",
+              "description": "控制命令字",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "启动采集"
+                },
+                {
+                  "value": 1,
+                  "meaning": "进入休眠"
+                },
+                {
+                  "value": 2,
+                  "meaning": "校准传感器"
+                }
+              ]
+            },
+            {
+              "type": "UnsignedInt",
+              "id": "field_1769051929487_1tsqjsliy",
+              "level": 2,
+              "parentId": "field_1769051915061_phvjtjrc3",
+              "expanded": false,
+              "fieldName": "sampling_interval",
+              "description": "采样间隔",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "UnsignedInt",
+              "id": "field_1769051935422_mf0gu024n",
+              "level": 2,
+              "parentId": "field_1769051915061_phvjtjrc3",
+              "expanded": false,
+              "fieldName": "sampling_number",
+              "description": "采样次数",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "Float",
+              "id": "field_1769051942854_2343ary98",
+              "level": 2,
+              "parentId": "field_1769051915061_phvjtjrc3",
+              "expanded": false,
+              "fieldName": "upper_threshold",
+              "description": "阈值上限",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "precision": "float",
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "Float",
+              "id": "field_1769051944188_lze61kpds",
+              "level": 2,
+              "parentId": "field_1769051915061_phvjtjrc3",
+              "expanded": false,
+              "fieldName": "lower_threshold",
+              "description": "阈值下限",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "precision": "float",
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "Bitfield",
+              "id": "field_1769051954438_ujtsmthdq",
+              "level": 2,
+              "parentId": "field_1769051915061_phvjtjrc3",
+              "expanded": false,
+              "fieldName": "control_mode",
+              "description": "控制模式位域",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "subFields": [
+                {
+                  "name": "mode",
+                  "startBit": 0,
+                  "endBit": 1,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "实时上报"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "本地存储"
+                    },
+                    {
+                      "value": 2,
+                      "meaning": "自动校准"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "String",
+              "id": "field_1769051956603_bpmc45ko0",
+              "level": 2,
+              "parentId": "field_1769051915061_phvjtjrc3",
+              "expanded": false,
+              "fieldName": "operator_name",
+              "description": "下发操作员",
+              "length": 5,
+              "encoding": "utf8",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Reserved",
+      "fieldName": "reserved",
+      "description": "",
+      "byteLength": 3
+    }
+  ]
+}

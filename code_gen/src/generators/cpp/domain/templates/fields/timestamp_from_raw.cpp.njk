@@ -1,0 +1,73 @@
+{#
+Timestamp Raw → Domain 转换微模板
+
+Timestamp 本质是无符号整数 + 单位元数据
+#}
+{% set cppType = field.byteLength | byteLengthToCppType %}
+{
+    // 转换字段: {{ field.fieldName }} (Timestamp, {{ field.unit }})
+{% set toNanosApi = field.unit | timestampUnitToNanosApi -%}
+{%- if field.hasValidWhen %}
+    if ({{ buildValidWhenAccessPath(field.validWhen, rawPrefix, resultPrefix) }} == {{ field.validWhen.expectedValue }}) {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = true;
+
+        {% if field.hasValueRange %}
+        {% if field.isSingleRange %}
+        if (!validate_range_single<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.ranges[0].min }}, {{ field.ranges[0].max }})) {
+            return DomainConvertResult(ErrorCode::RangeViolation, "Value out of range");
+        }
+        {% else %}
+        static const std::vector<std::pair<{{ cppType }}, {{ cppType }}>> {{ field.fieldName }}_ranges = {
+            {% for range in field.ranges %}
+            { {{ range.min }}, {{ range.max }} }{% if not loop.last %},{% endif %}
+
+            {% endfor %}
+        };
+        if (!validate_multi_range<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.fieldName }}_ranges)) {
+            return DomainConvertResult(ErrorCode::RangeViolation, "Value out of allowed ranges");
+        }
+        {% endif %}
+        {% endif %}
+
+        // 单位换算：{{ field.unit }} -> nanoseconds（Domain 统一为纳秒）
+        uint64_t {{ field.fieldName }}_nanos = 0;
+        if (!{{ toNanosApi }}(static_cast<uint64_t>({{ rawPrefix }}{{ field.fieldName }}), {{ field.fieldName }}_nanos)) {
+            return DomainConvertResult(ErrorCode::InvalidValue, "Timestamp conversion overflow");
+        }
+        {{ resultPrefix }}{{ field.fieldName }} = {{ field.fieldName }}_nanos;
+    } else {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = false;
+        // validWhen 不满足：跳过范围校验与单位换算，直接复制原始值
+        {{ resultPrefix }}{{ field.fieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+    }
+    {% else %}
+    {% if field.hasTimestampConversion %}
+    {% if field.hasValueRange %}
+    {% if field.isSingleRange %}
+    if (!validate_range_single<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.ranges[0].min }}, {{ field.ranges[0].max }})) {
+        return DomainConvertResult(ErrorCode::RangeViolation, "Value out of range");
+    }
+    {% else %}
+    static const std::vector<std::pair<{{ cppType }}, {{ cppType }}>> {{ field.fieldName }}_ranges = {
+        {% for range in field.ranges %}
+        { {{ range.min }}, {{ range.max }} }{% if not loop.last %},{% endif %}
+
+        {% endfor %}
+    };
+    if (!validate_multi_range<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.fieldName }}_ranges)) {
+        return DomainConvertResult(ErrorCode::RangeViolation, "Value out of allowed ranges");
+    }
+    {% endif %}
+    {% endif %}
+    // 单位换算：{{ field.unit }} -> nanoseconds（Domain 统一为纳秒）
+    uint64_t {{ field.fieldName }}_nanos = 0;
+    if (!{{ toNanosApi }}(static_cast<uint64_t>({{ rawPrefix }}{{ field.fieldName }}), {{ field.fieldName }}_nanos)) {
+        return DomainConvertResult(ErrorCode::InvalidValue, "Timestamp conversion overflow");
+    }
+    {{ resultPrefix }}{{ field.fieldName }} = {{ field.fieldName }}_nanos;
+    {% else %}
+    // validWhen 不满足（容器传播）：跳过范围校验与单位换算，直接复制原始值
+    {{ resultPrefix }}{{ field.fieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+    {% endif %}
+    {% endif %}
+}

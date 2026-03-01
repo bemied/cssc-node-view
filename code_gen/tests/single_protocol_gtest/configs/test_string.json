@@ -1,0 +1,74 @@
+{
+    "name": "TestStringProtocol",
+    "description": "String 类型测试协议 - 覆盖 json spec.md 中定义的所有标准属性（length, encoding, defaultValue）",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "String",
+            "fieldName": "string_basic",
+            "description": "场景1: 定长字符串，最小配置（仅必填字段 length）",
+            "length": 16
+        },
+        {
+            "type": "String",
+            "fieldName": "string_with_ascii",
+            "description": "场景2: 定长字符串，ASCII 编码",
+            "length": 32,
+            "encoding": "ASCII"
+        },
+        {
+            "type": "String",
+            "fieldName": "string_with_utf8",
+            "description": "场景3: 定长字符串，UTF-8 编码（多字节字符支持）",
+            "length": 64,
+            "encoding": "UTF-8"
+        },
+        {
+            "type": "String",
+            "fieldName": "string_with_gbk",
+            "description": "场景4: 定长字符串，GBK 编码（中文支持）",
+            "length": 48,
+            "encoding": "GBK"
+        },
+        {
+            "type": "String",
+            "fieldName": "string_variable_length",
+            "description": "场景5: 变长字符串（length=0 表示读取到 '\\0' 字符截止）",
+            "length": 0,
+            "encoding": "ASCII"
+        },
+        {
+            "type": "String",
+            "fieldName": "string_with_default",
+            "description": "场景6: 定长字符串，带默认值（用于序列化默认填充）",
+            "length": 20,
+            "encoding": "UTF-8",
+            "defaultValue": "DefaultDevice"
+        },
+        {
+            "type": "String",
+            "fieldName": "string_comprehensive",
+            "description": "场景7: 定长字符串，综合测试（encoding + defaultValue）",
+            "length": 24,
+            "encoding": "ASCII",
+            "defaultValue": "ComprehensiveTest"
+        },
+        {
+            "type": "String",
+            "fieldName": "string_compressed_zlib",
+            "description": "场景8: 定长字符串（原zlib压缩场景已移除压缩功能）",
+            "length": 64,
+            "encoding": "UTF-8"
+        },
+        {
+            "type": "String",
+            "fieldName": "string_comprehensive_compressed",
+            "description": "场景9: 定长字符串，综合测试（encoding + defaultValue，原lz4压缩场景已移除压缩功能）",
+            "length": 128,
+            "encoding": "UTF-8",
+            "defaultValue": "CompressedString"
+        }
+    ]
+}

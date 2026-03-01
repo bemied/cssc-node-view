@@ -1,0 +1,21 @@
+{#
+Struct 大小计算微模板
+
+职责：递归累加子字段序列化大小
+#}
+{% set structField = field %}
+    // Struct: {{ structField.fieldName }}
+    {
+{%- set parentBaseExpr = baseExpr | default('result') -%}
+{%- if structOnSelf | default(false) -%}
+{%- set baseExpr = parentBaseExpr -%}
+{%- else -%}
+{%- set baseExpr = parentBaseExpr ~ '.' ~ structField.fieldName -%}
+{%- endif -%}
+{%- set parentField = field -%}
+{% for field in structField.fields %}
+        {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_size.cpp.njk" %}
+{% endfor -%}
+{%- set field = parentField -%}
+{%- set baseExpr = parentBaseExpr %}
+    }

@@ -1,0 +1,78 @@
+{
+    "name": "TestDirectionSendProtocol",
+    "description": "direction=send 测试协议 - 仅生成序列化方向代码（serialize_to / to_raw / serialize_*）",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "direction": "send",
+    "fields": [
+        {
+            "type": "UnsignedInt",
+            "fieldName": "message_id",
+            "description": "报文标识",
+            "byteLength": 2,
+            "defaultValue": 1
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "sequence_number",
+            "description": "序列号",
+            "byteLength": 4
+        },
+        {
+            "type": "SignedInt",
+            "fieldName": "temperature",
+            "description": "温度值",
+            "byteLength": 2,
+            "unit": "°C",
+            "lsb": 0.1,
+            "valueRange": [
+                { "min": -400, "max": 850 }
+            ]
+        },
+        {
+            "type": "Float",
+            "fieldName": "voltage",
+            "description": "电压",
+            "precision": "float",
+            "unit": "V"
+        },
+        {
+            "type": "String",
+            "fieldName": "device_name",
+            "description": "设备名称",
+            "length": 16,
+            "encoding": "ASCII",
+            "defaultValue": "DEVICE_01"
+        },
+        {
+            "type": "Bitfield",
+            "fieldName": "status_flags",
+            "description": "状态标志位",
+            "byteLength": 1,
+            "subFields": [
+                {
+                    "name": "power_on",
+                    "startBit": 0,
+                    "endBit": 0
+                },
+                {
+                    "name": "error_flag",
+                    "startBit": 1,
+                    "endBit": 1
+                },
+                {
+                    "name": "mode",
+                    "startBit": 2,
+                    "endBit": 4
+                }
+            ]
+        },
+        {
+            "type": "Padding",
+            "fieldName": "padding_1",
+            "byteLength": 1,
+            "fillValue": "00"
+        }
+    ]
+}

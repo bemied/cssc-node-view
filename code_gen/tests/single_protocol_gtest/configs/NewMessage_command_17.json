@@ -1,0 +1,238 @@
+{
+  "name": "NewMessage_command_17",
+  "description": "大端序下，对命令字进行测试。主要测试结构体字段作为分支，结构体字段嵌套其它字段。结构体中的字段：无符号整数、有符号整数、浮点数、字符串、时间戳、位域、编码、报文标识、填充、保留字。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Command",
+      "fieldName": "command_1",
+      "description": "",
+      "baseType": "UnsignedInt",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "cases": {
+        "1": {
+          "type": "Struct",
+          "id": "field_1768199561914_ayaa8zetb",
+          "level": 1,
+          "parentId": "field_1768199558563_20ztd9p0e",
+          "expanded": true,
+          "fieldName": "struct_1",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "UnsignedInt",
+              "id": "field_1768199568094_gy675h6i6",
+              "level": 2,
+              "parentId": "field_1768199561914_ayaa8zetb",
+              "expanded": false,
+              "fieldName": "unsignedInt_1_2byte",
+              "description": "",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "SignedInt",
+              "id": "field_1768199569572_l4hvytww5",
+              "level": 2,
+              "parentId": "field_1768199561914_ayaa8zetb",
+              "expanded": false,
+              "fieldName": "signedInt_1_2byte",
+              "description": "",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "Float",
+              "id": "field_1768199570764_e1en2stul",
+              "level": 2,
+              "parentId": "field_1768199561914_ayaa8zetb",
+              "expanded": false,
+              "fieldName": "float_1_4byte",
+              "description": "",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "precision": "float",
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "String",
+              "id": "field_1768199572065_qy8vw8f5e",
+              "level": 2,
+              "parentId": "field_1768199561914_ayaa8zetb",
+              "expanded": false,
+              "fieldName": "string_1_4byte",
+              "description": "",
+              "length": 4,
+              "encoding": "utf8",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": ""
+            },
+            {
+              "type": "Bcd",
+              "id": "field_1768199573625_70rqv8nkk",
+              "level": 2,
+              "parentId": "field_1768199561914_ayaa8zetb",
+              "expanded": false,
+              "fieldName": "bcd_1_2byte",
+              "description": "",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": "",
+              "valueRange": []
+            },
+            {
+              "type": "Timestamp",
+              "id": "field_1768199575082_7yj7z6zda",
+              "level": 2,
+              "parentId": "field_1768199561914_ayaa8zetb",
+              "expanded": false,
+              "fieldName": "timestamp_1_8byte",
+              "description": "",
+              "byteLength": 8,
+              "unit": "milliseconds"
+            }
+          ]
+        },
+        "2": {
+          "type": "Struct",
+          "id": "field_1768199743539_sfdzwr57x",
+          "level": 1,
+          "parentId": "field_1768199558563_20ztd9p0e",
+          "expanded": true,
+          "fieldName": "struct_2",
+          "description": "",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "Bitfield",
+              "id": "field_1768199759883_2ljgzgvgf",
+              "level": 2,
+              "parentId": "field_1768199743539_sfdzwr57x",
+              "expanded": false,
+              "fieldName": "bitfield_2_1byte",
+              "description": "",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "subFields": [
+                {
+                  "name": "process",
+                  "startBit": 0,
+                  "endBit": 1,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "start"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "end"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Encode",
+              "id": "field_1768199764118_764howb23",
+              "level": 2,
+              "parentId": "field_1768199743539_sfdzwr57x",
+              "expanded": false,
+              "fieldName": "encode_2_1byte",
+              "description": "",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "red"
+                },
+                {
+                  "value": 1,
+                  "meaning": "blue"
+                }
+              ]
+            },
+            {
+              "type": "Padding",
+              "id": "field_1768199769372_z98g8w1jd",
+              "level": 2,
+              "parentId": "field_1768199743539_sfdzwr57x",
+              "expanded": false,
+              "fieldName": "padding_2_1byte",
+              "description": "",
+              "byteLength": 1
+            },
+            {
+              "type": "Reserved",
+              "id": "field_1768199771440_51glmpotr",
+              "level": 2,
+              "parentId": "field_1768199743539_sfdzwr57x",
+              "expanded": false,
+              "fieldName": "reserved_2_1byte",
+              "description": "",
+              "byteLength": 1
+            },
+            {
+              "type": "MessageId",
+              "id": "field_1768199773611_36idqumq0",
+              "level": 2,
+              "parentId": "field_1768199743539_sfdzwr57x",
+              "expanded": false,
+              "fieldName": "messageId_2_1byte",
+              "description": "",
+              "byteLength": 1,
+              "baseType": "UnsignedInt",
+              "messageIdValue": 4,
+              "valueRange": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

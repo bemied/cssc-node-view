@@ -1,0 +1,114 @@
+{
+    "name": "TestStructProtocol",
+    "description": "Struct 类型全面测试 - 覆盖嵌套、条件存在、混合类型等场景",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "UnsignedInt",
+            "fieldName": "struct_control_flag",
+            "description": "控制字段：用于测试后续结构体的 validWhen 条件 (1=启用扩展)",
+            "byteLength": 1
+        },
+        {
+            "type": "Struct",
+            "fieldName": "basic_header",
+            "description": "场景1: 基础扁平结构体，包含基本元数据",
+            "fields": [
+                {
+                    "type": "UnsignedInt",
+                    "fieldName": "version",
+                    "byteLength": 1
+                },
+                {
+                    "type": "UnsignedInt",
+                    "fieldName": "magic_num",
+                    "byteLength": 2,
+                    "defaultValue": 43981
+                }
+            ]
+        },
+        {
+            "type": "Struct",
+            "fieldName": "optional_extension",
+            "description": "场景2: 条件存在的结构体 (当 struct_control_flag == 1 时存在)",
+            "validWhen": {
+                "field": "struct_control_flag",
+                "value": 1
+            },
+            "fields": [
+                {
+                    "type": "UnsignedInt",
+                    "fieldName": "ext_id",
+                    "byteLength": 2
+                },
+                {
+                    "type": "Float",
+                    "fieldName": "ext_factor",
+                    "precision": "float"
+                }
+            ]
+        },
+        {
+            "type": "Struct",
+            "fieldName": "nested_container",
+            "description": "场景3: 多层嵌套结构体 (Level 1 -> Level 2 -> Level 3)",
+            "fields": [
+                {
+                    "type": "Struct",
+                    "fieldName": "level_1_header",
+                    "fields": [
+                        {
+                            "type": "UnsignedInt",
+                            "fieldName": "l1_id",
+                            "byteLength": 1
+                        }
+                    ]
+                },
+                {
+                    "type": "Struct",
+                    "fieldName": "level_2_wrapper",
+                    "fields": [
+                        {
+                            "type": "Struct",
+                            "fieldName": "level_3_core",
+                            "fields": [
+                                {
+                                    "type": "UnsignedInt",
+                                    "fieldName": "deep_value",
+                                    "description": "深层嵌套的最内层数据",
+                                    "byteLength": 4
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "Struct",
+            "fieldName": "mixed_payload",
+            "description": "场景4: 混合类型结构体 (包含字符串、填充、有符号数)",
+            "fields": [
+                {
+                    "type": "String",
+                    "fieldName": "device_tag",
+                    "description": "定长字符串",
+                    "length": 8
+                },
+                {
+                    "type": "Padding",
+                    "fieldName": "reserved_gap",
+                    "byteLength": 4
+                },
+                {
+                    "type": "SignedInt",
+                    "fieldName": "temperature_calib",
+                    "byteLength": 2
+                }
+            ]
+        }
+    ]
+}
+

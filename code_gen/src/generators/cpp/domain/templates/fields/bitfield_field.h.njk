@@ -1,0 +1,14 @@
+{#
+Bitfield field definition micro-template (Domain Layer)
+#}
+    struct {
+{% for subField in field.subFields %}
+        uint64_t {{ subField.name }} = 0;  // bitfield value
+{% if subField.hasMaps %}
+        std::string {{ subField.meaningFieldName }} = "";  // mapped meaning
+{% endif %}
+{% endfor %}
+    } {{ field.fieldName }}{};{% if field.description %}  // {{ field.description }}{% endif %}{{ "" }}
+{% if field.hasValidWhen %}
+    bool {{ field.fieldName | toValidFlagName }} = false;  // {{ field.fieldName }} 有效性标志
+{% endif %}

@@ -1,0 +1,141 @@
+{
+    "name": "TestEncodeProtocol",
+    "description": "Test protocol for Encode type fields covering various byte lengths and mappings",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "fieldName": "encode_uint8_simple",
+            "type": "Encode",
+            "baseType": "UnsignedInt",
+            "byteLength": 1,
+            "description": "Simple uint8 mapping",
+            "maps": [
+                { "value": 0, "meaning": "Standby" },
+                { "value": 1, "meaning": "Auto" },
+                { "value": 2, "meaning": "Manual" },
+                { "value": 3, "meaning": "Debug" }
+            ]
+        },
+        {
+            "fieldName": "encode_uint16_multi",
+            "type": "Encode",
+            "baseType": "UnsignedInt",
+            "byteLength": 2,
+            "description": "Uint16 mapping with ranges",
+            "maps": [
+                { "value": 100, "meaning": "Init" },
+                { "value": 200, "meaning": "Running" },
+                { "value": 300, "meaning": "Paused" },
+                { "value": 400, "meaning": "Stopped" },
+                { "value": 500, "meaning": "Error" },
+                { "value": 1000, "meaning": "Maintenance" }
+            ]
+        },
+        {
+            "fieldName": "encode_uint32_hex",
+            "type": "Encode",
+            "baseType": "UnsignedInt",
+            "byteLength": 4,
+            "description": "Uint32 mapping with bitmask-like values",
+            "maps": [
+                { "value": 1, "meaning": "Read" },
+                { "value": 2, "meaning": "Write" },
+                { "value": 16, "meaning": "Reset" },
+                { "value": 32, "meaning": "Config" },
+                { "value": 255, "meaning": "System" }
+            ]
+        },
+        {
+            "fieldName": "encode_int8_negative",
+            "type": "Encode",
+            "baseType": "SignedInt",
+            "byteLength": 1,
+            "description": "Signed int8 with negative values",
+            "maps": [
+                { "value": -1, "meaning": "Error" },
+                { "value": 0, "meaning": "Unknown" },
+                { "value": 1, "meaning": "Normal" },
+                { "value": 2, "meaning": "Warning" }
+            ]
+        },
+        {
+            "fieldName": "encode_int16_range",
+            "type": "Encode",
+            "baseType": "SignedInt",
+            "byteLength": 2,
+            "description": "Signed int16 with negative range",
+            "maps": [
+                { "value": -100, "meaning": "Critical" },
+                { "value": -50, "meaning": "Major" },
+                { "value": 0, "meaning": "Ok" },
+                { "value": 50, "meaning": "Good" },
+                { "value": 100, "meaning": "Excellent" }
+            ]
+        },
+        {
+            "fieldName": "encode_uint8_reversed",
+            "type": "Encode",
+            "baseType": "UnsignedInt",
+            "byteLength": 1,
+            "description": "Uint8 named reversed (checking backward compatibility of name)",
+            "maps": [
+                { "value": 0, "meaning": "TypeA" },
+                { "value": 1, "meaning": "TypeB" },
+                { "value": 2, "meaning": "TypeC" }
+            ]
+        },
+        {
+            "fieldName": "encode_uint8_validity",
+            "type": "Encode",
+            "baseType": "UnsignedInt",
+            "byteLength": 1,
+            "description": "Validity indicator",
+            "maps": [
+                { "value": 0, "meaning": "Invalid" },
+                { "value": 1, "meaning": "Valid" }
+            ]
+        },
+        {
+            "fieldName": "encode_uint64_large",
+            "type": "Encode",
+            "baseType": "UnsignedInt",
+            "byteLength": 8,
+            "description": "Large uint64 values",
+            "maps": [
+                { "value": 1234567890123456789, "meaning": "HugeValue" },
+                { "value": 0, "meaning": "Zero" }
+            ]
+        },
+        {
+            "fieldName": "encode_int64_large",
+            "type": "Encode",
+            "baseType": "SignedInt",
+            "byteLength": 8,
+            "description": "Large int64 values",
+            "maps": [
+                { "value": -9000000000000000000, "meaning": "MinLimit" },
+                { "value": 9000000000000000000, "meaning": "MaxLimit" }
+            ]
+        },
+        {
+            "fieldName": "encode_trigger_flag",
+            "type": "UnsignedInt",
+            "byteLength": 1,
+            "description": "Control flag for conditional field"
+        },
+        {
+            "fieldName": "encode_conditional",
+            "type": "Encode",
+            "baseType": "UnsignedInt",
+            "byteLength": 1,
+            "validWhen": { "field": "encode_trigger_flag", "value": 1 },
+            "description": "Conditional Encode field",
+            "maps": [
+                { "value": 1, "meaning": "Active" },
+                { "value": 0, "meaning": "Inactive" }
+            ]
+        }
+    ]
+}
+

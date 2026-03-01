@@ -1,0 +1,16 @@
+{#
+Struct 嵌套类型定义微模板（Raw Layer）
+#}
+/**
+ * {{ structField.fieldName }} Raw 嵌套结构体
+ *
+ * {{ structField.description }}
+ */
+struct {{ protocolName | toStructRawTypeName(structField.fieldName) }} {
+{% for field in structField.fields %}
+{% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_field.h.njk" %}
+{% endfor %}
+
+    {{ protocolName | toStructRawTypeName(structField.fieldName) }}() = default;
+};
+

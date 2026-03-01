@@ -1,0 +1,59 @@
+{
+    "name": "TestTimestampProtocol",
+    "description": "Timestamp 类型全面测试协议 - 覆盖 6 种时间单位、不同字节长度、显示格式和字段级压缩配置",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "Timestamp",
+            "fieldName": "timestamp_seconds_basic",
+            "description": "场景1: 4字节，秒级 Unix 时间戳（1970 至 2106 年），最小配置（仅必填字段）",
+            "byteLength": 4,
+            "unit": "seconds"
+        },
+        {
+            "type": "Timestamp",
+            "fieldName": "timestamp_milliseconds_varint",
+            "description": "场景2: 4字节，毫秒级时间戳（原varint压缩场景已移除压缩功能）",
+            "byteLength": 4,
+            "unit": "milliseconds"
+        },
+        {
+            "type": "Timestamp",
+            "fieldName": "timestamp_microseconds",
+            "description": "场景3: 8字节，微秒级时间戳（高精度），无压缩",
+            "byteLength": 8,
+            "unit": "microseconds"
+        },
+        {
+            "type": "Timestamp",
+            "fieldName": "timestamp_nanoseconds_varint",
+            "description": "场景4: 8字节，纳秒级时间戳（超高精度，原varint压缩场景已移除压缩功能）",
+            "byteLength": 8,
+            "unit": "nanoseconds"
+        },
+        {
+            "type": "Timestamp",
+            "fieldName": "timestamp_day_milliseconds",
+            "description": "场景5: 4字节，当天毫秒数（0-86399999），用于表示一天内的绝对时间点",
+            "byteLength": 4,
+            "unit": "day-milliseconds"
+        },
+        {
+            "type": "Timestamp",
+            "fieldName": "timestamp_day_0_1milliseconds",
+            "description": "场景6: 4字节，当天 0.1 毫秒数（更高分辨率的日内时间）",
+            "byteLength": 4,
+            "unit": "day-0.1milliseconds"
+        },
+        {
+            "type": "Timestamp",
+            "fieldName": "timestamp_day_milliseconds_with_format_and_compression",
+            "description": "场景7: 4字节，当天毫秒数（原varint压缩场景已移除压缩功能）",
+            "byteLength": 4,
+            "unit": "day-milliseconds"
+        }
+    ]
+}
+

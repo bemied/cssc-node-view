@@ -1,0 +1,25 @@
+{#
+Command Domain → Raw 转换微模板
+
+职责：根据命令字选择分支并执行转换
+#}
+{% set commandField = field %}
+{
+    // 转换 Command 字段: {{ commandField.fieldName }}
+    {{ rawPrefix }}{{ commandField.commandFieldName }} = {{ domainPrefix }}{{ commandField.commandFieldName }};
+
+    bool command_handled = false;
+    {% for caseValue, caseField in commandField.cases %}
+    if ({{ domainPrefix }}{{ commandField.commandFieldName }} == {{ caseValue }}) {
+        // 命令分支: {{ caseValue }} - {{ caseField.fieldName }}
+{%- set parentField = field -%}
+{%- set field = caseField %}
+        {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_to_raw.cpp.njk" %}
+{%- set field = parentField -%}
+        command_handled = true;
+    }
+    {% endfor %}
+    if (!command_handled) {
+        // 未识别命令字，Raw 保持默认值
+    }
+}

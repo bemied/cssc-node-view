@@ -1,0 +1,81 @@
+{
+  "name": "NewMessage_array_1",
+  "description": "大端序下，对数组字段进行测试。此次测试的数据类型：无符号整数、有符号整数、浮点数。数组属性为固定5个元素。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Array",
+      "fieldName": "array_uint",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "count": 5,
+      "element": {
+        "type": "UnsignedInt",
+        "fieldName": "unsignedInt_1byte",
+        "description": "",
+        "byteLength": 1,
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "defaultValue": 0,
+        "valueRange": [],
+        "unit": ""
+      }
+    },
+    {
+      "type": "Array",
+      "fieldName": "array_int",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "count": 5,
+      "element": {
+        "type": "SignedInt",
+        "fieldName": "signedInt_1byte",
+        "description": "",
+        "byteLength": 1,
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "defaultValue": 0,
+        "valueRange": [],
+        "unit": ""
+      }
+    },
+    {
+      "type": "Array",
+      "fieldName": "array_float",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "count": 5,
+      "element": {
+        "type": "Float",
+        "fieldName": "float_4byte",
+        "description": "",
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "precision": "float",
+        "defaultValue": 0,
+        "valueRange": [],
+        "unit": ""
+      }
+    }
+  ]
+}

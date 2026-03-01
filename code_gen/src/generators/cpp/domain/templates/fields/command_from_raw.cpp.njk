@@ -1,0 +1,46 @@
+{#
+Command Raw → Domain 转换微模板
+
+职责：根据命令字选择分支并执行转换，遵循 validWhen 语义
+#}
+{% set commandField = field %}
+{
+    // 转换 Command 字段: {{ commandField.fieldName }}
+    {{ resultPrefix }}{{ commandField.commandFieldName }} = {{ rawPrefix }}{{ commandField.commandFieldName }};
+
+    {% if commandField.hasValidWhen %}
+    bool apply_logic = false;
+    if ({{ buildValidWhenAccessPath(commandField.validWhen, rawPrefix, resultPrefix) }} == {{ commandField.validWhen.expectedValue }}) {
+        {{ resultPrefix }}{{ commandField.fieldName | toValidFlagName }} = true;
+        apply_logic = true;
+    } else {
+        {{ resultPrefix }}{{ commandField.fieldName | toValidFlagName }} = false;
+        apply_logic = false;
+    }
+    {% endif %}
+
+    bool command_handled = false;
+    {% for caseValue, caseField in commandField.cases %}
+    if ({{ rawPrefix }}{{ commandField.commandFieldName }} == {{ caseValue }}) {
+        // 命令分支: {{ caseValue }} - {{ caseField.fieldName }}
+{% set parentField = field -%}
+{%- if commandField.hasValidWhen %}
+        if (apply_logic) {
+{%- set field = caseField %}
+            {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+        } else {
+{%- set field = commandField.casesNoLogic[caseValue] %}
+            {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+        }
+{%- else -%}
+{%- set field = caseField %}
+        {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+{%- endif -%}
+{%- set field = parentField -%}
+        command_handled = true;
+    }
+    {% endfor %}
+    if (!command_handled) {
+        // 未识别命令字，保持当前分支字段默认值
+    }
+}

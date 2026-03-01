@@ -1,0 +1,92 @@
+{
+    "name": "TestSignedIntProtocol",
+    "description": "SignedInt 类型测试协议 - 覆盖 json spec.md 中定义的所有标准属性，并额外验证负数场景",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "SignedInt",
+            "fieldName": "int8_basic",
+            "description": "场景1: 1字节基础有符号整数，最小配置（仅必填字段）",
+            "byteLength": 1
+        },
+        {
+            "type": "SignedInt",
+            "fieldName": "int16_with_single_negative_range",
+            "description": "场景2: 2字节，单个范围验证（包含负数）",
+            "byteLength": 2,
+            "valueRange": [
+                { "min": -1000, "max": 1000 }
+            ]
+        },
+        {
+            "type": "SignedInt",
+            "fieldName": "int32_with_multi_range",
+            "description": "场景3: 4字节，多范围验证（正负不连续区间）",
+            "byteLength": 4,
+            "valueRange": [
+                { "min": -2000, "max": -1000 },
+                { "min": -100, "max": 100 },
+                { "min": 1000, "max": 2000 }
+            ]
+        },
+        {
+            "type": "SignedInt",
+            "fieldName": "int64_with_unit",
+            "description": "场景4: 8字节，带物理单位，支持正负值",
+            "byteLength": 8,
+            "unit": "A"
+        },
+        {
+            "type": "SignedInt",
+            "fieldName": "int8_validity_indicator",
+            "description": "场景5: 1字节，作为有效性指示字段（0=无效,1=有效）",
+            "byteLength": 1,
+            "valueRange": [
+                { "min": 0, "max": 1 }
+            ]
+        },
+        {
+            "type": "SignedInt",
+            "fieldName": "int32_with_default",
+            "description": "场景6: 4字节，带默认值（用于序列化），允许负数",
+            "byteLength": 4,
+            "validWhen": {
+                "field": "int8_validity_indicator",
+                "value": 1
+            },
+            "defaultValue": -12345,
+            "unit": "ms"
+        },
+        {
+            "type": "SignedInt",
+            "fieldName": "int16_comprehensive",
+            "description": "场景7: 2字节综合测试 - isValidityIndicator + 默认值 + 范围 + 单位",
+            "byteLength": 2,
+            "defaultValue": 12345,
+            "valueRange": [
+                { "min": -1000, "max": 1000 }
+            ],
+            "unit": "°C"
+        },
+        {
+            "type": "SignedInt",
+            "fieldName": "int32_with_varint",
+            "description": "场景8: 4字节，原varint压缩场景(已移除压缩功能)",
+            "byteLength": 4
+        },
+        {
+            "type": "SignedInt",
+            "fieldName": "int64_comprehensive_compressed",
+            "description": "场景9: 8字节综合测试 - 范围 + 单位 + 默认值（正负大范围，原压缩场景已移除压缩功能）",
+            "byteLength": 8,
+            "defaultValue": 999999,
+            "valueRange": [
+                { "min": -1000000, "max": 1000000 }
+            ],
+            "unit": "W"
+        }
+    ]
+}
+

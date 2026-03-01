@@ -1,0 +1,102 @@
+{
+    "name": "TestFloatProtocol",
+    "description": "Float 类型全面测试协议",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "Float",
+            "fieldName": "float_basic",
+            "description": "场景1: 单精度浮点数（4字节），最小配置（仅必填字段）",
+            "precision": "float"
+        },
+        {
+            "type": "Float",
+            "fieldName": "float_with_single_range",
+            "description": "场景2: 单精度浮点数，单个范围验证（0.0-100.0）",
+            "precision": "float",
+            "valueRange": [
+                { "min": 0.0, "max": 100.0 }
+            ],
+            "unit": "%"
+        },
+        {
+            "type": "Float",
+            "fieldName": "float_with_multi_range",
+            "description": "场景3: 单精度浮点数，多范围验证（不连续区间）",
+            "precision": "float",
+            "valueRange": [
+                { "min": 0.0, "max": 10.0 },
+                { "min": 20.0, "max": 30.0 },
+                { "min": 100.0, "max": 200.0 }
+            ]
+        },
+        {
+            "type": "Float",
+            "fieldName": "float_with_default",
+            "description": "场景4: 单精度浮点数，带默认值（用于序列化）",
+            "precision": "float",
+            "defaultValue": 3.3
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "float_validity_indicator",
+            "description": "场景5: 1字节无符号整数，作为有效性指示字段（0=无效,1=有效）",
+            "byteLength": 1,
+            "valueRange": [
+                { "min": 0, "max": 1 }
+            ]
+        },
+        {
+            "type": "Float",
+            "fieldName": "double_basic",
+            "description": "场景6: 双精度浮点数（8字节），基础配置",
+            "precision": "double",
+            "validWhen": {
+                "field": "float_validity_indicator",
+                "value": 1
+            }
+        },
+        {
+            "type": "Float",
+            "fieldName": "double_high_precision",
+            "description": "场景7: 双精度浮点数，高精度数值，带默认值",
+            "precision": "double",
+            "defaultValue": 3.14159265358979,
+            "unit": "rad"
+        },
+        {
+            "type": "Float",
+            "fieldName": "double_negative_range",
+            "description": "场景8: 双精度浮点数，负数范围验证（绝对零度到高温）",
+            "precision": "double",
+            "valueRange": [
+                { "min": -273.15, "max": 1000.0 }
+            ]
+        },
+        {
+            "type": "Float",
+            "fieldName": "double_multi_range",
+            "description": "场景9: 双精度浮点数，多范围验证（正负不连续区间）",
+            "precision": "double",
+            "valueRange": [
+                { "min": -100.5, "max": -10.5 },
+                { "min": 0.0, "max": 10.5 },
+                { "min": 100.0, "max": 200.0 }
+            ]
+        },
+        {
+            "type": "Float",
+            "fieldName": "double_comprehensive",
+            "description": "场景10: 双精度浮点数综合测试 - isValidityIndicator + 默认值 + 范围验证",
+            "precision": "double",
+            "defaultValue": 25.5,
+            "unit": "°C",
+            "valueRange": [
+                { "min": -50.0, "max": 100.0 }
+            ]
+        }
+    ]
+}
+

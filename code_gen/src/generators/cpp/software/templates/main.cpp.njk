@@ -1,0 +1,114 @@
+{#
+ # main.cpp 模板
+ #
+ # 输入 ViewModel:
+ #   messages [{ name, shortName, resultStructName, callbackName }]
+ #
+ # 生成内容:
+ #   - 用户使用示例代码
+ #   - Push 模式（回调注册 + dispatch）
+ #   - Pull 模式（DecodedMessage 结构体）
+ #   - encode + dispatch 闭环验证
+ #   - 未知消息处理
+ #}
+#include <iostream>
+#include <cstring>
+#include "MessageService.h"
+
+using namespace protocol_parser;
+
+/*
+    给用户提供的使用示例代码，用户需要根据这个示例代码，实现自己的业务逻辑。
+    主要给用户提供的是动态链接库。
+*/
+
+int main() {
+    MessageService service;
+
+    // =================================================================
+    // 场景 1：注册回调，dispatch 自动触发
+    // =================================================================
+    std::cout << "=== 场景 1: 注册回调 ===" << std::endl;
+
+{% for msg in messages %}
+    service.{{ msg.callbackName }}([](const {{ msg.resultStructName }}& msg) {
+        std::cout << "[回调] {{ msg.name }} 已接收" << std::endl;
+    });
+
+{% endfor %}
+    // 兜底回调
+    service.on_unknown([](uint16_t msg_id, const uint8_t* /*data*/,
+                          size_t size) {
+        std::cout << "[回调] 未知消息: msgID=0x" << std::hex << msg_id
+                  << std::dec << ", " << size << " bytes" << std::endl;
+    });
+
+    service.on_decode_error([](uint16_t msg_id,
+                               const std::string& reason) {
+        std::cout << "[回调] 解码错误: msgID=0x" << std::hex << msg_id
+                  << std::dec << ", reason=" << reason << std::endl;
+    });
+
+{% if messages | length > 0 %}
+    // ── 编码第一个消息类型并闭环验证 ──
+    {{ messages[0].resultStructName }} send_msg;
+    // 用户需要填充 send_msg 的字段
+
+    uint8_t buffer[256];
+    EncodeResult er = service.encode(send_msg, buffer, sizeof(buffer));
+
+    if (er.ok) {
+        std::cout << "编码成功: " << er.bytes_written << " 字节" << std::endl;
+
+        // 用 encode 的输出直接作为 dispatch 的输入（闭环验证）
+        DispatchResult dr = service.dispatch(buffer, er.bytes_written);
+        std::cout << "dispatch: ok=" << dr.ok
+                  << ", msgID=0x" << std::hex << dr.msg_id << std::dec
+                  << ", callback=" << dr.callback_invoked
+                  << std::endl;
+    }
+{% endif %}
+
+    std::cout << std::endl;
+
+    // =================================================================
+    // 场景 2：不依赖回调，直接取结构体（Pull 模式）
+    // =================================================================
+    std::cout << "=== 场景 2: Pull 模式 ===" << std::endl;
+
+{% if messages | length > 1 %}
+    {{ messages[1].resultStructName }} msg2;
+    // 用户需要填充 msg2 的字段
+
+    er = service.encode(msg2, buffer, sizeof(buffer));
+
+    if (er.ok) {
+        std::cout << "编码成功: " << er.bytes_written << " 字节" << std::endl;
+
+        DecodedMessage decoded;
+        DispatchResult dr = service.dispatch(buffer, er.bytes_written,
+                                             &decoded);
+
+        if (dr.ok && decoded.is_{{ messages[1].shortName }}()) {
+            std::cout << "[Pull] {{ messages[1].name }} 已解码" << std::endl;
+        }
+
+        std::cout << "callback_invoked=" << dr.callback_invoked << std::endl;
+    }
+{% endif %}
+
+    std::cout << std::endl;
+
+    // =================================================================
+    // 场景 3：未知消息
+    // =================================================================
+    std::cout << "=== 场景 3: 未知消息 ===" << std::endl;
+
+    uint8_t unknown_frame[] = { 0xFF, 0xFE, 0x01, 0x02, 0x03 };
+    DispatchResult dr = service.dispatch(unknown_frame, sizeof(unknown_frame));
+    std::cout << "dispatch: ok=" << dr.ok
+              << ", msg=" << (dr.message ? dr.message : "(none)")
+              << std::endl;
+
+    return 0;
+}

@@ -1,0 +1,52 @@
+{#
+Array 反序列化微模板 (Raw Layer)
+职责编排数组元素的反序列化流程
+#}
+{% set arrayField = field %}
+    // 反序列化数组字段: {{ arrayField.fieldName }}
+    {
+{% set arrayAccessPrefix = fieldAccessPrefix | default('') -%}
+        {{ arrayAccessPrefix }}{{ arrayField.fieldName }}.clear();
+
+        size_t element_count = 0;
+        {% if arrayField.lengthMode == 'static' %}
+        element_count = {{ arrayField.count }};
+        {% elif arrayField.lengthMode == 'dynamic' %}
+        element_count = static_cast<size_t>({{ arrayAccessPrefix }}{{ arrayField.countFromField }});
+        {% else %}
+        size_t remaining = ctx.remaining_bytes();
+        if (remaining < {{ arrayField.bytesInTrailer }}) {
+            return make_deserialize_error(
+                ctx,
+                ErrorCode::InsufficientData,
+                "Not enough data for array trailer",
+                {{ arrayField.bytesInTrailer }} - remaining
+            );
+        }
+        size_t available = remaining - {{ arrayField.bytesInTrailer }};
+        if (available % {{ arrayField.elementFixedSize }} != 0) {
+            return make_deserialize_error(ctx, ErrorCode::InvalidValue, "Invalid array byte size");
+        }
+        element_count = available / {{ arrayField.elementFixedSize }};
+        {% endif %}
+
+        {{ arrayAccessPrefix }}{{ arrayField.fieldName }}.reserve(element_count);
+
+        for (size_t i = 0; i < element_count; ++i) {
+            {{ arrayField.element | rawFieldToCppType(protocolName) }} {{ arrayField.elementVarName }}{};
+{% set parentFieldAccessPrefix = fieldAccessPrefix | default('') -%}
+{%- set parentField = field -%}
+{%- set fieldAccessPrefix = '' -%}
+{%- set field = arrayField.elementAccess -%}
+            {% if field.isRangeStartRef %}
+            size_t offset_of_{{ field.fieldName }}_start = ctx.consumed_bytes();
+            {% endif %}
+            {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_deserialize.cpp.njk" %}
+            {% if field.isRangeEndRef %}
+            size_t offset_of_{{ field.fieldName }}_end = ctx.consumed_bytes();
+            {% endif %}
+{%- set fieldAccessPrefix = parentFieldAccessPrefix -%}
+{%- set field = parentField %}
+            {{ arrayAccessPrefix }}{{ arrayField.fieldName }}.push_back({{ arrayField.elementVarName }});
+        }
+    }

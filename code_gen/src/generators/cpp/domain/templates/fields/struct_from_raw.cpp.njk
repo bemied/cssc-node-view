@@ -1,0 +1,44 @@
+{#
+Struct Raw -> Domain 转换微模板
+
+职责：递归调用子字段的转换模板，并在 Struct 层处理 validWhen
+#}
+{% set structField = field %}
+{
+    // 转换结构体字段: {{ structField.fieldName }}
+{% set parentRawPrefix = rawPrefix -%}
+{%- set parentResultPrefix = resultPrefix -%}
+{%- set nestedRawPrefix = parentRawPrefix + structField.fieldName + '.' -%}
+{%- set nestedResultPrefix = parentResultPrefix + structField.fieldName + '.' -%}
+{%- if structField.hasValidWhen %}
+    bool apply_logic = false;
+    if ({{ buildValidWhenAccessPath(structField.validWhen, parentRawPrefix, parentResultPrefix) }} == {{ structField.validWhen.expectedValue }}) {
+        {{ parentResultPrefix }}{{ structField.fieldName | toValidFlagName }} = true;
+        apply_logic = true;
+    } else {
+        {{ parentResultPrefix }}{{ structField.fieldName | toValidFlagName }} = false;
+        apply_logic = false;
+    }
+{%- set rawPrefix = nestedRawPrefix -%}
+{%- set resultPrefix = nestedResultPrefix %}
+    if (apply_logic) {
+        {% for field in structField.fields %}
+        {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+        {% endfor %}
+    } else {
+        {% for field in structField.fieldsNoLogic %}
+        {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+        {% endfor %}
+    }
+{%- set rawPrefix = parentRawPrefix -%}
+{%- set resultPrefix = parentResultPrefix -%}
+{%- else -%}
+{%- set rawPrefix = nestedRawPrefix -%}
+{%- set resultPrefix = nestedResultPrefix -%}
+{% for field in structField.fields -%}
+    {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_from_raw.cpp.njk" %}
+{% endfor -%}
+{%- set rawPrefix = parentRawPrefix -%}
+{%- set resultPrefix = parentResultPrefix -%}
+{%- endif %}
+}

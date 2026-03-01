@@ -1,0 +1,69 @@
+{
+  "name": "NewMessage_array_12",
+  "description": "小端序下，对数组字段进行测试。此次测试的数据类型：字符串、BCD码。数组属性为动态关联长度，这里借用无符号整数字段作为关联长度。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "Array",
+      "fieldName": "array_string",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "countFromField": "unsignedInt_1byte",
+      "element": {
+        "type": "String",
+        "fieldName": "string_4byte",
+        "description": "",
+        "length": 4,
+        "encoding": "utf8",
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "defaultValue": "\"\""
+      }
+    },
+    {
+      "type": "Array",
+      "fieldName": "array_bcd",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "countFromField": "unsignedInt_1byte",
+      "element": {
+        "type": "Bcd",
+        "fieldName": "bcd_1byte",
+        "description": "",
+        "byteLength": 1,
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "defaultValue": "\"\"",
+        "valueRange": []
+      }
+    }
+  ]
+}

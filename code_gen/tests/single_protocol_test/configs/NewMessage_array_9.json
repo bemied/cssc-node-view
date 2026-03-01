@@ -1,0 +1,56 @@
+{
+  "name": "NewMessage_array_9",
+  "description": "大端序下，对数组字段进行测试。此次测试的数据类型：字符串、BCD码。数组属性为固定元素个数。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Array",
+      "fieldName": "array_string",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "count": 3,
+      "element": {
+        "type": "String",
+        "fieldName": "string_4byte",
+        "description": "",
+        "length": 4,
+        "encoding": "utf8",
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "defaultValue": "\"\""
+      }
+    },
+    {
+      "type": "Array",
+      "fieldName": "array_bcd",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "count": 5,
+      "element": {
+        "type": "Bcd",
+        "fieldName": "bcd_1byte",
+        "description": "",
+        "byteLength": 1,
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "defaultValue": "\"\"",
+        "valueRange": []
+      }
+    }
+  ]
+}

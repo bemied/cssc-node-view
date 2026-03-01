@@ -1,0 +1,11 @@
+{#
+Float 反序列化微模板
+#}
+{% set cppType = field.precision | precisionToCppType %}
+    // 反序列化字段: {{ field.fieldName }}
+    {
+        RawDeserializeResult r = {{ field.fieldType | deserializeApi }}<{{ cppType }}>(ctx, {{ fieldAccessPrefix }}{{ field.fieldName }});
+        if (!r.is_success()) {
+            return r;
+        }
+    }

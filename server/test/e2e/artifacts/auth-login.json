@@ -1,0 +1,44 @@
+{
+  "status": "success",
+  "message": "登录成功",
+  "datum": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlSWQiOjEsImlhdCI6MTc2ODU1NDMxMywiZXhwIjoxNzY4NjQwNzEzfQ.PcNboMDQrdkgcZ6nmJzFJRaFFiOh3WVnl385JYBEvWA",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInR5cGUiOiJyZWZyZXNoIiwiaWF0IjoxNzY4NTU0MzEzLCJleHAiOjE3NjkxNTkxMTN9.G95GdTMVoNUw3ka8Bvfl4X1gc2h-z_QNuna0dblDqvQ",
+    "expiresIn": 86400,
+    "user": {
+      "id": 1,
+      "username": "admin",
+      "realName": "超级管理员",
+      "email": "admin@cssc.com",
+      "phone": "13800000000",
+      "avatar": null,
+      "roleId": 1,
+      "permissions": [
+        "ARCH",
+        "ARCH:EDIT",
+        "ARCH:VIEW",
+        "FLOWCHART",
+        "FLOWCHART:EDIT",
+        "FLOWCHART:GENERATE",
+        "FLOWCHART:VIEW",
+        "PACKET",
+        "PACKET:EDIT",
+        "PACKET:IMPORT_EXPORT",
+        "PACKET:VIEW",
+        "SYSTEM",
+        "SYSTEM:PERMISSION",
+        "SYSTEM:PERMISSION:VIEW",
+        "SYSTEM:ROLE",
+        "SYSTEM:ROLE:CREATE",
+        "SYSTEM:ROLE:DELETE",
+        "SYSTEM:ROLE:EDIT",
+        "SYSTEM:ROLE:VIEW",
+        "SYSTEM:USER",
+        "SYSTEM:USER:CREATE",
+        "SYSTEM:USER:DELETE",
+        "SYSTEM:USER:EDIT",
+        "SYSTEM:USER:VIEW"
+      ]
+    }
+  }
+}

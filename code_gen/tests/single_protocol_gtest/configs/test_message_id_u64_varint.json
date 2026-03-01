@@ -1,0 +1,42 @@
+{
+    "name": "TestMessageIdU64VarintProtocol",
+    "description": "MessageId 测试协议 - 场景4: 8字节无符号整数（原varint压缩场景已移除压缩功能）",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "MessageId",
+            "fieldName": "global_message_id",
+            "description": "8字节全局报文ID（原varint压缩场景已移除压缩功能）",
+            "byteLength": 8,
+            "baseType": "UnsignedInt",
+            "messageIdValue": 999999999
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "user_id",
+            "description": "用户标识，4字节无符号整数",
+            "byteLength": 4,
+            "valueRange": [
+                { "min": 1, "max": 4294967295 }
+            ]
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "sequence_number",
+            "description": "序列号，2字节无符号整数，用于报文去重",
+            "byteLength": 2
+        },
+        {
+            "type": "SignedInt",
+            "fieldName": "status_code",
+            "description": "状态码，2字节有符号整数",
+            "byteLength": 2,
+            "valueRange": [
+                { "min": -32768, "max": 32767 }
+            ]
+        }
+    ]
+}
+

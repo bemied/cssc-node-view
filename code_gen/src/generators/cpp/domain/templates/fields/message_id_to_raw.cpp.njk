@@ -1,0 +1,16 @@
+{#
+MessageId Domain -> Raw 转换微模板
+MessageId 根据 baseType 使用不同的 C++ 类型
+#}
+{% if field.baseType == 'SignedInt' %}
+{% set cppType = field.byteLength | byteLengthToCppType(true) %}
+{% else %}
+{% set cppType = field.byteLength | byteLengthToCppType %}
+{% endif %}
+{
+    // 转换字段: {{ field.fieldName }} (MessageId)
+    // validWhen 不影响数据，始终写入当前值
+    {{ rawPrefix }}{{ field.fieldName }} = {{ domainPrefix }}{{ field.fieldName }};
+}
+
+

@@ -1,0 +1,45 @@
+{
+  "name": "NewMessage_lsb_1",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "fields": [
+    {
+      "type": "UnsignedInt",
+      "fieldName": "status_reg",
+      "byteLength": 1,
+      "description": "状态寄存器，1 表示后续字段有效"
+    },
+    {
+      "type": "SignedInt",
+      "fieldName": "weight",
+      "byteLength": 2,
+      "description": "重量（启用 lsb 时 Domain 为 double）",
+      "validWhen": { "field": "status_reg", "value": 1 },
+      "valueRange": [{ "min": 0, "max": 100.0 }],
+      "lsb": 0.1
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "battery",
+      "byteLength": 2,
+      "description": "电量（启用 lsb 时 Domain 为 double）",
+      "valueRange": [{ "min": 0, "max": 100.0 }],
+      "lsb": 0.01
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "rawOnly",
+      "byteLength": 1,
+      "description": "未启用 lsb（省略），Domain 保持整数"
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "rawOnlyDefaultOne",
+      "byteLength": 1,
+      "description": "lsb=1.0 视为未启用，Domain 保持整数",
+      "lsb": 1.0
+    }
+  ]
+}
+

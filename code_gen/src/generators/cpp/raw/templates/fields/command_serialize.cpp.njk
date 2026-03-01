@@ -1,0 +1,38 @@
+{#
+Command 序列化微模板 (Raw Layer)
+
+职责：写入命令字并序列化对应分支
+#}
+{% set cmdType = field.byteLength | byteLengthToCppType(field.isSigned) %}
+    // 序列化 Command 字段: {{ field.fieldName }}
+    {
+        // 序列化命令字
+        {
+            RawSerializeResult r = {{ field.baseType | encodeSerializeApi }}<{{ cmdType }}>(ctx, {{ fieldAccessPrefix }}{{ field.commandFieldName }});
+            if (!r.is_success()) {
+                return r;
+            }
+        }
+
+        // 根据命令字序列化分支
+        bool command_handled = false;
+        {% for caseValue, caseField in field.cases %}
+        if ({{ fieldAccessPrefix }}{{ field.commandFieldName }} == {{ caseValue }}) {
+            // 命令分支: {{ caseValue }} - {{ caseField.fieldName }}
+{%- set parentField = field -%}
+{%- set field = caseField -%}
+            {% if field.isRangeStartRef %}
+            size_t offset_of_{{ field.fieldName }}_start = ctx.written_bytes();
+            {% endif %}
+            {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_serialize.cpp.njk" %}
+            {% if field.isRangeEndRef %}
+            size_t offset_of_{{ field.fieldName }}_end = ctx.written_bytes();
+            {% endif %}
+{%- set field = parentField %}
+            command_handled = true;
+        }
+        {% endfor %}
+        if (!command_handled) {
+            return make_serialize_error(ctx, ErrorCode::InvalidValue, "Unsupported command");
+        }
+    }

@@ -1,0 +1,106 @@
+{#
+Raw 头文件模板
+
+职责：生成 Raw 结构体定义头文件
+
+输出文件: {Protocol}_raw.h
+
+模板变量:
+  protocolName - 协议名称
+  description - 协议描述
+  byteOrder - 字节序 ('big' 或 'little')
+  structAlignment - 结构体对齐
+  fields - 字段 ViewModel 列表
+#}
+/**
+ * {{ protocolName }}_raw.h
+ *
+ * {{ description }}
+ *
+ * 协议层（Raw Layer）结构体定义
+ * - 与二进制流 1:1 物理映射
+ * - 不包含业务逻辑
+ *
+ * 警告：本文件由代码生成器自动生成，请勿手动修改。
+ */
+
+#ifndef {{ protocolName | upper }}_RAW_H
+#define {{ protocolName | upper }}_RAW_H
+
+#include <cstdint>
+#include <string>
+#include <vector>
+#include "protocol_raw.h"
+
+namespace protocol_parser {
+
+{% if structAlignment != 1 %}
+#pragma pack(push, {{ structAlignment }})
+{% endif %}
+
+{% if structs and structs.length > 0 %}
+{% for structField in structs %}
+{% include "fields/struct_definition.h.njk" %}
+{% endfor %}
+{% endif %}
+
+/**
+ * {{ protocolName }} Raw 结构体
+ *
+ * 物理层数据结构，与二进制报文 1:1 映射
+ */
+struct {{ protocolName | toRawStructName }} {
+{% for field in fields %}
+{% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_field.h.njk" %}
+{% endfor %}
+
+    {{ protocolName | toRawStructName }}() = default;
+
+{% if canDeserialize %}
+    /**
+     * 从反序列化上下文解析数据（核心 API）
+     *
+     * @param ctx 反序列化上下文
+     * @return 反序列化结果（包含错误码、消费字节数、定位信息等）
+     */
+    RawDeserializeResult parse_from(RawParseContext& ctx);
+
+    /**
+     * 从二进制缓冲区解析数据（便捷包装）
+     *
+     * @param buffer 二进制数据缓冲区
+     * @param len 缓冲区长度
+     * @param byte_order 字节序
+     * @return 反序列化结果
+     */
+    RawDeserializeResult parse_from(const uint8_t* buffer, size_t len, ByteOrder byte_order);
+{% endif %}
+
+{% if canSerialize %}
+    /**
+     * 序列化到序列化上下文（核心 API）
+     *
+     * @param ctx 序列化上下文
+     * @return 序列化结果（包含错误码、写入字节数、定位信息等）
+     */
+    RawSerializeResult serialize_to(RawSerializeContext& ctx) const;
+
+    /**
+     * 序列化到二进制缓冲区（便捷包装）
+     *
+     * @param buffer 输出缓冲区
+     * @param buffer_size 缓冲区大小
+     * @param byte_order 字节序
+     * @return 序列化结果
+     */
+    RawSerializeResult serialize_to(uint8_t* buffer, size_t buffer_size, ByteOrder byte_order) const;
+{% endif %}
+};
+
+{% if structAlignment != 1 %}
+#pragma pack(pop)
+{% endif %}
+
+} // namespace protocol_parser
+
+#endif // {{ protocolName | upper }}_RAW_H

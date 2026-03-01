@@ -1,0 +1,42 @@
+{
+    "name": "TestMessageIdU16Protocol",
+    "description": "MessageId 测试协议 - 场景2: 2字节无符号整数，常见报文ID场景",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "MessageId",
+            "fieldName": "message_id",
+            "description": "2字节报文ID，用于识别心跳报文 (0x8001)",
+            "byteLength": 2,
+            "baseType": "UnsignedInt",
+            "messageIdValue": 32769
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "user_id",
+            "description": "用户标识，4字节无符号整数",
+            "byteLength": 4,
+            "valueRange": [
+                { "min": 1, "max": 4294967295 }
+            ]
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "sequence_number",
+            "description": "序列号，2字节无符号整数，用于报文去重",
+            "byteLength": 2
+        },
+        {
+            "type": "SignedInt",
+            "fieldName": "status_code",
+            "description": "状态码，2字节有符号整数",
+            "byteLength": 2,
+            "valueRange": [
+                { "min": -32768, "max": 32767 }
+            ]
+        }
+    ]
+}
+

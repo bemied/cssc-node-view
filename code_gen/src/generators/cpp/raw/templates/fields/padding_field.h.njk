@@ -1,0 +1,8 @@
+{#
+Padding 字段定义微模板 (Raw Layer)
+#}
+{% if field.isScalar %}
+    uint8_t {{ field.fieldName }} = 0;  // {{ field.description }}{% if field.hasBitLength %} (bitLength={{ field.bitLength }}){% endif %}{{ "" }}
+{% else %}
+    uint8_t {{ field.fieldName }}[{{ field.storageByteLength }}]{};  // {{ field.description }}{% if field.hasBitLength %} (bitLength={{ field.bitLength }}){% endif %}{{ "" }}
+{% endif %}

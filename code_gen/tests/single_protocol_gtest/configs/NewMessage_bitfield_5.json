@@ -1,0 +1,116 @@
+{
+  "name": "NewMessage_bitfield_5",
+  "description": "大端序下，对1字节、2字节的位域添加多个位域字段进行测试。对于1字节位域：字段名称为process，0表示start、1表示end、2表示pause；字段名称lifecycle，4表示create、5表示use、6表示destroy。对于2字节位域：字段名称为status，0表示online、1表示offline、2表示exception、3表示unknown；字段名称color，8表示red、16表示blue、24表示white。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Bitfield",
+      "fieldName": "bitfield_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "subFields": [
+        {
+          "name": "process",
+          "startBit": 0,
+          "endBit": 1,
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "start"
+            },
+            {
+              "value": 1,
+              "meaning": "end"
+            },
+            {
+              "value": 3,
+              "meaning": "pause"
+            }
+          ]
+        },
+        {
+          "name": "lifecycle",
+          "startBit": 0,
+          "endBit": 2,
+          "maps": [
+            {
+              "value": 4,
+              "meaning": "create"
+            },
+            {
+              "value": 5,
+              "meaning": "use"
+            },
+            {
+              "value": 6,
+              "meaning": "destroy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Bitfield",
+      "fieldName": "bitfield_2byte",
+      "description": "",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "subFields": [
+        {
+          "name": "status",
+          "startBit": 0,
+          "endBit": 2,
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "online"
+            },
+            {
+              "value": 1,
+              "meaning": "offline"
+            },
+            {
+              "value": 2,
+              "meaning": "exception"
+            },
+            {
+              "value": 3,
+              "meaning": "unknown"
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "startBit": 0,
+          "endBit": 4,
+          "maps": [
+            {
+              "value": 8,
+              "meaning": "red"
+            },
+            {
+              "value": 16,
+              "meaning": "blue"
+            },
+            {
+              "value": 24,
+              "meaning": "white"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

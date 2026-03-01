@@ -1,0 +1,17 @@
+{#
+Struct 嵌套类型定义微模板（Domain Layer）
+#}
+/**
+ * {{ structField.fieldName }} Domain 嵌套结构体
+ *
+ * {{ structField.description }}
+ */
+struct {{ protocolName | toStructDomainTypeName(structField.fieldName) }} {
+{% for field in structField.fields %}
+{% if not field.omitFromStruct %}
+{% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_field.h.njk" %}
+{% endif %}
+{% endfor %}
+
+    {{ protocolName | toStructDomainTypeName(structField.fieldName) }}() = default;
+};

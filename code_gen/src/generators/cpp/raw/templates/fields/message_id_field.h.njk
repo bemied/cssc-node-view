@@ -1,0 +1,10 @@
+{#
+MessageId 字段定义微模板 (Raw Layer)
+
+根据 baseType 选择有符号或无符号类型
+#}
+{% if field.baseType == 'SignedInt' %}
+    {{ field.byteLength | byteLengthToCppType(true) }} {{ field.fieldName }}{% if field.hasDefaultValue %} = {{ field.defaultValue }}{% else %} = 0{% endif %};  // {{ field.description }}
+{% else %}
+    {{ field.byteLength | byteLengthToCppType }} {{ field.fieldName }}{% if field.hasDefaultValue %} = {{ field.defaultValue }}{% else %} = 0{% endif %};  // {{ field.description }}
+{% endif %}

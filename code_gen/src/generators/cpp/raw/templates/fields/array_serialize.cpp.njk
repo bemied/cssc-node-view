@@ -1,0 +1,37 @@
+{#
+Array 序列化微模板 (Raw Layer)
+职责编排数组元素的序列化流程
+#}
+{% set arrayField = field %}
+    // 序列化数组字段: {{ arrayField.fieldName }}
+    {
+{% set arrayAccessPrefix = fieldAccessPrefix | default('') -%}
+        size_t element_count = {{ arrayAccessPrefix }}{{ arrayField.fieldName }}.size();
+
+        {% if arrayField.lengthMode == 'static' %}
+        if (element_count != {{ arrayField.count }}) {
+            return make_serialize_error(ctx, ErrorCode::LengthMismatch, "Array length mismatch");
+        }
+        {% elif arrayField.lengthMode == 'dynamic' %}
+        if (element_count != static_cast<size_t>({{ arrayAccessPrefix }}{{ arrayField.countFromField }})) {
+            return make_serialize_error(ctx, ErrorCode::LengthMismatch, "Array length mismatch");
+        }
+        {% endif %}
+
+        for (size_t i = 0; i < element_count; ++i) {
+            const auto& {{ arrayField.elementVarName }} = {{ arrayAccessPrefix }}{{ arrayField.fieldName }}[i];
+{% set parentFieldAccessPrefix = fieldAccessPrefix | default('') -%}
+{%- set parentField = field -%}
+{%- set fieldAccessPrefix = '' -%}
+{%- set field = arrayField.elementAccess -%}
+            {% if field.isRangeStartRef %}
+            size_t offset_of_{{ field.fieldName }}_start = ctx.written_bytes();
+            {% endif %}
+            {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_serialize.cpp.njk" %}
+            {% if field.isRangeEndRef %}
+            size_t offset_of_{{ field.fieldName }}_end = ctx.written_bytes();
+            {% endif %}
+{%- set fieldAccessPrefix = parentFieldAccessPrefix -%}
+{%- set field = parentField %}
+        }
+    }

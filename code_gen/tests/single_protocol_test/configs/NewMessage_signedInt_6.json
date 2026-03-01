@@ -1,0 +1,64 @@
+{
+  "name": "NewMessage_signedInt_6",
+  "description": "小端序下，对有符号整数1、2、4、8字节进行有效条件设置测试。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "SignedInt",
+      "fieldName": "signedInt_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "SignedInt",
+      "fieldName": "signedInt_2byte",
+      "description": "",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "signedInt_1byte",
+        "value": 2
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "SignedInt",
+      "fieldName": "signedInt_4byte",
+      "description": "",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "signedInt_1byte",
+        "value": 4
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "SignedInt",
+      "fieldName": "signedInt_8byte",
+      "description": "",
+      "byteLength": 8,
+      "validWhen": {
+        "field": "signedInt_1byte",
+        "value": 8
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    }
+  ]
+}

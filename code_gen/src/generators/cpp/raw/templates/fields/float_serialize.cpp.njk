@@ -1,0 +1,11 @@
+{#
+Float 序列化微模板
+#}
+{% set cppType = field.precision | precisionToCppType %}
+    // 序列化字段: {{ field.fieldName }}
+    {
+        RawSerializeResult r = {{ field.fieldType | serializeApi }}<{{ cppType }}>(ctx, {{ fieldAccessPrefix }}{{ field.fieldName }});
+        if (!r.is_success()) {
+            return r;
+        }
+    }

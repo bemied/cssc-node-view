@@ -1,0 +1,60 @@
+{
+  "name": "NewMessage_string_2",
+  "description": "小端序下，对定长字符串进行字符编码测试。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "String",
+      "fieldName": "string_fixed_length_UTF8",
+      "description": "",
+      "length": 5,
+      "encoding": "utf8",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": ""
+    },
+    {
+      "type": "String",
+      "fieldName": "string_fixed_length_GBK",
+      "description": "",
+      "length": 10,
+      "encoding": "gbk",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": ""
+    },
+    {
+      "type": "String",
+      "fieldName": "string_fixed_length_ASCLL",
+      "description": "",
+      "length": 15,
+      "encoding": "ascii",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": ""
+    },
+    {
+      "type": "String",
+      "fieldName": "string_fixed_length_GB2312",
+      "description": "",
+      "length": 20,
+      "encoding": "gb2312",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": ""
+    }
+  ]
+}

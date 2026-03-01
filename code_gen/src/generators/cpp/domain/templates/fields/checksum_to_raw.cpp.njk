@@ -1,0 +1,13 @@
+{#
+Checksum Domain → Raw 转换微模板
+
+职责：生成从 Domain 结构体到 Raw 结构体的转换代码
+
+约束（来自 AGENTS.md）：
+- validWhen 不影响数据，始终写入当前值
+#}
+{
+    // 转换字段: {{ field.fieldName }}
+    // validWhen 不影响数据，始终写入当前值
+    {{ rawPrefix }}{{ field.fieldName }} = {{ domainPrefix }}{{ field.fieldName }};
+}

@@ -1,0 +1,100 @@
+{
+  "name": "NewMessage_signedInt_8",
+  "description": "小端序下，对有符号整数1、2、4、8字节进行有效条件设置和取值范围测试。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "SignedInt",
+      "fieldName": "signedInt_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": 0,
+          "max": 50
+        },
+        {
+          "min": 60,
+          "max": 80
+        }
+      ],
+      "unit": ""
+    },
+    {
+      "type": "SignedInt",
+      "fieldName": "signedInt_2byte",
+      "description": "",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "signedInt_1byte",
+        "value": 2
+      },
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": 10,
+          "max": 30
+        },
+        {
+          "min": 50,
+          "max": 100
+        }
+      ],
+      "unit": ""
+    },
+    {
+      "type": "SignedInt",
+      "fieldName": "signedInt_4byte",
+      "description": "",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "signedInt_1byte",
+        "value": 4
+      },
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": 100,
+          "max": 200
+        },
+        {
+          "min": 400,
+          "max": 600
+        }
+      ],
+      "unit": ""
+    },
+    {
+      "type": "SignedInt",
+      "fieldName": "signedInt_8byte",
+      "description": "",
+      "byteLength": 8,
+      "validWhen": {
+        "field": "signedInt_1byte",
+        "value": 8
+      },
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": 100,
+          "max": 200
+        },
+        {
+          "min": 400,
+          "max": 600
+        }
+      ],
+      "unit": ""
+    }
+  ]
+}

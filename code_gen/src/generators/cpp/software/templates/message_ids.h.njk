@@ -1,0 +1,59 @@
+{#
+ # MessageIDs.h 模板
+ #
+ # 输入 ViewModel:
+ #   dispatch { mode, size }, messages [{ name, messageKey }], topicMessages [{ name, messageKey }]
+ #
+ # 生成内容:
+ #   - namespace protocol_parser 内的 MessageID 枚举
+ #   - MessageIDType 类型别名
+ #   - to_id() 辅助函数
+ #   - Topic 字符串常量（DDS 消息）
+ #}
+#ifndef MESSAGEIDS_H
+#define MESSAGEIDS_H
+
+#include <cstdint>
+
+/**
+ * @brief 消息ID定义头文件
+ *
+ * 集中定义所有消息类型的ID，便于统一管理和扩展
+ * 使用枚举类确保类型安全
+ *
+ * 警告：本文件由代码生成器自动生成，请勿手动修改。
+ */
+
+namespace protocol_parser {
+
+// ============================================================================
+// 消息ID枚举
+// ============================================================================
+
+{% if messages | length > 0 %}
+enum class MessageID : {{ dispatch.size | messageIdCType }} {
+{% for msg in messages %}
+    {{ msg.name }} = {{ msg.messageKey }}{{ "," if not loop.last }}
+{% endfor %}
+};
+
+using MessageIDType = {{ dispatch.size | messageIdCType }};
+
+/// 将枚举值转换为 {{ dispatch.size | messageIdCType }}，便于在运行时比较和传递
+constexpr MessageIDType to_id(MessageID id) {
+    return static_cast<MessageIDType>(id);
+}
+{% endif %}
+
+{% if topicMessages | length > 0 %}
+// ============================================================================
+// DDS Topic 标识
+// ============================================================================
+{% for msg in topicMessages %}
+static constexpr const char* TOPIC_{{ msg.name | upper }} = "{{ msg.messageKey }}";
+{% endfor %}
+{% endif %}
+
+} // namespace protocol_parser
+
+#endif // MESSAGEIDS_H

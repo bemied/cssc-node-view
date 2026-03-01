@@ -1,0 +1,180 @@
+{
+    "name": "ComprehensiveIoTProtocol",
+    "description": "一个综合性的物联网设备通信协议，旨在测试协议生成器的多种核心特性组合，包括命令字分发、动态数组、条件字段、位域、枚举和复杂嵌套结构。",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "Struct",
+            "fieldName": "header",
+            "description": "协议头部，包含同步字、版本、长度",
+            "fields": [
+                {
+                    "type": "UnsignedInt",
+                    "fieldName": "magic",
+                    "description": "同步魔数 (0xAA55)",
+                    "byteLength": 2,
+                    "defaultValue": 43605
+                },
+                {
+                    "type": "UnsignedInt",
+                    "fieldName": "version",
+                    "description": "协议版本号",
+                    "byteLength": 1,
+                    "defaultValue": 1
+                },
+                {
+                    "type": "UnsignedInt",
+                    "fieldName": "packetLen",
+                    "description": "整个包的长度（不包含magic）",
+                    "byteLength": 2
+                }
+            ]
+        },
+        {
+            "type": "Command",
+            "fieldName": "cmd",
+            "description": "命令字，决定后续报文结构",
+            "baseType": "UnsignedInt",
+            "byteLength": 1,
+            "cases": {
+                "0x01": {
+                    "type": "Struct",
+                    "fieldName": "heartbeat",
+                    "description": "心跳包：包含设备状态和时间",
+                    "fields": [
+                        {
+                            "type": "Timestamp",
+                            "fieldName": "deviceTime",
+                            "description": "设备当前时间",
+                            "byteLength": 4,
+                            "unit": "seconds"
+                        },
+                        {
+                            "type": "Bitfield",
+                            "fieldName": "sysStatus",
+                            "description": "系统状态位域",
+                            "byteLength": 2,
+                            "subFields": [
+                                { "name": "batteryLow", "startBit": 0, "endBit": 0 },
+                                { "name": "charging", "startBit": 1, "endBit": 1 },
+                                { "name": "networkError", "startBit": 2, "endBit": 2 },
+                                { 
+                                    "name": "signalLevel", 
+                                    "startBit": 3, 
+                                    "endBit": 6,
+                                    "maps": [
+                                        { "value": 0, "meaning": "无信号" },
+                                        { "value": 5, "meaning": "极强" }
+                                    ]
+                                },
+                                { "name": "reserved", "startBit": 7, "endBit": 15 }
+                            ]
+                        },
+                        {
+                            "type": "Bcd",
+                            "fieldName": "serialNo",
+                            "description": "设备序列号 (BCD编码)",
+                            "byteLength": 8
+                        }
+                    ]
+                },
+                "0x02": {
+                    "type": "Struct",
+                    "fieldName": "sensorReport",
+                    "description": "传感器数据上报：包含动态数量的传感器数据",
+                    "fields": [
+                        {
+                            "type": "UnsignedInt",
+                            "fieldName": "sensorCount",
+                            "description": "传感器数量",
+                            "byteLength": 1,
+                            "valueRange": [
+                                { "min": 0, "max": 10 }
+                            ]
+                        },
+                        {
+                            "type": "Array",
+                            "fieldName": "sensors",
+                            "description": "传感器列表",
+                            "countFromField": "sensorCount",
+                            "element": {
+                                "type": "Struct",
+                                "fieldName": "sensorItem",
+                                "fields": [
+                                    {
+                                        "type": "Encode",
+                                        "fieldName": "type",
+                                        "byteLength": 1,
+                                        "baseType": "UnsignedInt",
+                                        "maps": [
+                                            { "value": 1, "meaning": "Temperature" },
+                                            { "value": 2, "meaning": "Humidity" },
+                                            { "value": 3, "meaning": "Pressure" }
+                                        ]
+                                    },
+                                    {
+                                        "type": "Float",
+                                        "fieldName": "value",
+                                        "description": "传感器读数",
+                                        "precision": "float"
+                                    },
+                                    {
+                                        "type": "String",
+                                        "fieldName": "location",
+                                        "description": "安装位置",
+                                        "length": 10,
+                                        "encoding": "ASCII"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "0x03": {
+                    "type": "Struct",
+                    "fieldName": "configSet",
+                    "description": "配置设置：包含条件字段测试",
+                    "fields": [
+                        {
+                            "type": "Encode",
+                            "fieldName": "mode",
+                            "byteLength": 1,
+                            "baseType": "UnsignedInt",
+                            "maps": [
+                                { "value": 0, "meaning": "Auto" },
+                                { "value": 1, "meaning": "Manual" }
+                            ]
+                        },
+                        {
+                            "type": "UnsignedInt",
+                            "fieldName": "manualSpeed",
+                            "description": "手动模式下的速度，仅在 mode=1 时有效",
+                            "byteLength": 2,
+                            "validWhen": {
+                                "field": "cmd.configSet.mode",
+                                "value": 1
+                            }
+                        },
+                        {
+                            "type": "String",
+                            "fieldName": "adminPassword",
+                            "description": "管理员密码",
+                            "length": 0
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "Checksum",
+            "fieldName": "checksum",
+            "description": "CRC16 Modbus 校验",
+            "algorithm": "crc16-modbus",
+            "byteLength": 2,
+            "rangeStartRef": "header",
+            "rangeEndRef": "cmd"
+        }
+    ]
+}

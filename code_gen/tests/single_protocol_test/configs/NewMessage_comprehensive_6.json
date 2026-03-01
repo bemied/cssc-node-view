@@ -1,0 +1,332 @@
+{
+  "name": "NewMessage_comprehensive_6",
+  "description": "小端序下，针对综合测试，设计了一个车辆状态监控协议报文，包括实时状态报文和故障上报报文，这里主要介绍实时状态报文结构体。实时状态报文包括车辆VIN、车速、车辆状态等数据。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "MessageId",
+      "fieldName": "messageId",
+      "description": "实时状态报文标识：1",
+      "byteLength": 2,
+      "baseType": "UnsignedInt",
+      "messageIdValue": 1,
+      "valueRange": []
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "date",
+      "description": "日期：YYYYMMDD",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": "",
+      "valueRange": []
+    },
+    {
+      "type": "String",
+      "fieldName": "vehicle_vin",
+      "description": "17字节车架号",
+      "length": 17,
+      "encoding": "utf8",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": ""
+    },
+    {
+      "type": "Struct",
+      "fieldName": "location_data",
+      "description": "GPS信息结构体",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "fields": [
+        {
+          "type": "Float",
+          "fieldName": "longitude",
+          "description": "经度：取值范围 - 180~180",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "precision": "float",
+          "defaultValue": 0,
+          "valueRange": [
+            {
+              "min": -180,
+              "max": 180
+            }
+          ],
+          "unit": "°"
+        },
+        {
+          "type": "Float",
+          "fieldName": "latitude",
+          "description": "纬度：取值范围 - 90~90",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "precision": "float",
+          "defaultValue": 0,
+          "valueRange": [
+            {
+              "min": -90,
+              "max": 90
+            }
+          ],
+          "unit": "°"
+        }
+      ]
+    },
+    {
+      "type": "SignedInt",
+      "fieldName": "altitude",
+      "description": "海拔",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": "m"
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "vehicle_speed",
+      "description": "车速",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": "km/h"
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "engine_speed",
+      "description": "发动机转速",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": "rpm"
+    },
+    {
+      "type": "Bitfield",
+      "fieldName": "vehicle_status",
+      "description": "ignition_status点火状态：0 - 熄火，1 - 点火，2-ACC 档，3-ON 档；handbrake_status手刹状态：4 - 松开，8 - 拉起；gear_status档位状态：16-P 档，32-R 档，48-N 档",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "subFields": [
+        {
+          "name": "ignition_status",
+          "startBit": 0,
+          "endBit": 1,
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "熄火"
+            },
+            {
+              "value": 1,
+              "meaning": "点火"
+            },
+            {
+              "value": 2,
+              "meaning": "ACC 档"
+            },
+            {
+              "value": 3,
+              "meaning": "ON 档"
+            }
+          ]
+        },
+        {
+          "name": "handbrake_status",
+          "startBit": 2,
+          "endBit": 3,
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "松开"
+            },
+            {
+              "value": 1,
+              "meaning": "拉起"
+            }
+          ]
+        },
+        {
+          "name": "gear_status",
+          "startBit": 4,
+          "endBit": 5,
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "P档"
+            },
+            {
+              "value": 1,
+              "meaning": "R档"
+            },
+            {
+              "value": 2,
+              "meaning": "N档"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Encode",
+      "fieldName": "fault_code_type",
+      "description": "故障编码类型：0-OBD 标准 DTC 码，1 - 厂家自定义故障码，2 - 传感器硬件故障码",
+      "baseType": "UnsignedInt",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "maps": [
+        {
+          "value": 0,
+          "meaning": "OBD标准DTC码"
+        },
+        {
+          "value": 1,
+          "meaning": "厂家自定义故障码"
+        },
+        {
+          "value": 2,
+          "meaning": "传感器硬件故障码"
+        }
+      ]
+    },
+    {
+      "type": "Array",
+      "fieldName": "sensor_data",
+      "description": "传感器数据数组：[水温, 油温, 油压]",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "count": 3,
+      "element": {
+        "type": "SignedInt",
+        "fieldName": "data",
+        "description": "[水温, 油温, 油压]",
+        "byteLength": 1,
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "defaultValue": 0,
+        "valueRange": [],
+        "unit": ""
+      }
+    },
+    {
+      "type": "Timestamp",
+      "fieldName": "data_collection_time",
+      "description": "",
+      "byteLength": 8,
+      "unit": "seconds"
+    },
+    {
+      "type": "Command",
+      "fieldName": "extension",
+      "description": "扩展命令字分支：1-驾驶员身份、2-出行目的地",
+      "baseType": "UnsignedInt",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "cases": {
+        "1": {
+          "type": "Encode",
+          "id": "field_1769139740090_lqua7w6nd",
+          "level": 1,
+          "parentId": "field_1769139728532_prd2rr7v4",
+          "expanded": false,
+          "fieldName": "identity",
+          "description": "设置驾驶员的身份：0-医生、1-教师、2-学生",
+          "baseType": "UnsignedInt",
+          "byteLength": 1,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "医生"
+            },
+            {
+              "value": 1,
+              "meaning": "教师"
+            },
+            {
+              "value": 2,
+              "meaning": "学生"
+            }
+          ]
+        },
+        "2": {
+          "type": "Encode",
+          "id": "field_1769139897301_336kbzefn",
+          "level": 1,
+          "parentId": "field_1769139728532_prd2rr7v4",
+          "expanded": false,
+          "fieldName": "location",
+          "description": "设置目的地：0-医院、1-学校、2-饭馆",
+          "baseType": "UnsignedInt",
+          "byteLength": 1,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "医院"
+            },
+            {
+              "value": 1,
+              "meaning": "学校"
+            },
+            {
+              "value": 2,
+              "meaning": "饭馆"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Reserved",
+      "fieldName": "reserved",
+      "description": "预留字节",
+      "byteLength": 3
+    }
+  ]
+}

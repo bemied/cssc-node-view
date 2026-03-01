@@ -1,0 +1,7 @@
+{#
+Struct 字段定义微模板（Domain Layer）
+#}
+    {{ protocolName | toStructDomainTypeName(field.fieldName) }} {{ field.fieldName }}{};  // {{ field.description }}
+{% if field.hasValidWhen %}
+    bool {{ field.fieldName | toValidFlagName }} = false;  // {{ field.fieldName }} 有效性标志
+{% endif %}

@@ -1,0 +1,23 @@
+{#
+Bitfield Domain -> Raw conversion micro-template
+#}
+{% set cppType = field.byteLength | byteLengthToCppType %}
+{
+    // Convert field: {{ field.fieldName }}
+    // validWhen 不影响数据，始终打包当前值
+    uint64_t {{ field.fieldName }}_raw = 0;
+{% for subField in field.subFields %}
+    {
+        uint64_t {{ subField.name }}_value = {{ domainPrefix }}{{ field.fieldName }}.{{ subField.name }};
+{% if subField.bitLength == 64 %}
+        uint64_t mask = ~0ULL;
+{% else %}
+        uint64_t mask = (1ULL << {{ subField.bitLength }}) - 1;
+{% endif %}
+        {{ field.fieldName }}_raw |= (({{ subField.name }}_value & mask) << {{ subField.startBit }});
+    }
+{% endfor %}
+    {{ rawPrefix }}{{ field.fieldName }} = static_cast<{{ cppType }}>({{ field.fieldName }}_raw);
+}
+
+

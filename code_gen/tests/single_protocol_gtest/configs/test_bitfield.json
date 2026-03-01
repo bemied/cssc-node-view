@@ -1,0 +1,171 @@
+{
+    "name": "TestBitfieldProtocol",
+    "description": "全面覆盖 Bitfield 规范，包括 validWhen, map, 跨字节, 子字段引用, 空隙等",
+    "version": "1.1",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "UnsignedInt",
+            "fieldName": "packet_type",
+            "description": "报文类型，用于控制后续 Bitfield 的存在",
+            "byteLength": 1
+        },
+        {
+            "type": "Bitfield",
+            "fieldName": "simple_flags",
+            "description": "场景1: 1字节基础位域，带Maps",
+            "byteLength": 1,
+            "subFields": [
+                {
+                    "name": "power",
+                    "startBit": 0,
+                    "endBit": 0,
+                    "maps": [
+                        { "value": 0, "meaning": "Off" },
+                        { "value": 1, "meaning": "On" }
+                    ]
+                },
+                {
+                    "name": "mode",
+                    "startBit": 1,
+                    "endBit": 3,
+                    "maps": [
+                        { "value": 0, "meaning": "Idle" },
+                        { "value": 1, "meaning": "Active" },
+                        { "value": 2, "meaning": "Error" },
+                        { "value": 3, "meaning": "Maintenance" }
+                    ]
+                },
+                {
+                    "name": "priority",
+                    "startBit": 4,
+                    "endBit": 7
+                }
+            ]
+        },
+        {
+            "type": "Bitfield",
+            "fieldName": "conditional_flags",
+            "description": "场景2: 带 validWhen 的位域 (依赖普通字段)",
+            "byteLength": 1,
+            "validWhen": {
+                "field": "packet_type",
+                "value": 1
+            },
+            "subFields": [
+                {
+                    "name": "feature_enable",
+                    "startBit": 0,
+                    "endBit": 0
+                },
+                {
+                    "name": "reserved",
+                    "startBit": 1,
+                    "endBit": 7
+                }
+            ]
+        },
+        {
+            "type": "Bitfield",
+            "fieldName": "cross_byte_flags",
+            "description": "场景3: 2字节位域，测试跨字节边界",
+            "byteLength": 2,
+            "subFields": [
+                {
+                    "name": "header",
+                    "startBit": 0,
+                    "endBit": 3
+                },
+                {
+                    "name": "payload_bits",
+                    "startBit": 4,
+                    "endBit": 13
+                },
+                {
+                    "name": "trailer",
+                    "startBit": 14,
+                    "endBit": 15
+                }
+            ]
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "dependent_on_subfield",
+            "description": "场景4: 普通字段依赖于 Bitfield 的子字段",
+            "byteLength": 1,
+            "validWhen": {
+                "field": "simple_flags.power",
+                "value": 1
+            }
+        },
+        {
+            "type": "Bitfield",
+            "fieldName": "complex_subfield_ref",
+            "description": "场景5: Bitfield 依赖于另一个 Bitfield 的子字段",
+            "byteLength": 1,
+            "validWhen": {
+                "field": "simple_flags.mode",
+                "value": 2
+            },
+            "subFields": [
+                {
+                    "name": "error_code",
+                    "startBit": 0,
+                    "endBit": 3
+                },
+                {
+                    "name": "padding",
+                    "startBit": 4,
+                    "endBit": 7
+                }
+            ]
+        },
+        {
+            "type": "Bitfield",
+            "fieldName": "large_flags",
+            "description": "场景6: 8字节长位域",
+            "byteLength": 8,
+            "subFields": [
+                {
+                    "name": "lsb_flag",
+                    "startBit": 0,
+                    "endBit": 0
+                },
+                {
+                    "name": "mid_flag",
+                    "startBit": 31,
+                    "endBit": 32
+                },
+                {
+                    "name": "msb_flag",
+                    "startBit": 63,
+                    "endBit": 63
+                }
+            ]
+        },
+        {
+            "type": "Bitfield",
+            "fieldName": "gap_flags",
+            "description": "场景7: 带空隙的位域",
+            "byteLength": 4,
+            "subFields": [
+                {
+                    "name": "start_marker",
+                    "startBit": 0,
+                    "endBit": 1
+                },
+                {
+                    "name": "middle_data",
+                    "startBit": 10,
+                    "endBit": 12
+                },
+                {
+                    "name": "end_marker",
+                    "startBit": 30,
+                    "endBit": 31
+                }
+            ]
+        }
+    ]
+}

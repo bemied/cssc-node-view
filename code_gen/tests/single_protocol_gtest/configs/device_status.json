@@ -1,0 +1,67 @@
+{
+    "name": "DeviceStatus",
+    "version": "1.0",
+    "description": "Device status report protocol",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "UnsignedInt",
+            "fieldName": "syncWord",
+            "byteLength": 4,
+            "description": "Sync word (0x55AA55AA)",
+            "defaultValue": 1437226410
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "packetLength",
+            "byteLength": 2,
+            "description": "Total packet length"
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "messageId",
+            "byteLength": 2,
+            "description": "Message ID",
+            "defaultValue": 257
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "deviceId",
+            "byteLength": 4,
+            "description": "Device ID"
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "statusCode",
+            "byteLength": 1,
+            "description": "Status code (0=OK, 1=Warning, 2=Error)"
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "batteryLevel",
+            "byteLength": 1,
+            "description": "Battery level percentage (0-100)"
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "signalStrength",
+            "byteLength": 1,
+            "description": "Signal strength (0-100)"
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "errorCount",
+            "byteLength": 4,
+            "description": "Accumulated error count"
+        },
+        {
+            "type": "Timestamp",
+            "fieldName": "reportTime",
+            "byteLength": 8,
+            "unit": "milliseconds",
+            "description": "Report timestamp"
+        }
+    ]
+}
+

@@ -1,0 +1,53 @@
+# 构建输出
+build/
+cmake-build-*/
+*.o
+*.obj
+*.out
+*.app
+
+# IDE 配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# CMake 缓存
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# 编译产物
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+
+# 调试文件
+*.dSYM/
+*.pdb
+
+# 日志文件
+*.log
+
+# 临时文件
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+tests/generated_code/*
+tests/generated/*
+.claude/*
+tests/integration_testing/*
+
+node_modules/
+
+output/
+tests/single_protocol_test/generated/*
+tests/single_protocol_test/output/*
+tests/single_protocol_gtest/generated/*
+tests/single_protocol_gtest/output/*

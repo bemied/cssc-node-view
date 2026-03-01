@@ -1,0 +1,35 @@
+{
+  "name": "NewMessage_array_22",
+  "description": "小端序下，对数组字段进行测试。此次测试的数据类型：字符串。数组属性为贪婪读取模式，这里设置为3。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Array",
+      "fieldName": "array_string",
+      "description": "",
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "count": null,
+      "bytesInTrailer": 3,
+      "element": {
+        "type": "String",
+        "fieldName": "string_4byte",
+        "description": "",
+        "length": 3,
+        "encoding": "utf8",
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "defaultValue": ""
+      }
+    }
+  ]
+}

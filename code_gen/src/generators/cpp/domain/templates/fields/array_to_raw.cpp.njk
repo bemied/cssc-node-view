@@ -1,0 +1,51 @@
+{#
+Array Domain -> Raw 转换微模板
+
+职责：将 Domain 数组转换为 Raw 数组
+- 不受数组级 validWhen 影响
+#}
+{% set arrayField = field %}
+{
+    // 转换数组字段: {{ arrayField.fieldName }}
+{% set parentDomainPrefix = domainPrefix -%}
+{%- set parentRawPrefix = rawPrefix %}
+    const auto& domain_array = {{ parentDomainPrefix }}{{ arrayField.fieldName }};
+    {{ parentRawPrefix }}{{ arrayField.fieldName }}.clear();
+    {{ parentRawPrefix }}{{ arrayField.fieldName }}.reserve(domain_array.size());
+
+    for (size_t i = 0; i < domain_array.size(); ++i) {
+        const auto& elem = domain_array[i];
+
+        struct RawElemWrapper {
+            {{ arrayField.element | domainFieldToRawCppType(protocolName) }} {{ arrayField.element.fieldName }};
+        };
+        RawElemWrapper raw_elem_wrapper{};
+
+        {% if arrayField.elementUsesWrapper %}
+        const auto& elem_wrapper = elem;
+{%- set parentField = field -%}
+{%- set domainPrefix = "elem_wrapper." -%}
+{%- set rawPrefix = "raw_elem_wrapper." -%}
+{%- set field = arrayField.element %}
+        {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_to_raw.cpp.njk" %}
+{%- set field = parentField %}
+        {{ parentRawPrefix }}{{ arrayField.fieldName }}.push_back(raw_elem_wrapper.{{ arrayField.element.fieldName }});
+        {% else %}
+        struct ElemWrapper {
+            {{ arrayField.element | domainFieldToCppType(protocolName) }} {{ arrayField.element.fieldName }};
+        };
+        ElemWrapper elem_wrapper{ elem };
+{%- set parentField = field -%}
+{%- set domainPrefix = "elem_wrapper." -%}
+{%- set rawPrefix = "raw_elem_wrapper." -%}
+{%- set field = arrayField.element %}
+        {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_to_raw.cpp.njk" %}
+{%- set field = parentField %}
+        {{ parentRawPrefix }}{{ arrayField.fieldName }}.push_back(raw_elem_wrapper.{{ arrayField.element.fieldName }});
+        {% endif %}
+    }
+
+    {% set domainPrefix = parentDomainPrefix %}
+    {% set rawPrefix = parentRawPrefix %}
+}
+

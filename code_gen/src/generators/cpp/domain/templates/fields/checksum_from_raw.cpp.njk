@@ -1,0 +1,27 @@
+{#
+Checksum Raw → Domain 转换微模板
+
+职责：生成从 Raw 结构体到 Domain 结构体的转换代码
+
+约束（来自 AGENTS.md）：
+- Domain 层不重新计算或校验 checksum
+- validWhen 仅影响有效性标志，不影响值拷贝
+
+模板变量:
+  field - 字段 ViewModel
+  rawPrefix - Raw 结构体访问前缀 (如 "raw.")
+  resultPrefix - Domain 结构体访问前缀 (如 "result.")
+#}
+{
+    // 转换字段: {{ field.fieldName }}
+    {% if field.hasValidWhen %}
+    // 应用 validWhen 条件：当 {{ field.validWhen.refFieldName }} == {{ field.validWhen.expectedValue }} 时有效
+    if ({{ buildValidWhenAccessPath(field.validWhen, rawPrefix, resultPrefix) }} == {{ field.validWhen.expectedValue }}) {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = true;
+    } else {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = false;
+    }
+    {% endif %}
+
+    {{ resultPrefix }}{{ field.fieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+}

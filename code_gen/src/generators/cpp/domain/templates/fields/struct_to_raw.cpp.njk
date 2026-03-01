@@ -1,0 +1,21 @@
+{#
+Struct Domain -> Raw 转换微模块职责：递归调用子字段的转换模板
+#}
+{% set structField = field %}
+{
+    // 转换结构体字类型 {{ structField.fieldName }}
+{% set parentDomainPrefix = domainPrefix -%}
+{%- set parentRawPrefix = rawPrefix -%}
+{%- set nestedDomainPrefix = parentDomainPrefix + structField.fieldName + '.' -%}
+{%- set nestedRawPrefix = parentRawPrefix + structField.fieldName + '.' %}
+    // validWhen 不影响数据，始终转换子字类型
+{%- set domainPrefix = nestedDomainPrefix -%}
+{%- set rawPrefix = nestedRawPrefix %}
+    {% for field in structField.fields %}
+    {% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_to_raw.cpp.njk" %}
+    {% endfor %}
+{%- set domainPrefix = parentDomainPrefix -%}
+{%- set rawPrefix = parentRawPrefix %}
+}
+
+

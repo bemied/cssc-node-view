@@ -1,0 +1,103 @@
+{
+    "name": "TestArrayProtocol",
+    "description": "覆盖所有 Array 长度定义场景的测试协议",
+    "version": "1.0",
+    "defaultByteOrder": "big",
+    "structAlignment": 1,
+    "fields": [
+        {
+            "type": "Struct",
+            "fieldName": "header",
+            "description": "头部",
+            "fields": [
+                {
+                    "type": "UnsignedInt",
+                    "fieldName": "magic",
+                    "byteLength": 2
+                },
+                {
+                    "type": "UnsignedInt",
+                    "fieldName": "item_count",
+                    "description": "Body中元素的个数",
+                    "byteLength": 2
+                }
+            ]
+        },
+        {
+            "type": "Array",
+            "fieldName": "fixed_array",
+            "description": "1. 固定元素个数 (Static Count)",
+            "count": 3,
+            "element": {
+                "type": "Float",
+                "fieldName": "val",
+                "description": "浮点数",
+                "precision": "float",
+                "byteLength": 4,
+                "ranges": [
+                    {
+                        "min": -10000000000000000000,
+                        "max": 10000000000000000000
+                    }
+                ]
+            }
+        },
+        {
+            "type": "Array",
+            "fieldName": "dynamic_array",
+            "description": "2. 动态关联长度 (Dynamic Count via Field)",
+            "countFromField": "header.item_count",
+            "element": {
+                "type": "Struct",
+                "fieldName": "item",
+                "fields": [
+                    {
+                        "type": "UnsignedInt",
+                        "fieldName": "id",
+                        "byteLength": 2
+                    },
+                    {
+                        "type": "Float",
+                        "fieldName": "value",
+                        "precision": "float"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "Array",
+            "fieldName": "greedy_array",
+            "description": "3. 贪婪读取模式 (Greedy Read with Trailer)，一直读到剩下 2 个字节为止",
+            "bytesInTrailer": 10,
+            "element": {
+                "type": "Struct",
+                "fieldName": "item2",
+                "fields": [
+                    {
+                        "type": "UnsignedInt",
+                        "fieldName": "id",
+                        "byteLength": 2
+                    },
+                    {
+                        "type": "Float",
+                        "fieldName": "value",
+                        "precision": "double"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "checksum_1",
+            "description": "最后留下的 2 个字节 Trailer",
+            "byteLength": 2
+        },
+        {
+            "type": "UnsignedInt",
+            "fieldName": "checksum_2",
+            "description": "最后留下的 8 个字节 Trailer",
+            "byteLength": 8
+        }
+    ]
+}
+

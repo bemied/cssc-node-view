@@ -1,0 +1,29 @@
+{#
+SignedInt Domain → Raw 转换微模板
+
+职责：生成从 Domain 结构体到 Raw 结构体的转换代码
+
+约束（来自 AGENTS.md）：
+- validWhen 不影响数据，始终写入当前值
+
+模板变量:
+  field - 字段 ViewModel
+  domainPrefix - Domain 结构体访问前缀 (如 "domain.")
+  rawPrefix - Raw 结构体访问前缀 (如 "raw.")
+#}
+{# 使用 Filter 获取 C++ 类型 (有符号) #}
+{% set cppType = field.byteLength | byteLengthToCppType(true) %}
+{
+    // 转换字段: {{ field.fieldName }}
+    // validWhen 不影响数据，始终写入当前值
+    {% if field.hasLsb %}
+    {{ cppType }} {{ field.fieldName }}_raw = 0;
+    if (!lsb_from_actual_trunc<{{ cppType }}>({{ domainPrefix }}{{ field.fieldName }}, {{ field.lsb }}, {{ field.fieldName }}_raw)) {
+        return DomainConvertResult(ErrorCode::InvalidValue, "LSB conversion failed");
+    }
+    {{ rawPrefix }}{{ field.fieldName }} = {{ field.fieldName }}_raw;
+    {% else %}
+    {{ rawPrefix }}{{ field.fieldName }} = {{ domainPrefix }}{{ field.fieldName }};
+    {% endif %}
+}
+

@@ -1,0 +1,22 @@
+{#
+Padding 反序列化微模板 (Raw Layer)
+
+职责：读取并保留 Padding 字段的原始位/字节数据
+#}
+{% if field.isScalar %}
+{% set targetPtr = "&" + fieldAccessPrefix + field.fieldName %}
+{% else %}
+{% set targetPtr = fieldAccessPrefix + field.fieldName %}
+{% endif %}
+{% if field.hasBitLength %}
+{% set lengthValue = field.bitLength %}
+{% else %}
+{% set lengthValue = field.storageByteLength %}
+{% endif %}
+    // Padding 字段反序列化: {{ field.fieldName }}
+    {
+        RawDeserializeResult r = {{ field.hasBitLength | paddingDeserializeApi }}(ctx, {{ targetPtr }}, {{ lengthValue }});
+        if (!r.is_success()) {
+            return r;
+        }
+    }

@@ -1,0 +1,60 @@
+{#
+MessageId Raw → Domain 转换微模板
+
+MessageId 根据 baseType 使用不同的 C++ 类型
+#}
+{% if field.baseType == 'SignedInt' %}
+{% set cppType = field.byteLength | byteLengthToCppType(true) %}
+{% else %}
+{% set cppType = field.byteLength | byteLengthToCppType %}
+{% endif %}
+{
+    // 转换字段: {{ field.fieldName }} (MessageId)
+    {% if field.hasValidWhen %}
+    if ({{ buildValidWhenAccessPath(field.validWhen, rawPrefix, resultPrefix) }} == {{ field.validWhen.expectedValue }}) {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = true;
+
+        {% if field.hasValueRange %}
+        {% if field.isSingleRange %}
+        if (!validate_range_single<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.ranges[0].min }}, {{ field.ranges[0].max }})) {
+            return DomainConvertResult(ErrorCode::RangeViolation, "Value out of range");
+        }
+        {% else %}
+        static const std::vector<std::pair<{{ cppType }}, {{ cppType }}>> {{ field.fieldName }}_ranges = {
+            {% for range in field.ranges %}
+            { {{ range.min }}, {{ range.max }} }{% if not loop.last %},{% endif %}
+
+            {% endfor %}
+        };
+        if (!validate_multi_range<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.fieldName }}_ranges)) {
+            return DomainConvertResult(ErrorCode::RangeViolation, "Value out of allowed ranges");
+        }
+        {% endif %}
+        {% endif %}
+
+        {{ resultPrefix }}{{ field.fieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+    } else {
+        {{ resultPrefix }}{{ field.fieldName | toValidFlagName }} = false;
+        {{ resultPrefix }}{{ field.fieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+    }
+    {% else %}
+    {% if field.hasValueRange %}
+    {% if field.isSingleRange %}
+    if (!validate_range_single<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.ranges[0].min }}, {{ field.ranges[0].max }})) {
+        return DomainConvertResult(ErrorCode::RangeViolation, "Value out of range");
+    }
+    {% else %}
+    static const std::vector<std::pair<{{ cppType }}, {{ cppType }}>> {{ field.fieldName }}_ranges = {
+        {% for range in field.ranges %}
+        { {{ range.min }}, {{ range.max }} }{% if not loop.last %},{% endif %}
+
+        {% endfor %}
+    };
+    if (!validate_multi_range<{{ cppType }}>({{ rawPrefix }}{{ field.fieldName }}, {{ field.fieldName }}_ranges)) {
+        return DomainConvertResult(ErrorCode::RangeViolation, "Value out of allowed ranges");
+    }
+    {% endif %}
+    {% endif %}
+    {{ resultPrefix }}{{ field.fieldName }} = {{ rawPrefix }}{{ field.fieldName }};
+    {% endif %}
+}

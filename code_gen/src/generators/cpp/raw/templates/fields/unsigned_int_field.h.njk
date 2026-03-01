@@ -1,0 +1,4 @@
+{#
+UnsignedInt 字段定义微模板 (Raw Layer)
+#}
+    {{ field.byteLength | byteLengthToCppType }} {{ field.fieldName }}{% if field.hasDefaultValue %} = {{ field.defaultValue }}{% else %} = 0{% endif %};  // {{ field.description }}

@@ -1,0 +1,73 @@
+{
+  "name": "NewMessage_bcd_6",
+  "description": "小端序下，对BCD码1、2、4、8字节进行有效性条件设置测试，这里借用无符号整型作为有效条件进行测试。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_4byte",
+      "description": "",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "bcd_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "unsignedInt_4byte",
+        "value": 1
+      },
+      "defaultValue": "",
+      "valueRange": []
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "bcd_2byte",
+      "description": "",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "unsignedInt_4byte",
+        "value": 2
+      },
+      "defaultValue": "",
+      "valueRange": []
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "bcd_4byte",
+      "description": "",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "unsignedInt_4byte",
+        "value": 4
+      },
+      "defaultValue": "",
+      "valueRange": []
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "bcd_8byte",
+      "description": "",
+      "byteLength": 8,
+      "validWhen": {
+        "field": "unsignedInt_4byte",
+        "value": 8
+      },
+      "defaultValue": "",
+      "valueRange": []
+    }
+  ]
+}

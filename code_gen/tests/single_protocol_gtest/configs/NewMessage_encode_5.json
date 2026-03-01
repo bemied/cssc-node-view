@@ -1,0 +1,153 @@
+{
+  "name": "NewMessage_encode_5",
+  "description": "大端序下，对1字节、2字节、4字节、8字节的编码字段进行有效性条件设置测试，编码属性为无符号整数。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Encode",
+      "fieldName": "encode_condition",
+      "description": "",
+      "baseType": "UnsignedInt",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "maps": [
+        {
+          "value": 1,
+          "meaning": "1byte"
+        },
+        {
+          "value": 2,
+          "meaning": "2byte"
+        },
+        {
+          "value": 4,
+          "meaning": "4byte"
+        },
+        {
+          "value": 8,
+          "meaning": "8byte"
+        }
+      ]
+    },
+    {
+      "type": "Encode",
+      "fieldName": "encode_1byte",
+      "description": "",
+      "baseType": "UnsignedInt",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "encode_condition",
+        "value": 1
+      },
+      "maps": [
+        {
+          "value": 0,
+          "meaning": "start"
+        },
+        {
+          "value": 1,
+          "meaning": "pause"
+        },
+        {
+          "value": 2,
+          "meaning": "end"
+        }
+      ]
+    },
+    {
+      "type": "Encode",
+      "fieldName": "encode_2byte",
+      "description": "",
+      "baseType": "UnsignedInt",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "encode_condition",
+        "value": 2
+      },
+      "maps": [
+        {
+          "value": 0,
+          "meaning": "online"
+        },
+        {
+          "value": 1,
+          "meaning": "offline"
+        },
+        {
+          "value": 2,
+          "meaning": "exception"
+        },
+        {
+          "value": 3,
+          "meaning": "unknown"
+        }
+      ]
+    },
+    {
+      "type": "Encode",
+      "fieldName": "encode_4byte",
+      "description": "",
+      "baseType": "UnsignedInt",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "encode_condition",
+        "value": 4
+      },
+      "maps": [
+        {
+          "value": 0,
+          "meaning": "create"
+        },
+        {
+          "value": 1,
+          "meaning": "destroy"
+        },
+        {
+          "value": 2,
+          "meaning": "operate"
+        },
+        {
+          "value": 3,
+          "meaning": "allocate"
+        }
+      ]
+    },
+    {
+      "type": "Encode",
+      "fieldName": "encode_8byte",
+      "description": "",
+      "baseType": "UnsignedInt",
+      "byteLength": 8,
+      "validWhen": {
+        "field": "encode_condition",
+        "value": 8
+      },
+      "maps": [
+        {
+          "value": 0,
+          "meaning": "red"
+        },
+        {
+          "value": 1,
+          "meaning": "blue"
+        },
+        {
+          "value": 2,
+          "meaning": "black"
+        },
+        {
+          "value": 3,
+          "meaning": "white"
+        }
+      ]
+    }
+  ]
+}

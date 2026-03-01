@@ -1,0 +1,60 @@
+{
+  "name": "NewMessage_bcd_1",
+  "description": "大端序下，对BCD码1、2、4、8字节进行测试。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Bcd",
+      "fieldName": "bcd_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": "",
+      "valueRange": []
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "bcd_2byte",
+      "description": "",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": "",
+      "valueRange": []
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "bcd_4byte",
+      "description": "",
+      "byteLength": 4,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": "",
+      "valueRange": []
+    },
+    {
+      "type": "Bcd",
+      "fieldName": "bcd_8byte",
+      "description": "",
+      "byteLength": 8,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": "",
+      "valueRange": []
+    }
+  ]
+}

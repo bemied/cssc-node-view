@@ -1,0 +1,7 @@
+{#
+Bcd 字段定义微模板 (Domain Layer)
+#}
+    std::string {{ field.fieldName }}{% if field.hasDefaultValue %} = {{ field.defaultValue }}{% else %} = ""{% endif %};  // {{ field.description }} (BCD, {{ field.byteLength }} 字节)
+{% if field.hasValidWhen %}
+    bool {{ field.fieldName | toValidFlagName }} = false;  // {{ field.fieldName }} 有效性标志
+{% endif %}

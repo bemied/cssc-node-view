@@ -1,0 +1,549 @@
+{
+  "name": "NewMessage_comprehensive_11",
+  "description": "大端序下，针对综合测试，设计了一个简易版新能源充电桩协议报文，包括实时状态上报、充电过程数据上报、充电启停控制指令、执行结果应答。这里介绍充电启停控制指令和执行结果应答，通过命令字执行不同的操作，充电启停控制指令（命令字为1）、执行结果应答（命令字为2）。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "MessageId",
+      "fieldName": "messageId",
+      "description": "充电启停控制指令和执行结果应答报文标识：2",
+      "byteLength": 2,
+      "baseType": "UnsignedInt",
+      "messageIdValue": 2,
+      "valueRange": []
+    },
+    {
+      "type": "Command",
+      "fieldName": "command1",
+      "description": "充电启停控制指令（命令字为1）、执行结果应答（命令字为2）",
+      "baseType": "UnsignedInt",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "cases": {
+        "1": {
+          "type": "Struct",
+          "id": "field_1769396974168_wd5clh8jh",
+          "level": 1,
+          "parentId": "field_1769396971855_ph2d85d34",
+          "expanded": true,
+          "fieldName": "struct1",
+          "description": "充电启停控制指令（命令字为1）",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "Encode",
+              "id": "field_1769396977231_5b61efcqc",
+              "level": 2,
+              "parentId": "field_1769396974168_wd5clh8jh",
+              "expanded": false,
+              "fieldName": "encoding_type",
+              "description": "编码类型：0-UTF8、1-BCD、2-ASCLL",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "UTF8"
+                },
+                {
+                  "value": 1,
+                  "meaning": "BCD"
+                },
+                {
+                  "value": 2,
+                  "meaning": "ASCLL"
+                }
+              ]
+            },
+            {
+              "type": "Timestamp",
+              "id": "field_1769397068776_x5iipbtwv",
+              "level": 2,
+              "parentId": "field_1769396974168_wd5clh8jh",
+              "expanded": false,
+              "fieldName": "command_timestamp",
+              "description": "指令下发时间戳",
+              "byteLength": 8,
+              "unit": "seconds"
+            },
+            {
+              "type": "Bcd",
+              "id": "field_1769397109495_nzghwo0z8",
+              "level": 2,
+              "parentId": "field_1769396974168_wd5clh8jh",
+              "expanded": false,
+              "fieldName": "pile_id",
+              "description": "充电桩编号",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": "",
+              "valueRange": []
+            },
+            {
+              "type": "Bcd",
+              "id": "field_1769397145351_qun6dc13b",
+              "level": 2,
+              "parentId": "field_1769396974168_wd5clh8jh",
+              "expanded": false,
+              "fieldName": "transaction_id",
+              "description": "支付流水号",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": "",
+              "valueRange": []
+            },
+            {
+              "type": "Bitfield",
+              "id": "field_1769397202480_64ihiecso",
+              "level": 2,
+              "parentId": "field_1769396974168_wd5clh8jh",
+              "expanded": false,
+              "fieldName": "command_type",
+              "description": "指令类型：bit0 = 充电开始 (1 = 执行)、bit1 = 充电暂停 (1 = 执行)、bit2 = 充电结束 (1 = 执行)",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "subFields": [
+                {
+                  "name": "charge_start",
+                  "startBit": 0,
+                  "endBit": 0,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "不执行"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "执行"
+                    }
+                  ]
+                },
+                {
+                  "name": "charge_pause",
+                  "startBit": 1,
+                  "endBit": 1,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "不执行"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "执行"
+                    }
+                  ]
+                },
+                {
+                  "name": "charge_stop",
+                  "startBit": 2,
+                  "endBit": 2,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "不执行"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "执行"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Bcd",
+              "id": "field_1769397319221_hgqd8zpkm",
+              "level": 2,
+              "parentId": "field_1769396974168_wd5clh8jh",
+              "expanded": false,
+              "fieldName": "sequence_id",
+              "description": "指令序列号：8 位十进制平台指令唯一序列号（如 20250126）",
+              "byteLength": 4,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": "",
+              "valueRange": []
+            },
+            {
+              "type": "UnsignedInt",
+              "id": "field_1769397373915_rmng84s2o",
+              "level": 2,
+              "parentId": "field_1769396974168_wd5clh8jh",
+              "expanded": false,
+              "fieldName": "ip_address",
+              "description": "桩端通信地址",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "UnsignedInt",
+              "id": "field_1769397412278_kmgbig63z",
+              "level": 2,
+              "parentId": "field_1769396974168_wd5clh8jh",
+              "expanded": false,
+              "fieldName": "validity_duration",
+              "description": "控制有效时长：单位秒，指令有效期（桩端需在有效期内执行，如 60 秒），超时则指令失效",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": "s"
+            },
+            {
+              "type": "Float",
+              "id": "field_1769397454072_q1qhppxqt",
+              "level": 2,
+              "parentId": "field_1769396974168_wd5clh8jh",
+              "expanded": false,
+              "fieldName": "power_limit",
+              "description": "充电功率上限：平台设置的输出功率上限",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "precision": "float",
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            }
+          ]
+        },
+        "2": {
+          "type": "Struct",
+          "id": "field_1769397579854_21ty94j6r",
+          "level": 1,
+          "parentId": "field_1769396971855_ph2d85d34",
+          "expanded": true,
+          "fieldName": "struct2",
+          "description": "执行结果应答（命令字为2）",
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "fields": [
+            {
+              "type": "Encode",
+              "id": "field_1769397600502_b7xt91mpn",
+              "level": 2,
+              "parentId": "field_1769397579854_21ty94j6r",
+              "expanded": false,
+              "fieldName": "encode_type",
+              "description": "编码类型：0-UTF8、1-BCD、2-ASCLL",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "UTF8"
+                },
+                {
+                  "value": 1,
+                  "meaning": "BCD"
+                },
+                {
+                  "value": 2,
+                  "meaning": "ASCLL"
+                }
+              ]
+            },
+            {
+              "type": "Timestamp",
+              "id": "field_1769397730886_94ay3a5ll",
+              "level": 2,
+              "parentId": "field_1769397579854_21ty94j6r",
+              "expanded": false,
+              "fieldName": "response_timestamp",
+              "description": "应答时间戳",
+              "byteLength": 8,
+              "unit": "seconds"
+            },
+            {
+              "type": "Bcd",
+              "id": "field_1769397798966_rgi59966o",
+              "level": 2,
+              "parentId": "field_1769397579854_21ty94j6r",
+              "expanded": false,
+              "fieldName": "charger_id",
+              "description": "充电桩编号",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": "",
+              "valueRange": []
+            },
+            {
+              "type": "Bcd",
+              "id": "field_1769397801274_y0c35pb7y",
+              "level": 2,
+              "parentId": "field_1769397579854_21ty94j6r",
+              "expanded": false,
+              "fieldName": "pay_id",
+              "description": "支付流水号",
+              "byteLength": 2,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": "",
+              "valueRange": []
+            },
+            {
+              "type": "Bitfield",
+              "id": "field_1769398045090_e9yy132mv",
+              "level": 2,
+              "parentId": "field_1769397579854_21ty94j6r",
+              "expanded": false,
+              "fieldName": "command_status",
+              "description": "bit0 = 指令接收成功 (1 = 是)、bit1 = 指令执行成功 (1 = 是)、bit2 = 桩型匹配 (1 = 是)",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "subFields": [
+                {
+                  "name": "command_received",
+                  "startBit": 0,
+                  "endBit": 0,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "否"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "是"
+                    }
+                  ]
+                },
+                {
+                  "name": "command_executing",
+                  "startBit": 1,
+                  "endBit": 1,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "否"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "是"
+                    }
+                  ]
+                },
+                {
+                  "name": "charger_type_match",
+                  "startBit": 2,
+                  "endBit": 2,
+                  "maps": [
+                    {
+                      "value": 0,
+                      "meaning": "否"
+                    },
+                    {
+                      "value": 1,
+                      "meaning": "是"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Encode",
+              "id": "field_1769398176792_6jldfeo40",
+              "level": 2,
+              "parentId": "field_1769397579854_21ty94j6r",
+              "expanded": false,
+              "fieldName": "execution_result",
+              "description": "执行结果编码：0 = 执行成功、1 = 指令冲突、2 = 状态不匹配",
+              "baseType": "UnsignedInt",
+              "byteLength": 1,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "maps": [
+                {
+                  "value": 0,
+                  "meaning": "执行成功"
+                },
+                {
+                  "value": 1,
+                  "meaning": "指令冲突"
+                },
+                {
+                  "value": 2,
+                  "meaning": "桩端忙"
+                }
+              ]
+            },
+            {
+              "type": "String",
+              "id": "field_1769398244143_9gf53vl8h",
+              "level": 2,
+              "parentId": "field_1769397579854_21ty94j6r",
+              "expanded": false,
+              "fieldName": "failure_reason",
+              "description": "失败原因描述：执行失败时填充原因，如 “State Mismatch”“Cmd Conflict”，成功则填充 0x00；不足补 0x00",
+              "length": 0,
+              "encoding": "utf8",
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": ""
+            },
+            {
+              "type": "UnsignedInt",
+              "id": "field_1769398308403_2x4ovdzq7",
+              "level": 2,
+              "parentId": "field_1769397579854_21ty94j6r",
+              "expanded": false,
+              "fieldName": "charger_address",
+              "description": "桩端通信地址",
+              "byteLength": 4,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": ""
+            },
+            {
+              "type": "UnsignedInt",
+              "id": "field_1769398309845_rucwrj3pd",
+              "level": 2,
+              "parentId": "field_1769397579854_21ty94j6r",
+              "expanded": false,
+              "fieldName": "validity_time_remaining",
+              "description": "控制有效时长剩余（秒）",
+              "byteLength": 4,
+              "validWhen": {
+                "field": "",
+                "value": null
+              },
+              "defaultValue": 0,
+              "valueRange": [],
+              "unit": "s"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "UnsignedInt",
+      "fieldName": "flag",
+      "description": "是否预约：0-没有、1-有",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [
+        {
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "unit": ""
+    },
+    {
+      "type": "Struct",
+      "fieldName": "struct3",
+      "description": "当flag字段为时，可设置预约数据",
+      "validWhen": {
+        "field": "flag",
+        "value": 1
+      },
+      "fields": [
+        {
+          "type": "Bcd",
+          "fieldName": "reservation_id",
+          "description": "预约流水号（BCD码，4字节，YYMM+流水，例如21080001）",
+          "byteLength": 4,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": "",
+          "valueRange": []
+        },
+        {
+          "type": "Timestamp",
+          "fieldName": "start_timestamp",
+          "description": "预约开始时间",
+          "byteLength": 8,
+          "unit": "seconds"
+        },
+        {
+          "type": "Timestamp",
+          "fieldName": "end_timestamp",
+          "description": "预约结束时间",
+          "byteLength": 8,
+          "unit": "seconds"
+        },
+        {
+          "type": "Bcd",
+          "fieldName": "deceive_id",
+          "description": "预约设备id",
+          "byteLength": 2,
+          "validWhen": {
+            "field": "",
+            "value": null
+          },
+          "defaultValue": "",
+          "valueRange": []
+        }
+      ]
+    },
+    {
+      "type": "Reserved",
+      "fieldName": "reserved",
+      "description": "预留字节",
+      "byteLength": 2
+    }
+  ]
+}

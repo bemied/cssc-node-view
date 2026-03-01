@@ -1,0 +1,21 @@
+{
+  "name": "ChecksumPartialProtocol",
+  "version": "1.0",
+  "description": "Test Case 4: Partial range checksum (Header Only)",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "fields": [
+    { "type": "UnsignedInt", "byteLength": 2, "fieldName": "header_id" },
+    { "type": "UnsignedInt", "byteLength": 1, "fieldName": "header_flags" },
+    { "type": "Padding", "byteLength": 100, "fieldName": "body_ignored" },
+    {
+      "type": "Checksum",
+      "fieldName": "header_crc",
+      "algorithm": "crc8",
+      "byteLength": 1,
+      "rangeStartRef": "header_id",
+      "rangeEndRef": "header_flags",
+      "parameters": {}
+    }
+  ]
+}

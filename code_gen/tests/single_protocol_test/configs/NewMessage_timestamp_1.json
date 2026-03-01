@@ -1,0 +1,33 @@
+{
+  "name": "NewMessage_timestamp_1",
+  "description": "大端序下，对8字节时间戳进行测试，时间单位为毫秒、秒、纳秒。4字节时间戳生成的代码有问题，所以这里只测试8字节的时间戳。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Timestamp",
+      "fieldName": "timestamp_8byte_milliseconds",
+      "description": "",
+      "byteLength": 8,
+      "unit": "milliseconds"
+    },
+    {
+      "type": "Timestamp",
+      "fieldName": "timestamp_8byte_seconds",
+      "description": "",
+      "byteLength": 8,
+      "unit": "seconds"
+    },
+    {
+      "type": "Timestamp",
+      "fieldName": "timestamp_8byte_microseconds",
+      "description": "",
+      "byteLength": 8,
+      "unit": "microseconds"
+    }
+  ]
+}

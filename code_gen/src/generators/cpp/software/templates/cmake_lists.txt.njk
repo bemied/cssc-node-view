@@ -1,0 +1,51 @@
+{#
+ # CMakeLists.txt 模板
+ #
+ # 输入 ViewModel:
+ #   softwareName, messages [{ fileStem }]
+ #
+ # 生成内容:
+ #   - shared library 目标（MessageService.cpp + protocol 源文件）
+ #   - example 可执行文件
+ #   - C++11 标准 + 符号可见性配置
+ #}
+cmake_minimum_required(VERSION 3.10)
+project(ProtocolConvert LANGUAGES CXX)
+
+# ── C++ 标准 ──
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# ── 非 MSVC 下，隐藏所有符号，仅导出显式标记的 ──
+if(NOT MSVC)
+    set(CMAKE_CXX_VISIBILITY_PRESET hidden)
+    set(CMAKE_VISIBILITY_INLINES_HIDDEN ON)
+endif()
+
+# ── 动态库源文件 ──
+set(LIB_SOURCES
+    MessageService.cpp
+{% for msg in messages %}
+    protocol/{{ msg.fileStem }}_raw.cpp
+    protocol/{{ msg.fileStem }}_domain.cpp
+    protocol/{{ msg.fileStem }}_codec.cpp
+{% endfor %}
+)
+
+# ── 动态库目标 ──
+add_library(protocol_convert SHARED ${LIB_SOURCES})
+
+target_include_directories(protocol_convert
+    PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}
+    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/protocol
+)
+
+# 编译时定义，用于 export.h 中区分导出/导入
+target_compile_definitions(protocol_convert
+    PRIVATE PROTOCOL_CONVERT_BUILDING
+)
+
+# ── 示例可执行文件 ──
+add_executable(example_app main.cpp)
+target_link_libraries(example_app PRIVATE protocol_convert)

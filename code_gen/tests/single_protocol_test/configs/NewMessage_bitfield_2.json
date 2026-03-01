@@ -1,0 +1,74 @@
+{
+  "name": "NewMessage_bitfield_2",
+  "description": "小端序下，对1字节、2字节的位域进行测试。对于1字节位域：字段名称为process，0表示start、1表示end；对于2字节位域：字段名称为status，0表示online、1表示offline、2表示exception、3表示unknown。",
+  "version": "1.0",
+  "defaultByteOrder": "little",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "Bitfield",
+      "fieldName": "bitfield_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "subFields": [
+        {
+          "name": "process",
+          "startBit": 0,
+          "endBit": 1,
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "start"
+            },
+            {
+              "value": 1,
+              "meaning": "end"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Bitfield",
+      "fieldName": "bitfield_2byte",
+      "description": "",
+      "byteLength": 2,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "subFields": [
+        {
+          "name": "status",
+          "startBit": 0,
+          "endBit": 3,
+          "maps": [
+            {
+              "value": 0,
+              "meaning": "online"
+            },
+            {
+              "value": 1,
+              "meaning": "offline"
+            },
+            {
+              "value": 2,
+              "meaning": "exception"
+            },
+            {
+              "value": 3,
+              "meaning": "unknown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

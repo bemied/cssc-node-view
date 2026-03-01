@@ -1,0 +1,11 @@
+{#
+Float Domain -> Raw 转换微模板
+#}
+{% set cppType = field.precision | precisionToCppType %}
+{
+    // 转换字段: {{ field.fieldName }}
+    // validWhen 不影响数据，始终写入当前值
+    {{ rawPrefix }}{{ field.fieldName }} = {{ domainPrefix }}{{ field.fieldName }};
+}
+
+

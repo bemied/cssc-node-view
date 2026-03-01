@@ -1,0 +1,58 @@
+{#
+Domain 头文件模板
+
+职责：生成 Domain 结构体定义头文件
+
+输出文件: {Protocol}_struct.h
+
+模板变量:
+  protocolName - 协议名称
+  description - 协议描述
+  fields - 字段 ViewModel 列表
+  hasFieldsWithValidWhen - 是否有字段包含 validWhen
+#}
+/**
+ * {{ protocolName }}_struct.h
+ *
+ * {{ description }}
+ *
+ * 业务层（Domain Layer）结构体定义
+ * - 对开发者友好的业务结构体
+ * - 包含 validWhen 标志、范围校验等业务语义
+ *
+ * 警告：本文件由代码生成器自动生成，请勿手动修改。
+ */
+
+#ifndef {{ protocolName | upper }}_STRUCT_H
+#define {{ protocolName | upper }}_STRUCT_H
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+namespace protocol_parser {
+
+{% if structs and structs.length > 0 %}
+{% for structField in structs %}
+{% include "fields/struct_definition.h.njk" %}
+{% endfor %}
+{% endif %}
+
+/**
+ * {{ protocolName }} Domain 结构体
+ *
+ * 业务层数据结构，包含语义化字段
+ */
+struct {{ protocolName | toDomainStructName }} {
+{% for field in fields %}
+{% if not field.omitFromStruct %}
+{% include "fields/" + (field.fieldType | fieldTypeToTemplate) + "_field.h.njk" %}
+{% endif %}
+{% endfor %}
+
+    {{ protocolName | toDomainStructName }}() = default;
+};
+
+} // namespace protocol_parser
+
+#endif // {{ protocolName | upper }}_STRUCT_H

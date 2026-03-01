@@ -1,0 +1,94 @@
+{
+  "name": "NewMessage_array_7",
+  "description": "大端序下，对数组字段进行有效性条件设置测试。此次测试的数据类型：无符号整数、有符号整数、浮点数。数组属性为固定5个元素。这里使用无符号整数作为有效性条件。",
+  "version": "1.0",
+  "defaultByteOrder": "big",
+  "structAlignment": 1,
+  "device": "卫星平台",
+  "protocol": "tcp",
+  "status": 1,
+  "fields": [
+    {
+      "type": "UnsignedInt",
+      "fieldName": "unsignedInt_1byte",
+      "description": "",
+      "byteLength": 1,
+      "validWhen": {
+        "field": "",
+        "value": null
+      },
+      "defaultValue": 0,
+      "valueRange": [],
+      "unit": ""
+    },
+    {
+      "type": "Array",
+      "fieldName": "array_uint",
+      "description": "",
+      "validWhen": {
+        "field": "unsignedInt_1byte",
+        "value": 1
+      },
+      "count": 5,
+      "element": {
+        "type": "UnsignedInt",
+        "fieldName": "unsignedInt_1byte",
+        "description": "",
+        "byteLength": 1,
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "defaultValue": 0,
+        "valueRange": [],
+        "unit": ""
+      }
+    },
+    {
+      "type": "Array",
+      "fieldName": "array_int",
+      "description": "",
+      "validWhen": {
+        "field": "unsignedInt_1byte",
+        "value": 2
+      },
+      "count": 5,
+      "element": {
+        "type": "SignedInt",
+        "fieldName": "signedInt_1byte",
+        "description": "",
+        "byteLength": 1,
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "defaultValue": 0,
+        "valueRange": [],
+        "unit": ""
+      }
+    },
+    {
+      "type": "Array",
+      "fieldName": "array_float",
+      "description": "",
+      "validWhen": {
+        "field": "unsignedInt_1byte",
+        "value": 3
+      },
+      "count": 5,
+      "element": {
+        "type": "Float",
+        "fieldName": "float_4byte",
+        "description": "",
+        "validWhen": {
+          "field": "",
+          "value": null
+        },
+        "precision": "float",
+        "defaultValue": 0,
+        "valueRange": [],
+        "unit": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+// 大端序下，对4字节、8字节命令字字段进行有效性条件设置测试。
+// 这里使用非命令字字段（例如：无符号整数）作为有效性条件。
+#include <iostream>
+#include <vector>
+#include <cstdint>
+#include <cstring>
+#include "newmessage_command_7_codec.h"
+#include "gtest_helpers.h"
+
+using namespace protocol_parser;
+
+/**
+ * 测试用例：unsignedInt_1byte = 1, command_4byte_command = 1000 (should parse unsignedInt_4_2byte)
+ */
+TEST(NewmessageCommand7Codec, Case1) {
+    
+    // 准备测试数据（大端序）：
+    // unsignedInt_1byte = 0x01 (条件成立，command_4byte有效)
+    // command_4byte_command = 0x000003E8 (1000，大端序)
+    // unsignedInt_4_2byte = 0x1234（大端序）
+    // command_8byte_command = 0x0000000000002710 (10000，大端序)
+    // unsignedInt_8_2byte = 0x5678（大端序）
+    std::vector<uint8_t> test_data = {
+        0x01,                               // unsignedInt_1byte
+        0x00, 0x00, 0x03, 0xE8,             // command_4byte_command (4字节，大端序，1000)
+        0x12, 0x34,                         // unsignedInt_4_2byte (2字节，大端序：0x1234)
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x27, 0x10, // command_8byte_command (8字节，大端序，10000)
+        0x56, 0x78                          // unsignedInt_8_2byte (2字节，大端序：0x5678)
+    };
+    
+    NewMessage_command_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_command_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果
+    ASSERT_TRUE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.bytes_consumed, test_data.size());
+    
+    // 验证字段值
+    ASSERT_EQ(result.unsignedInt_1byte, 0x01);
+    ASSERT_EQ(result.command_4byte_command, 1000);
+    ASSERT_TRUE(result.command_4byte_valid);  // 条件成立，应为true
+    ASSERT_EQ(result.unsignedInt_4_2byte, 0x1234);
+    ASSERT_EQ(result.string_4_4byte, "");  // 分支1000，字符串应为空
+    
+    ASSERT_EQ(result.command_8byte_command, 10000);
+    ASSERT_FALSE(result.command_8byte_valid);  // 条件不成立，应为false
+    ASSERT_EQ(result.unsignedInt_8_2byte, 0x5678);
+    ASSERT_EQ(result.string_8_4byte, "");  // 分支10000，字符串应为空
+    
+    // 验证序列化
+    uint8_t buffer[30] = {0};
+    WriteResult serialize_result = serialize_NewMessage_command_7(
+        result, buffer, sizeof(buffer), ByteOrder::Big);
+    
+    ASSERT_TRUE(serialize_result.is_success());
+    
+    // 验证序列化后的数据与原始数据一致
+    ASSERT_MEM_EQ(buffer, test_data.data(), test_data.size());
+    
+}
+
+/**
+ * 测试用例：unsignedInt_1byte = 1, command_4byte_command = 2000 (should parse string_4_4byte)
+ */
+TEST(NewmessageCommand7Codec, Case2) {
+    
+    // 准备测试数据（大端序）：
+    // unsignedInt_1byte = 0x01 (条件成立，command_4byte有效)
+    // command_4byte_command = 0x000007D0 (2000，大端序)
+    // string_4_4byte = "ABCD"
+    // command_8byte_command = 0x0000000000004E20 (20000，大端序)
+    // string_8_4byte = "EFGH"
+    std::vector<uint8_t> test_data = {
+        0x01,                               // unsignedInt_1byte
+        0x00, 0x00, 0x07, 0xD0,             // command_4byte_command (4字节，大端序，2000)
+        'A', 'B', 'C', 'D',                 // string_4_4byte (4字节字符串)
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x4E, 0x20, // command_8byte_command (8字节，大端序，20000)
+        'E', 'F', 'G', 'H'                  // string_8_4byte (4字节字符串)
+    };
+    
+    NewMessage_command_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_command_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果
+    ASSERT_TRUE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.bytes_consumed, test_data.size());
+    
+    // 验证字段值
+    ASSERT_EQ(result.unsignedInt_1byte, 0x01);
+    ASSERT_EQ(result.command_4byte_command, 2000);
+    ASSERT_TRUE(result.command_4byte_valid);  // 条件成立，应为true
+    ASSERT_EQ(result.unsignedInt_4_2byte, 0);  // 分支2000，整数应为0
+    ASSERT_EQ(result.string_4_4byte, "ABCD");
+    
+    ASSERT_EQ(result.command_8byte_command, 20000);
+    ASSERT_FALSE(result.command_8byte_valid);  // 条件不成立，应为false
+    ASSERT_EQ(result.unsignedInt_8_2byte, 0);  // 分支20000，整数应为0
+    ASSERT_EQ(result.string_8_4byte, "EFGH");
+    
+    // 验证序列化
+    uint8_t buffer[30] = {0};
+    WriteResult serialize_result = serialize_NewMessage_command_7(
+        result, buffer, sizeof(buffer), ByteOrder::Big);
+    
+    ASSERT_TRUE(serialize_result.is_success());
+    
+    // 验证序列化后的数据与原始数据一致
+    ASSERT_MEM_EQ(buffer, test_data.data(), test_data.size());
+    
+}
+
+/**
+ * 测试用例：unsignedInt_1byte = 2, command_8byte_command = 10000 (should parse unsignedInt_8_2byte)
+ */
+TEST(NewmessageCommand7Codec, Case3) {
+    
+    // 准备测试数据（大端序）：
+    // unsignedInt_1byte = 0x02 (条件成立，command_8byte有效)
+    // command_4byte_command = 0x000003E8 (1000，大端序)
+    // unsignedInt_4_2byte = 0x1234（大端序）
+    // command_8byte_command = 0x0000000000002710 (10000，大端序)
+    // unsignedInt_8_2byte = 0x5678（大端序）
+    std::vector<uint8_t> test_data = {
+        0x02,                               // unsignedInt_1byte
+        0x00, 0x00, 0x03, 0xE8,             // command_4byte_command (4字节，大端序，1000)
+        0x12, 0x34,                         // unsignedInt_4_2byte (2字节，大端序：0x1234)
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x27, 0x10, // command_8byte_command (8字节，大端序，10000)
+        0x56, 0x78                          // unsignedInt_8_2byte (2字节，大端序：0x5678)
+    };
+    
+    NewMessage_command_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_command_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果
+    ASSERT_TRUE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.bytes_consumed, test_data.size());
+    
+    // 验证字段值
+    ASSERT_EQ(result.unsignedInt_1byte, 0x02);
+    ASSERT_EQ(result.command_4byte_command, 1000);
+    ASSERT_FALSE(result.command_4byte_valid);  // 条件不成立，应为false
+    ASSERT_EQ(result.unsignedInt_4_2byte, 0x1234);
+    ASSERT_EQ(result.string_4_4byte, "");  // 分支1000，字符串应为空
+    
+    ASSERT_EQ(result.command_8byte_command, 10000);
+    ASSERT_TRUE(result.command_8byte_valid);  // 条件成立，应为true
+    ASSERT_EQ(result.unsignedInt_8_2byte, 0x5678);
+    ASSERT_EQ(result.string_8_4byte, "");  // 分支10000，字符串应为空
+    
+    // 验证序列化
+    uint8_t buffer[30] = {0};
+    WriteResult serialize_result = serialize_NewMessage_command_7(
+        result, buffer, sizeof(buffer), ByteOrder::Big);
+    
+    ASSERT_TRUE(serialize_result.is_success());
+    
+    // 验证序列化后的数据与原始数据一致
+    ASSERT_MEM_EQ(buffer, test_data.data(), test_data.size());
+    
+}
+
+/**
+ * 测试用例：unsignedInt_1byte = 2, command_8byte_command = 20000 (should parse string_8_4byte)
+ */
+TEST(NewmessageCommand7Codec, Case4) {
+    
+    // 准备测试数据（大端序）：
+    // unsignedInt_1byte = 0x02 (条件成立，command_8byte有效)
+    // command_4byte_command = 0x000007D0 (2000，大端序)
+    // string_4_4byte = "ABCD"
+    // command_8byte_command = 0x0000000000004E20 (20000，大端序)
+    // string_8_4byte = "EFGH"
+    std::vector<uint8_t> test_data = {
+        0x02,                               // unsignedInt_1byte
+        0x00, 0x00, 0x07, 0xD0,             // command_4byte_command (4字节，大端序，2000)
+        'A', 'B', 'C', 'D',                 // string_4_4byte (4字节字符串)
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x4E, 0x20, // command_8byte_command (8字节，大端序，20000)
+        'E', 'F', 'G', 'H'                  // string_8_4byte (4字节字符串)
+    };
+    
+    NewMessage_command_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_command_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果
+    ASSERT_TRUE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.bytes_consumed, test_data.size());
+    
+    // 验证字段值
+    ASSERT_EQ(result.unsignedInt_1byte, 0x02);
+    ASSERT_EQ(result.command_4byte_command, 2000);
+    ASSERT_FALSE(result.command_4byte_valid);  // 条件不成立，应为false
+    ASSERT_EQ(result.unsignedInt_4_2byte, 0);  // 分支2000，整数应为0
+    ASSERT_EQ(result.string_4_4byte, "ABCD");
+    
+    ASSERT_EQ(result.command_8byte_command, 20000);
+    ASSERT_TRUE(result.command_8byte_valid);  // 条件成立，应为true
+    ASSERT_EQ(result.unsignedInt_8_2byte, 0);  // 分支20000，整数应为0
+    ASSERT_EQ(result.string_8_4byte, "EFGH");
+    
+    // 验证序列化
+    uint8_t buffer[30] = {0};
+    WriteResult serialize_result = serialize_NewMessage_command_7(
+        result, buffer, sizeof(buffer), ByteOrder::Big);
+    
+    ASSERT_TRUE(serialize_result.is_success());
+    
+    // 验证序列化后的数据与原始数据一致
+    ASSERT_MEM_EQ(buffer, test_data.data(), test_data.size());
+    
+}
+
+/**
+ * 测试用例：unsignedInt_1byte = 0 (条件不成立，两个命令字段都无效)
+ */
+TEST(NewmessageCommand7Codec, Case5) {
+    
+    // 准备测试数据（大端序）：
+    // unsignedInt_1byte = 0x00 (条件不成立)
+    // command_4byte_command = 0x000003E8 (1000，大端序)
+    // unsignedInt_4_2byte = 0x1234（大端序）
+    // command_8byte_command = 0x0000000000002710 (10000，大端序)
+    // unsignedInt_8_2byte = 0x5678（大端序）
+    std::vector<uint8_t> test_data = {
+        0x00,                               // unsignedInt_1byte
+        0x00, 0x00, 0x03, 0xE8,             // command_4byte_command (4字节，大端序，1000)
+        0x12, 0x34,                         // unsignedInt_4_2byte (2字节，大端序：0x1234)
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x27, 0x10, // command_8byte_command (8字节，大端序，10000)
+        0x56, 0x78                          // unsignedInt_8_2byte (2字节，大端序：0x5678)
+    };
+    
+    NewMessage_command_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_command_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果
+    ASSERT_TRUE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.bytes_consumed, test_data.size());
+    
+    // 验证字段值
+    ASSERT_EQ(result.unsignedInt_1byte, 0x00);
+    ASSERT_EQ(result.command_4byte_command, 1000);
+    ASSERT_FALSE(result.command_4byte_valid);  // 条件不成立，应为false
+    ASSERT_EQ(result.unsignedInt_4_2byte, 0x1234);
+    ASSERT_EQ(result.string_4_4byte, "");  // 分支1000，字符串应为空
+    
+    ASSERT_EQ(result.command_8byte_command, 10000);
+    ASSERT_FALSE(result.command_8byte_valid);  // 条件不成立，应为false
+    ASSERT_EQ(result.unsignedInt_8_2byte, 0x5678);
+    ASSERT_EQ(result.string_8_4byte, "");  // 分支10000，字符串应为空
+    
+    // 验证序列化
+    uint8_t buffer[30] = {0};
+    WriteResult serialize_result = serialize_NewMessage_command_7(
+        result, buffer, sizeof(buffer), ByteOrder::Big);
+    
+    ASSERT_TRUE(serialize_result.is_success());
+    
+    // 验证序列化后的数据与原始数据一致
+    ASSERT_MEM_EQ(buffer, test_data.data(), test_data.size());
+    
+}
+
+/**
+ * 测试用例：无效命令字处理
+ */
+TEST(NewmessageCommand7Codec, Case6) {
+    
+    // 准备测试数据：包含无效的命令字
+    // unsignedInt_1byte = 0x01
+    // command_4byte_command = 0x00000001 (无效命令)
+    std::vector<uint8_t> test_data = {
+        0x01,                               // unsignedInt_1byte
+        0x00, 0x00, 0x00, 0x01,             // command_4byte_command (无效命令)
+        0x12, 0x34,                         // 即使命令无效，数据仍然存在
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x27, 0x10, // command_8byte_command
+        0x56, 0x78                          // unsignedInt_8_2byte
+    };
+    
+    NewMessage_command_7_Result result;
+    ParseResult deserialize_result = deserialize_NewMessage_command_7(
+        test_data.data(), test_data.size(), result, ByteOrder::Big);
+    
+    // 验证反序列化结果应为错误
+    ASSERT_FALSE(deserialize_result.is_success());
+    ASSERT_EQ(deserialize_result.code, ErrorCode::InvalidValue);
+    
+}
+
+/**
+ * 测试错误处理：缓冲区不足、空指针等
+ */
+TEST(NewmessageCommand7Codec, ErrorHandling) {
+
+    // 测试反序列化时长度为0的情况
+    uint8_t short_buffer[2];
+    NewMessage_command_7_Result result_data;
+    ParseResult zero_length_result = deserialize_NewMessage_command_7(
+        short_buffer,
+        0,  // 长度为0
+        result_data,
+        ByteOrder::Big
+    );
+    ASSERT_FALSE(zero_length_result.is_success());
+    ASSERT_EQ(zero_length_result.code, ErrorCode::InsufficientData);
+
+    // 测试反序列化时数据为空的情况
+    ParseResult null_data_result = deserialize_NewMessage_command_7(
+        nullptr,
+        sizeof(short_buffer),
+        result_data,
+        ByteOrder::Big
+    );
+    ASSERT_FALSE(null_data_result.is_success());
+    ASSERT_EQ(null_data_result.code, ErrorCode::InvalidFormat);
+
+    // 测试序列化时长度为0的情况
+    NewMessage_command_7_Result original_data;
+    original_data.unsignedInt_1byte = 0x01;
+    original_data.command_4byte_command = 1000;
+    original_data.unsignedInt_4_2byte = 0x1234;
+    original_data.command_8byte_command = 10000;
+    original_data.unsignedInt_8_2byte = 0x5678;
+    
+    uint8_t small_buffer[30];
+    WriteResult small_buffer_result = serialize_NewMessage_command_7(
+        original_data,
+        small_buffer,
+        0,  // 缓冲区太小
+        ByteOrder::Big
+    );
+    ASSERT_FALSE(small_buffer_result.is_success());
+    ASSERT_EQ(small_buffer_result.code, ErrorCode::BufferOverflow);
+
+    // 测试序列化时缓冲区为空的情况
+    WriteResult null_buffer_result = serialize_NewMessage_command_7(
+        original_data,
+        nullptr,
+        sizeof(small_buffer),
+        ByteOrder::Big
+    );
+    ASSERT_FALSE(null_buffer_result.is_success());
+    ASSERT_EQ(null_buffer_result.code, ErrorCode::InvalidFormat);
+
+}
+
+/**
+ * 测试序列化大小计算
+ */
+TEST(NewmessageCommand7Codec, SizeCalculation) {
+
+    // 测试用例1：command_4byte_command = 1000, command_8byte_command = 10000
+    {
+        NewMessage_command_7_Result result;
+        result.unsignedInt_1byte = 0x01;
+        result.command_4byte_command = 1000;
+        result.unsignedInt_4_2byte = 0x1234;
+        result.command_8byte_command = 10000;
+        result.unsignedInt_8_2byte = 0x5678;
+        
+        size_t expected_size = 1 + 4 + 2 + 8 + 2; // 1+4+2+8+2 = 17字节
+        size_t actual_size = get_NewMessage_command_7_serialized_size(result);
+        ASSERT_EQ(actual_size, expected_size);
+    }
+
+    // 测试用例2：command_4byte_command = 2000, command_8byte_command = 20000
+    {
+        NewMessage_command_7_Result result;
+        result.unsignedInt_1byte = 0x02;
+        result.command_4byte_command = 2000;
+        result.string_4_4byte = "ABCD";
+        result.command_8byte_command = 20000;
+        result.string_8_4byte = "EFGH";
+        
+        size_t expected_size = 1 + 4 + 4 + 8 + 4; // 1+4+4+8+4 = 21字节
+        size_t actual_size = get_NewMessage_command_7_serialized_size(result);
+        ASSERT_EQ(actual_size, expected_size);
+    }
+
+    // 测试用例3：默认值情况
+    {
+        NewMessage_command_7_Result result;
+        
+        size_t expected_size = 1 + 4 + 8; // 只有命令字字段的默认大小：1+4+8=13字节
+        size_t actual_size = get_NewMessage_command_7_serialized_size(result);
+        ASSERT_EQ(actual_size, expected_size);
+    }
+
+}
+
+// int main() {
+//     std::cout << "Running NewMessage_command_7 parser tests (Big Endian)...\n";
+//     std::cout << "=================================================\n";
+    
+//     // 运行所有测试
+//     bool all_tests_passed = true;
+
+//     all_tests_passed &= test_newmessage_command_7_case1();
+//     all_tests_passed &= test_newmessage_command_7_case2();
+//     all_tests_passed &= test_newmessage_command_7_case3();
+//     all_tests_passed &= test_newmessage_command_7_case4();
+//     all_tests_passed &= test_newmessage_command_7_case5();
+//     all_tests_passed &= test_newmessage_command_7_case6();
+//     all_tests_passed &= test_newmessage_command_7_error_handling();
+//     all_tests_passed &= test_newmessage_command_7_size_calculation();
+    
+//     std::cout << "=================================================\n";
+//     if (all_tests_passed) {
+//         std::cout << "\n[ALL TESTS PASSED] All NewMessage_command_7 tests completed successfully!\n";
+//         return 0;
+//     } else {
+//         std::cout << "\n[SOME TESTS FAILED] Some tests failed.\n";
+//         return 1;
+//     }
+// }

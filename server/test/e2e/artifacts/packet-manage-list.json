@@ -1,0 +1,357 @@
+{
+  "status": "success",
+  "message": "操作成功",
+  "datum": {
+    "list": [
+      {
+        "fields": [
+          {
+            "type": "SignedInt",
+            "id": "field_1765042484799_pdwnbxosm",
+            "expanded": false,
+            "field_name": "signedInt",
+            "description": "",
+            "byte_length": 1,
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "defaultValue": 0,
+            "valueRange": [
+              {
+                "min": null,
+                "max": null
+              }
+            ],
+            "unit": ""
+          },
+          {
+            "id": "field_1768468430363_x3cnkxce3",
+            "field_name": "unsignedInt1",
+            "type": "UnsignedInt",
+            "description": "",
+            "byte_length": 4,
+            "default_value": 0,
+            "display_format": "decimal",
+            "is_required": true,
+            "valid_when": {
+              "field": "",
+              "value": null
+            },
+            "message_id_value": null,
+            "value_type": "",
+            "precision": null,
+            "unit": "km",
+            "value_range": [
+              {
+                "min": 0,
+                "max": 0
+              },
+              {
+                "min": 0,
+                "max": 0
+              },
+              {
+                "min": 0,
+                "max": 0
+              },
+              {
+                "min": 0,
+                "max": 0
+              }
+            ],
+            "length": null,
+            "sub_fields": [],
+            "base_type": "",
+            "maps": [],
+            "count": null,
+            "cont_from_field": "",
+            "count_from_field": "",
+            "bytes_in_trailer": null,
+            "algorithm": "",
+            "parameters": {},
+            "expanded": false
+          },
+          {
+            "id": "field_1768468344223_r5u5lwud1",
+            "field_name": "signedInt1",
+            "type": "SignedInt",
+            "description": "",
+            "byte_length": 4,
+            "default_value": 0,
+            "display_format": "decimal",
+            "is_required": true,
+            "valid_when": {
+              "field": "",
+              "value": null
+            },
+            "message_id_value": null,
+            "value_type": "",
+            "precision": null,
+            "unit": "",
+            "value_range": [],
+            "length": null,
+            "sub_fields": [],
+            "base_type": "",
+            "maps": [],
+            "count": null,
+            "cont_from_field": "",
+            "count_from_field": "",
+            "bytes_in_trailer": null,
+            "algorithm": "",
+            "parameters": {},
+            "expanded": false
+          },
+          {
+            "type": "Struct",
+            "id": "field_1765042489267_nzi5x0yhw",
+            "expanded": true,
+            "field_name": "struct",
+            "description": "",
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "fields": [
+              {
+                "type": "Timestamp",
+                "id": "field_1765042491145_l79y4wr13",
+                "level": 1,
+                "expanded": false,
+                "field_name": "timestamp",
+                "description": "",
+                "byte_length": 1,
+                "unit": "day-milliseconds"
+              }
+            ]
+          },
+          {
+            "id": "field_1768452306125_g1dsdb93g",
+            "field_name": "float1",
+            "type": "Float",
+            "description": "",
+            "byte_length": 1,
+            "default_value": 0,
+            "display_format": "decimal",
+            "is_required": true,
+            "valid_when": {
+              "field": "",
+              "value": null
+            },
+            "message_id_value": null,
+            "value_type": "",
+            "precision": "float",
+            "unit": "",
+            "value_range": [],
+            "length": null,
+            "sub_fields": [],
+            "base_type": "",
+            "maps": [],
+            "count": null,
+            "cont_from_field": "",
+            "count_from_field": "",
+            "bytes_in_trailer": null,
+            "algorithm": "",
+            "parameters": {},
+            "expanded": false
+          }
+        ],
+        "id": 1052,
+        "message_id": "2309c6fc-68fe-4c0c-a8d8-d9c542ea760c",
+        "publish_status": 0,
+        "draft_key": "2309c6fc-68fe-4c0c-a8d8-d9c542ea760c",
+        "latest_key": null,
+        "published_at": null,
+        "category_id": "test-cat-leaf-tcp",
+        "name": "Location",
+        "field_count": 5,
+        "description": "",
+        "hierarchy_node_id": "",
+        "protocol": "tcp",
+        "version": "9.0",
+        "default_byte_order": "big",
+        "struct_alignment": 1,
+        "status": 1,
+        "created_at": 1768553398565,
+        "updated_at": 1768553398565
+      },
+      {
+        "fields": [
+          {
+            "type": "SignedInt",
+            "id": "field_1765042484799_pdwnbxosm",
+            "expanded": false,
+            "field_name": "signedInt",
+            "description": "",
+            "byte_length": 1,
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "defaultValue": 0,
+            "valueRange": [
+              {
+                "min": null,
+                "max": null
+              }
+            ],
+            "unit": ""
+          },
+          {
+            "id": "field_1768468430363_x3cnkxce3",
+            "field_name": "unsignedInt1",
+            "type": "UnsignedInt",
+            "description": "",
+            "byte_length": 4,
+            "default_value": 0,
+            "display_format": "decimal",
+            "is_required": true,
+            "valid_when": {
+              "field": "",
+              "value": null
+            },
+            "message_id_value": null,
+            "value_type": "",
+            "precision": null,
+            "unit": "km",
+            "value_range": [
+              {
+                "min": 0,
+                "max": 0
+              },
+              {
+                "min": 0,
+                "max": 0
+              },
+              {
+                "min": 0,
+                "max": 0
+              },
+              {
+                "min": 0,
+                "max": 0
+              }
+            ],
+            "length": null,
+            "sub_fields": [],
+            "base_type": "",
+            "maps": [],
+            "count": null,
+            "cont_from_field": "",
+            "count_from_field": "",
+            "bytes_in_trailer": null,
+            "algorithm": "",
+            "parameters": {},
+            "expanded": false
+          },
+          {
+            "id": "field_1768468344223_r5u5lwud1",
+            "field_name": "signedInt1",
+            "type": "SignedInt",
+            "description": "",
+            "byte_length": 4,
+            "default_value": 0,
+            "display_format": "decimal",
+            "is_required": true,
+            "valid_when": {
+              "field": "",
+              "value": null
+            },
+            "message_id_value": null,
+            "value_type": "",
+            "precision": null,
+            "unit": "",
+            "value_range": [],
+            "length": null,
+            "sub_fields": [],
+            "base_type": "",
+            "maps": [],
+            "count": null,
+            "cont_from_field": "",
+            "count_from_field": "",
+            "bytes_in_trailer": null,
+            "algorithm": "",
+            "parameters": {},
+            "expanded": false
+          },
+          {
+            "type": "Struct",
+            "id": "field_1765042489267_nzi5x0yhw",
+            "expanded": true,
+            "field_name": "struct",
+            "description": "",
+            "validWhen": {
+              "field": "",
+              "value": null
+            },
+            "fields": [
+              {
+                "type": "Timestamp",
+                "id": "field_1765042491145_l79y4wr13",
+                "level": 1,
+                "expanded": false,
+                "field_name": "timestamp",
+                "description": "",
+                "byte_length": 1,
+                "unit": "day-milliseconds"
+              }
+            ]
+          },
+          {
+            "id": "field_1768452306125_g1dsdb93g",
+            "field_name": "float1",
+            "type": "Float",
+            "description": "",
+            "byte_length": 1,
+            "default_value": 0,
+            "display_format": "decimal",
+            "is_required": true,
+            "valid_when": {
+              "field": "",
+              "value": null
+            },
+            "message_id_value": null,
+            "value_type": "",
+            "precision": "float",
+            "unit": "",
+            "value_range": [],
+            "length": null,
+            "sub_fields": [],
+            "base_type": "",
+            "maps": [],
+            "count": null,
+            "cont_from_field": "",
+            "count_from_field": "",
+            "bytes_in_trailer": null,
+            "algorithm": "",
+            "parameters": {},
+            "expanded": false
+          }
+        ],
+        "id": 1051,
+        "message_id": "2309c6fc-68fe-4c0c-a8d8-d9c542ea760c",
+        "publish_status": 1,
+        "draft_key": null,
+        "latest_key": "2309c6fc-68fe-4c0c-a8d8-d9c542ea760c",
+        "published_at": 1768552879739,
+        "category_id": "test-cat-leaf-tcp",
+        "name": "Location",
+        "field_count": 5,
+        "description": "",
+        "hierarchy_node_id": "",
+        "protocol": "tcp",
+        "version": "9.0",
+        "default_byte_order": "big",
+        "struct_alignment": 1,
+        "status": 1,
+        "created_at": 1768552863664,
+        "updated_at": 1768552879739
+      }
+    ],
+    "pagination": {
+      "current_page": 1,
+      "page_size": 50,
+      "total": 2
+    }
+  }
+}

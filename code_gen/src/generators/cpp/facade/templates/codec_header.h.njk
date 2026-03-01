@@ -1,0 +1,90 @@
+{#
+Facade 头文件模板（Codec）
+
+职责：生成门面接口声明（Umbrella Header）
+
+输出文件: {Protocol}_codec.h
+
+模板变量:
+  protocolName - 协议名称
+  description - 协议描述
+  canSerialize - 是否可序列化
+  canDeserialize - 是否可反序列化
+  byteOrder - 字节序
+#}
+/**
+ * {{ protocolName }}_codec.h
+ *
+ * {{ description }}
+ *
+ * 协议编解码接口（Codec）
+ * - 包含业务结构体定义（通过 include struct.h）
+ * - 提供一键式序列化/反序列化入口
+ * - 终端用户只需 include 本文件即可使用全部公开 API
+ *
+ * 警告：本文件由代码生成器自动生成，请勿手动修改。
+ */
+
+#ifndef {{ protocolName | upper }}_CODEC_H
+#define {{ protocolName | upper }}_CODEC_H
+
+#include <cstdint>
+#include <cstddef>
+#include "protocol_types.h"
+#include "{{ protocolName | toFunctionPrefix }}_struct.h"
+
+namespace protocol_parser {
+
+{% if canDeserialize %}
+/**
+ * 一键反序列化 {{ protocolName }}
+ *
+ * 处理流程：
+ * Binary Stream → Raw Deserialize → Domain Convert → Business Object
+ *
+ * @param buffer 二进制数据缓冲区
+ * @param length 缓冲区长度
+ * @param result 输出的业务对象
+ * @return 反序列化结果（包含错误码、消费字节数、定位信息等）
+ */
+ParseResult deserialize_{{ protocolName }}(
+    const uint8_t* buffer,
+    size_t length,
+    {{ protocolName | toDomainStructName }}& result,
+    ByteOrder byte_order = {{ byteOrder | byteOrderToEnum }}
+);
+{% endif %}
+
+{% if canSerialize %}
+/**
+ * 一键序列化 {{ protocolName }}
+ *
+ * 处理流程：
+ * Business Object → Domain Convert → Raw Serialize → Binary Stream
+ *
+ * @param result 待序列化的业务对象
+ * @param buffer 输出缓冲区
+ * @param buffer_size 缓冲区最大长度
+ * @return 序列化结果（bytes_written 为实际写入长度）
+ */
+WriteResult serialize_{{ protocolName }}(
+    const {{ protocolName | toDomainStructName }}& result,
+    uint8_t* buffer,
+    size_t buffer_size,
+    ByteOrder byte_order = {{ byteOrder | byteOrderToEnum }}
+);
+{% endif %}
+
+/**
+ * 获取 {{ protocolName }} 序列化后的预估大小
+ *
+ * @param result 待序列化的业务对象
+ * @return 预估的字节数
+ */
+size_t get_{{ protocolName }}_serialized_size(
+    const {{ protocolName | toDomainStructName }}& result
+);
+
+} // namespace protocol_parser
+
+#endif // {{ protocolName | upper }}_CODEC_H
